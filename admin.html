@@ -926,6 +926,41 @@
   @media(hover:hover){ .act-danger:enabled:hover{background:#ad2f34} }
   @media(prefers-reduced-motion:reduce){ .ask{animation:none} }
 
+  /* ---------- Alignment pass ----------
+     One left edge and one right edge per column, measured:
+     - Sidebar: all text starts at 24px and ends at 240px; clickable rows and
+       cards span 12 to 252px; hairlines run edge to edge.
+     - Lists: row text sits on the page's content edge, like the title and the
+       numbers above it; the hover and selected background reaches past it.
+     - Rows of figures that sit above each other share their column lines.
+     - Fields side by side are the same height. */
+  .tl-head,.tl-row,.tl-day{padding-left:0;padding-right:0}
+  .tl{overflow:visible}
+  .tl-row{position:relative;isolation:isolate}
+  .tl-row::before{content:'';position:absolute;inset:0 -12px;border-radius:8px;z-index:-1;transition:background-color 150ms var(--ease)}
+  .tl-row.sel{background:none;box-shadow:none}
+  .tl-row.sel::before{background:var(--hover);box-shadow:inset 3px 0 0 var(--accent)}
+  @media(hover:hover){
+    .tl .tl-row:hover:not(.sel){background:none}
+    .tl .tl-row:hover:not(.sel)::before{background:var(--wash)}
+  }
+  @media(max-width:1279px){ .tl-row::before{border-radius:0;inset:0 -16px} }
+  .ef :where(input:not([type=checkbox]):not([type=radio])),.m-set :where(input){height:48px}
+  .warn{padding-left:16px;padding-right:16px}
+  .day-h{margin-left:0;margin-right:0}
+  @media(min-width:1280px){
+    .d-rail>section,#dJobsRail>section{padding:0 12px}
+    .d-q{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px;padding:8px 12px}
+    /* Work days: day header text, job text and cancelled jobs share one line 16px into the column */
+    .wd-head{padding:0 16px}
+    .wd-foot{padding:4px 12px}
+    .d-stats{margin:0 -12px;padding:20px 24px 0}
+    .d-foot .acct summary{gap:10px}
+    .d-foot .acct summary .ico{width:18px;height:18px;flex-basis:18px}
+    .pl-box,.pl-box.hi{padding-left:24px;padding-right:24px}
+    .pl-box:first-child{padding-left:0}
+  }
+
   /* States: one easing, named properties, hover only where there is a pointer */
   .ghost,.btn,.vw,.chip,.act,.cal-nav,.cal-today,.cal-cell,.ef-check,.pw-eye,.dv,.d-q,.d-mday,.wd-job,.wd-x,.mo-chip,.ag-row{
     transition:background-color 150ms var(--ease),color 150ms var(--ease),transform 150ms var(--ease)}

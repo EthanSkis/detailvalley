@@ -3786,12 +3786,23 @@ async function scanRead(q){
   scanRefresh();
 }
 /* Same store, same day, same total as another dropped receipt, or already logged. */
+/* A duplicate is the same store, the same day AND the same things at the same
+   prices. Several different orders from one store on one day are normal, so
+   store and day alone never count. */
+const itemKey = (name, amt) => String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + '|' + (Math.round(+amt * 100) / 100).toFixed(2);
 function scanDupe(q){
-  const twin = SCANQ.find(x => x !== q && x.vendor && x.vendor===q.vendor && x.date===q.date && x.total===q.total && ['logged','ready','logging'].includes(x.status));
-  if(twin) return `Same store, day and total as another receipt you dropped (${twin.vendor}, ${shortKey(twin.date)}).`;
-  if(q.vendor && ENTRIES.some(e => String(e.entry_date)===q.date && (e.note || '').endsWith(`(${q.vendor})`)))
-    return `You already logged something from ${q.vendor} on ${shortKey(q.date)}. Skip this one if it’s the same receipt.`;
-  return '';
+  const mine = q.items.map(it => itemKey(it.name, it.amount)).sort().join('~');
+  const twin = SCANQ.find(x => x !== q && x.items && x.vendor===q.vendor && x.date===q.date && ['logged','ready','logging'].includes(x.status)
+    && x.items.map(it => itemKey(it.name, it.amount)).sort().join('~') === mine);
+  if(twin) return `Same store, day, items and prices as another receipt you dropped (${twin.vendor}, ${shortKey(twin.date)}).`;
+  // Already logged: every item this receipt would log is already there, from this store that day, at that price.
+  if(!q.vendor) return '';
+  const suffix = ` (${q.vendor})`;
+  const logged = ENTRIES.filter(e => String(e.entry_date)===q.date && (e.note || '').endsWith(suffix))
+    .map(e => ({ name: e.note.slice(0, -suffix.length), amt: +e.amount_usd }));
+  const rows = scanRows(q).filter(r => r.use);
+  const seen = rows.length && rows.every(r => logged.some(l => itemKey(l.name, 0).split('|')[0]===itemKey(r.name, 0).split('|')[0] && Math.abs(l.amt - r.final) < 0.015));
+  return seen ? `Everything on this ${q.vendor} receipt from ${shortKey(q.date)} is already logged at the same prices. Skip it if it’s the same receipt.` : '';
 }
 /* Repaint the list (and the numbers, once things get logged) without touching an open form. */
 let scanRefreshT = null;

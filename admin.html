@@ -3813,6 +3813,7 @@ function scanRefresh(){
     drawNav();
     if(TOOL!=='expenses') return;
     if(deskOn()){
+      drawRail();   // the sidebar's year-at-a-glance numbers follow each logged receipt
       $('dBody').innerHTML = toolBodyHtml();
       const [title, sub] = toolTitle(); $('dTitle').textContent = title; $('dSub').textContent = sub; muteYear();
       $('dFilters').innerHTML = toolFiltersHtml();

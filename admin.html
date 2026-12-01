@@ -506,7 +506,11 @@
   .m-rows .less{color:var(--text-2)}
   .m-rows .sum{border-top:1px solid var(--sep);margin-top:4px;padding-top:10px;font-weight:500}
   .m-rows .big{font-size:1.125rem;font-weight:600}
+  .m-rows .big small{font-weight:400}
   .m-rows .gap{height:8px;padding:0}
+  .m-rows .m-fh{padding:4px 0 2px;font-size:.75rem;font-weight:600;color:var(--text-2)}
+  .m-file{margin-top:16px}
+  .m-file .warn{margin-bottom:12px}
   .m-note{font-size:.8125rem;line-height:1.5;color:var(--text-2);margin-top:12px}
   .m-note b{color:var(--text);font-weight:500}
   /* Tables */
@@ -2443,6 +2447,8 @@ function moneyBodyHtml(m){
     `</section>`;
   const errHtml = MONEY_ERR ? `<div class="m-flags"><div class="warn">Couldn’t load expenses and tax settings (${esc(MONEY_ERR)}). The numbers below leave them out.</div></div>` : '';
 
+  const fileCard = filingCardHtml(m, row);
+
   const foot = `<div class="m-foot"><button class="act act-ghost" onclick="exportMoneyCsv()">Download ${y} as CSV</button>`+
     `<p>Estimates for planning, not tax advice</p></div>`;
 
@@ -2461,7 +2467,58 @@ function moneyBodyHtml(m){
     plBox('Profit', cur(m.net), vs(m.net, prev && prev.net) || (m.income > 0 ? pct(m.net / m.income) + ' margin' : ''), 'hi', '')+
     plBox('Set aside for tax', cur(tax.total), `Keep ${cur(Math.max(0, m.net - tax.total))} after tax`, '', '')+
     `</div>`;
-  return pl + errHtml + flagsHtml + chart + kpis + `<div class="m-grid"><div>${pkgCard}${townCard}</div><div>${taxCard}${payCard}${heardCardHtml(y)}${giftCardHtml()}</div></div>` + foot;
+  return pl + errHtml + flagsHtml + chart + kpis + `<div class="m-grid"><div>${pkgCard}${townCard}</div><div>${taxCard}${payCard}${heardCardHtml(y)}${giftCardHtml()}</div></div>` + fileCard + foot;
+}
+
+/* The year's numbers laid out the way the tax forms ask for them (sole owner,
+   cash basis, standard mileage). Line numbers follow the 2025 Schedule C and SE,
+   which have kept them for years; the note says to check the year's form. */
+function filingCardHtml(m, row){
+  const { y, s, tax } = m;
+  const cat = c => entriesIn(y).filter(e => e.kind==='expense' && (e.category || 'Other')===c).reduce((n, e) => n + (+e.amount_usd || 0), 0);
+  const known = ['Supplies','Equipment','Gas','Insurance','Phone & software','Marketing','Fees'];
+  const otherCat = entriesIn(y).filter(e => e.kind==='expense' && !known.includes(e.category)).reduce((n, e) => n + (+e.amount_usd || 0), 0);
+  const L = (form, line) => `${form}, line ${line}`;
+  const gross = m.income, car = m.mileage + cat('Gas');
+  const other = [['Phone & software', cat('Phone & software')], ['Card and bank fees', m.fees + cat('Fees')],
+    ['Equipment (expensed, de minimis safe harbor)', cat('Equipment')], ['Other', otherCat]].filter(([, v]) => v > 0.005);
+  const otherSum = other.reduce((n, [, v]) => n + v, 0);
+  const totalExp = cat('Marketing') + car + cat('Insurance') + cat('Supplies') + otherSum;
+  const net = gross - totalExp, seBase = Math.max(0, net) * 0.9235;
+  const firstMile = entriesIn(y).filter(e => e.kind==='miles').map(e => String(e.entry_date)).sort()[0];
+  const money = v => cur(v);
+  const opt = (v, label, line, sub) => v > 0.005 ? row(label, money(v), '', sub ? `${line} · ${sub}` : line) : '';
+  const head = t => `<div class="gap"></div><div class="m-fh"><span>${t}</span></div>`;
+  const rows = [
+    `<div class="m-fh"><span>Schedule C · Profit or loss from business</span></div>`,
+    row('Gross receipts', money(gross), '', `${L('Schedule C', 1)} · every job, deposit and tip, card or cash`),
+    opt(cat('Marketing'), 'Advertising', L('Schedule C', 8)),
+    opt(car, 'Car and truck expenses', L('Schedule C', 9), `${s.miles.toLocaleString('en-US')} mi × $${s.mileRate} standard rate`),
+    opt(cat('Insurance'), 'Insurance', L('Schedule C', 15)),
+    opt(cat('Supplies'), 'Supplies', L('Schedule C', 22)),
+    other.map(([k, v]) => row(k, money(v), '', `${L('Schedule C', '27a')} · other expenses (Part V)`)).join(''),
+    row('Total expenses', money(-totalExp), 'less', L('Schedule C', 28)),
+    row('Net profit', money(net), 'sum', L('Schedule C', 31)),
+    head('Vehicle (Schedule C, Part IV)'),
+    row('Placed in service for the business', firstMile ? keyFmt(firstMile, { month:'short', day:'numeric', year:'numeric' }) : '—', '', L('Schedule C', 43)),
+    row('Business miles', s.miles.toLocaleString('en-US'), '', L('Schedule C', '44a')),
+    row('Commuting miles', '0', '', `${L('Schedule C', '44b')} · driving from home to a job isn’t commuting when home is your main place of business`),
+    row('Other miles that year', 'You fill in', '', `${L('Schedule C', '44c')} · odometer now minus odometer in January, minus business miles`),
+    head('Schedule SE · Self-employment tax'),
+    row('Net profit', money(net), '', L('Schedule SE', 2)),
+    row('× 92.35%', money(seBase), '', L('Schedule SE', '4a')),
+    row('Self-employment tax', money(tax.se), 'sum', `${L('Schedule SE', 12)} · ${seBase < 400 ? 'none under $400' : 'carries to Schedule 2'}`),
+    row('Deduction for half of it', money(tax.se / 2), '', `${L('Schedule SE', 13)} · carries to Schedule 1`),
+    head('What’s due'),
+    row('IRS, by April 15, ' + (y + 1), money(tax.irs), 'sum big', tax.fed > 0.5 ? `${money(tax.se)} self-employment + ${money(tax.fed)} income tax` : 'All self-employment tax. Income tax is $0 under the standard deduction'),
+    row('Idaho, Form 40', money(tax.idaho), '', 'Copies from your federal return. File it anyway to get the grocery credit back')
+  ].join('');
+  const gap = Math.abs(net - m.net) > 1 ? `<div class="warn">These lines add to ${money(net)} but the profit above says ${money(m.net)}. Something’s logged oddly; check Expenses.</div>` : '';
+  return `<section class="m-card m-file"><h2>Filing worksheet, ${y} <em>Copy into your tax software</em></h2>${gap}<div class="m-rows">${rows}</div>`+
+    `<p class="m-note">This isn’t a return you can send in. The forms also need your SSN, address and a signature, and the software adds Form 1040, Schedule 1 and 2, and Idaho Form 40 from these numbers. `+
+    `Sole owner, cash basis, standard mileage. Line numbers are from the 2025 forms; check them against the ${y} form. `+
+    (cat('Equipment') ? `For equipment, answer the software’s “assets” questions by choosing to expense each item now (de minimis safe harbor, each item under $2,500). ` : '')+
+    `Estimate for planning, not tax advice.</p></section>`;
 }
 
 /* A smooth line through points that never overshoots (monotone cubic), as an SVG path. */

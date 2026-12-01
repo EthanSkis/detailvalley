@@ -832,6 +832,78 @@
   body.dropping::after{content:'Drop receipts to scan them';position:fixed;inset:12px;z-index:60;display:flex;align-items:center;justify-content:center;
     border:2px dashed var(--accent-ink);border-radius:16px;background:rgba(15,15,16,.82);color:var(--text);font-size:1.25rem;font-weight:500;pointer-events:none}
 
+  /* ---------- Calmer main screens ----------
+     Full-width content, one top bar of controls, details in a drawer that slides
+     in from the right. Numbers sit in plain rows with hairline dividers, lists are
+     rows on the page, sections are separated by a hairline and a heading. The
+     Summary chart is the one thing that keeps a card. */
+  .m-kpi{background:none;border:none;border-radius:0;padding:12px 0}
+  .m-kpis{gap:0 24px}
+  .m-kpi b{font-size:1.625rem}
+  .pl{gap:0 24px}
+  .pl-box,.pl-box.hi{background:none;border:none;box-shadow:none;border-radius:0;padding:12px 0}
+  .tl{background:none;border:none;border-radius:0;border-top:1px solid var(--sep);border-bottom:1px solid var(--sep)}
+  .tl-day{background:none}
+  .m-card:not(.keep){background:none;border:none;border-radius:0;border-top:1px solid var(--sep);padding:20px 0 8px;margin:0}
+  .chip{background:transparent;box-shadow:none}
+  .chip.on{background:var(--card-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--sep)}
+  .chip.on i{color:var(--text-3)}
+  .t-kpis{margin-bottom:8px}
+  @media(min-width:1280px){
+    .d-crumb{justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5;background:var(--bg)}
+    .d-crumb-t{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap}
+    .d-tools{display:flex;align-items:center;gap:8px}
+    .d-tools .search{margin:0;width:260px}
+    .d-tools .search input{height:34px;padding-top:0;padding-bottom:0;font-size:.875rem;padding-right:44px}
+    .d-tools .act{flex:none;min-width:0;height:34px;padding:0 14px;display:inline-flex;align-items:center}
+    .d-tools .dv{height:28px;padding:0 12px}
+    .d-tools .cal-nav,.d-tools .cal-today{height:34px}
+    .d-icon{position:relative;width:34px;height:34px;flex:0 0 34px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:none;border-radius:8px;
+      background:var(--card-2);box-shadow:inset 0 0 0 1px var(--sep);color:var(--text-2);cursor:pointer}
+    .d-bar{margin-top:24px;min-height:0}
+    .d-title{font-size:2.5rem;line-height:1.1}
+    .d-main{gap:24px}
+    /* The drawer */
+    .d-side{position:fixed;top:0;right:0;bottom:0;height:100vh;height:100dvh;width:440px;max-width:90vw;flex:none;z-index:42;
+      padding:56px 24px 24px;transform:translateX(100%);visibility:hidden;
+      box-shadow:-1px 0 0 var(--sep),-24px 0 48px rgba(0,0,0,.35);transition:transform 300ms var(--ease),visibility 0s linear 300ms}
+    .d-side.open{transform:none;visibility:visible;transition:transform 300ms var(--ease)}
+    #dPanel{flex:1;display:flex;flex-direction:column;min-height:0}
+    .d-close{position:absolute;top:12px;right:16px}
+    .d-scrim{position:fixed;inset:0;z-index:41;background:rgba(10,10,11,.45);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease)}
+    .d-scrim.open{opacity:1;pointer-events:auto}
+    /* Numbers in a row, split by hairlines */
+    .m-kpis,.t-kpis .m-kpis{display:flex;gap:0;margin:0}
+    .m-kpi{flex:1 1 0;min-width:0;padding:4px 24px;border-left:1px solid var(--sep);border-radius:0}
+    .m-kpi:first-child{padding-left:0;border-left:none}
+    .m-kpi b{font-size:2rem;line-height:1.15}
+    .pl{display:flex;gap:0;margin:0}
+    .pl-box,.pl-box.hi{flex:1 1 0;min-width:0;padding:4px 32px;border-left:1px solid var(--sep)}
+    .pl-box:first-child{padding-left:0;border-left:none}
+    .pl-box b{font-size:2.5rem;line-height:1.15}
+    .pl-op{right:-10px;width:20px;height:24px;margin-top:-12px;background:var(--bg)}
+    .m-card.keep{padding:24px;border-radius:16px}
+    .m-grid{gap:0 48px}
+    .t-foot{display:none}
+    .m-foot .act{display:none}
+    .t-grid{gap:0 48px}
+  }
+  @media(hover:hover){ .d-icon:hover{background:var(--hover);color:var(--text)} }
+
+  .scan-top{margin-bottom:12px;padding:20px}
+  .scan-top b{font-size:1rem}
+  .sq-wrap{margin-bottom:16px}
+  .sq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 8px;font-family:var(--mono);font-size:.75rem;color:var(--text-2)}
+  .sq-head .lnk{font-family:inherit}
+  .sq{max-height:360px;overflow-y:auto}
+  .sq-row.hot{box-shadow:inset 0 0 0 1px rgba(224,162,58,.45)}
+  .sq-row .sq-act+.sq-act{margin-left:-4px}
+  @media(min-width:1280px){
+    .d-rail{z-index:43}
+    .scan-top{padding:24px 28px;margin-bottom:16px}
+    .sq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  }
+
   /* States: one easing, named properties, hover only where there is a pointer */
   .ghost,.btn,.vw,.chip,.act,.cal-nav,.cal-today,.cal-cell,.ef-check,.pw-eye,.dv,.d-q,.d-mday,.wd-job,.wd-x,.mo-chip,.ag-row{
     transition:background-color 150ms var(--ease),color 150ms var(--ease),transform 150ms var(--ease)}
@@ -976,15 +1048,15 @@
   </div>
 
   <div class="d-main">
-    <div class="d-crumb" id="dCrumb"></div>
-    <div class="d-bar">
-      <div class="d-nav" id="dNav">
-        <button class="cal-nav" onclick="dShift(-1)" aria-label="Earlier"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button class="cal-nav" onclick="dShift(1)" aria-label="Later"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        <button class="cal-today" id="dTodayBtn" onclick="dToday()">Today</button>
-      </div>
-      <div class="d-head"><h1 class="d-title" id="dTitle"></h1><span class="d-sub" id="dSub"></span></div>
-      <div class="d-bar-end">
+    <!-- Top bar: where you are on the left, what you can do here on the right -->
+    <div class="d-crumb">
+      <span class="d-crumb-t" id="dCrumb"></span>
+      <div class="d-tools">
+        <div class="d-nav" id="dNav">
+          <button class="cal-nav" onclick="dShift(-1)" aria-label="Earlier"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="cal-today" id="dTodayBtn" onclick="dToday()">Today</button>
+          <button class="cal-nav" onclick="dShift(1)" aria-label="Later"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
         <nav class="dviews" id="dViews" aria-label="Calendar view">
           <button class="dv" id="dv-days" aria-pressed="true" onclick="setDView('days')">Work days</button>
           <button class="dv" id="dv-month" aria-pressed="false" onclick="setDView('month')">Month</button>
@@ -992,14 +1064,21 @@
         </nav>
         <div class="search" id="dSearchW" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="dSearch" type="search" autocomplete="off" oninput="toolSearch(this.value)" aria-label="Search" aria-keyshortcuts="Meta+K Control+K"><kbd id="dKbd">⌘K</kbd></div>
+        <button class="d-icon" id="dExport" hidden onclick="toolExport()" aria-label="Download as CSV" title="Download as CSV"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
         <button class="act act-pri" id="dAdd" hidden onclick="toolAdd()">Add</button>
       </div>
     </div>
+    <div class="d-bar"><div class="d-head"><h1 class="d-title" id="dTitle"></h1><span class="d-sub" id="dSub"></span></div></div>
     <div class="filters" id="dFilters" hidden></div>
     <div id="dBody"></div>
   </div>
 
-  <aside class="d-side" id="dPanel" aria-label="Selected job"></aside>
+  <!-- Details slide in from the right when something is picked -->
+  <div class="d-scrim" id="dScrim" onclick="closePanel()"></div>
+  <aside class="d-side" id="dSide" aria-label="Details" onkeydown="if(event.key==='Escape'){event.stopPropagation();closePanel()}">
+    <button class="d-icon d-close" onclick="closePanel()" aria-label="Close details" title="Close (Esc)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div id="dPanel"></div>
+  </aside>
 </div>
 
 <!-- Phone editor: a full-screen sheet over the job board -->
@@ -1098,6 +1177,7 @@ function showLogin(notOwner){
   CSEL = null; ISEL = null; XSEL = null; SCANQ = []; SCUR = null; TQ = {}; closeDrawer();
   for(const id of ['jobs','calDay','money','dBody','dPanel','sheet','mBody']) $(id).innerHTML = '';
   $('dPanel').dataset.key = '';
+  shutPanel();
   $('menuBtn').hidden = true;
   $('sheet').hidden = true;
   document.body.classList.remove('in','sheet-open');
@@ -1569,6 +1649,7 @@ function dSelect(id, reveal){
   if(TOOL!=='jobs') setTool('jobs', true);   // opening a job from anywhere goes back to the schedule
   if(reveal) dReveal(dayKey(j.slot_start));
   if(DVIEW==='agenda' && !FILTERS.find(f=>f.id===FILTER).match(j)) FILTER = 'all';
+  openPanel();
   redraw();
   // The views are rebuilt on every change; hand keyboard focus back to the same job.
   const again = from && $(from.id).querySelector(`[data-j="${id}"]`);
@@ -1580,7 +1661,7 @@ function dDay(k){
   dReveal(k);
   const js = JOBS.filter(j=>dayKey(j.slot_start)===k);
   const j = js.find(x=>x.status!=='cancelled') || js[0];
-  if(j){ DSEL = j.id; if(DVIEW==='agenda' && !FILTERS.find(f=>f.id===FILTER).match(j)) FILTER = 'all'; }
+  if(j){ DSEL = j.id; if(DVIEW==='agenda' && !FILTERS.find(f=>f.id===FILTER).match(j)) FILTER = 'all'; openPanel(); }
   redraw();
 }
 /* With nothing picked, open the next job that still needs doing. */
@@ -1598,8 +1679,11 @@ function drawDesk(){
   $('dViews').hidden = !jobs;
   $('dJobsRail').hidden = !jobs;
   $('dSearchW').hidden = !listTool;
-  $('dAdd').hidden = !listTool;
-  $('dTodayBtn').textContent = jobs ? 'Today' : 'This year';
+  $('dAdd').hidden = !(listTool || TOOL==='money');
+  $('dAdd').className = TOOL==='money' ? 'act act-ghost' : 'act act-pri';
+  if(TOOL==='money') $('dAdd').textContent = 'Tax settings';
+  $('dExport').hidden = !['customers','expenses','money'].includes(TOOL);
+  $('dTodayBtn').textContent = jobs ? 'Today' : String(moneyYear());
   for(const v of ['days','month','agenda']){
     $('dv-'+v).classList.toggle('on', v===DVIEW);
     $('dv-'+v).setAttribute('aria-pressed', v===DVIEW);
@@ -1610,7 +1694,6 @@ function drawDesk(){
   drawRail();
   if(TOOL==='money'){ drawMoneyDesk(); return; }
   if(listTool){ drawToolDesk(); return; }
-  dPickDefault();
   if(DVIEW==='days') drawDays(); else if(DVIEW==='month') drawMonth(); else drawAgenda();
   drawPanel();
 }
@@ -1928,7 +2011,7 @@ function startEdit(id){
   if(EDIT && EDIT!==id && !closeEdit()) return;
   const j = JOBS.find(x=>x.id===id); if(!j) return;
   EDIT = id; EDIT_DIRTY = false;
-  if(deskOn()){ DSEL = id; redraw(); }
+  if(deskOn()){ DSEL = id; openPanel(); redraw(); }
   else { $('sheet').innerHTML = editFormHtml(j); $('sheet').hidden = false; document.body.classList.add('sheet-open'); $('sheet').scrollTop = 0; }
   editHint();
   $('e-date').focus({preventScroll:true});
@@ -2078,7 +2161,7 @@ async function deleteEntry(id){
   if(error || !data || !data.length) return toast('Couldn’t delete' + (error ? ': ' + error.message : ''));
   ENTRIES = ENTRIES.filter(x => x.id!==id);
   if(XSEL===id) XSEL = null;
-  toast('Deleted'); if(TOOL==='money') drawMoneyBody(); else { if(SHEET) closeSheet(true); redraw(); }
+  toast('Deleted'); if(TOOL==='money') drawMoneyBody(); else { if(SHEET) closeSheet(true); if(deskOn()) shutPanel(); redraw(); }
 }
 
 const cur = n => (n < -0.5 ? '−' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
@@ -2215,11 +2298,9 @@ function moneyBodyHtml(m){
   const perHr = m.doneMins ? m.earned / (m.doneMins / 60) : 0;
   const kpi = (v, label, sub) => `<div class="m-kpi"><b${/[a-z]{3}/i.test(String(v)) ? ' class="t"' : ''}>${v}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
   const kpis = `<div class="m-kpis">`+
-    kpi(cur(m.earned), 'Earned', plural(m.done.length, 'job') + ' done')+
     kpi(m.done.length ? cur(m.earned / m.done.length) : '—', 'Average job', m.addonRev ? `${cur(m.addonRev)} from add-ons` : '')+
     kpi(perHr ? cur(perHr) : '—', 'Per hour on site', m.doneMins ? `${Math.round(m.doneMins / 6) / 10} hrs worked` : '')+
     kpi(cur(m.bookedAhead), 'Booked ahead', plural(m.ahead.length, 'job'))+
-    kpi(cur(m.lost), 'Cancelled', plural(m.cancelled.length, 'job'))+
     kpi(String(m.custs), 'Customers', m.repeat ? `${m.repeat} came back` : 'No repeats yet')+
     `</div>`;
 
@@ -2289,7 +2370,7 @@ function moneyBodyHtml(m){
   const errHtml = MONEY_ERR ? `<div class="m-flags"><div class="warn">Couldn’t load expenses and tax settings (${esc(MONEY_ERR)}). The numbers below leave them out.</div></div>` : '';
 
   const foot = `<div class="m-foot"><button class="act act-ghost" onclick="exportMoneyCsv()">Download ${y} as CSV</button>`+
-    `<p>Estimates for planning, not tax advice. Per hour is time on site, not drive time. Check the numbers with a tax pro or IRS Free File before you file.</p></div>`;
+    `<p>Estimates for planning, not tax advice</p></div>`;
 
   const outgo = m.fees + s.expenses + m.mileage;
   // A change says what it compares to. Only shown when last year has something to compare against.
@@ -2306,7 +2387,7 @@ function moneyBodyHtml(m){
     plBox('Profit', cur(m.net), vs(m.net, prev && prev.net) || (m.income > 0 ? pct(m.net / m.income) + ' margin' : ''), 'hi', '')+
     plBox('Set aside for tax', cur(tax.total), `Keep ${cur(Math.max(0, m.net - tax.total))} after tax`, '', '')+
     `</div>`;
-  return pl + errHtml + flagsHtml + chart + kpis + `<div class="m-grid"><div>${logCard}${pkgCard}${townCard}</div><div>${taxCard}${payCard}${heardCardHtml(y)}${giftCardHtml()}</div></div>` + foot;
+  return pl + errHtml + flagsHtml + chart + kpis + `<div class="m-grid"><div>${pkgCard}${townCard}</div><div>${taxCard}${payCard}${heardCardHtml(y)}${giftCardHtml()}</div></div>` + foot;
 }
 
 /* A smooth line through points that never overshoots (monotone cubic), as an SVG path. */
@@ -2365,7 +2446,7 @@ function monthChartHtml(m){
   }).join('');
   const best = m.earnedM.indexOf(Math.max(...m.earnedM));
   const outTot = m.expM.reduce((a, b) => a + b, 0);
-  return `<section class="m-card"><h2>By month <em>${m.earned ? `Best: ${MONTHS[best]}, ${cur(m.earnedM[best])}` : 'Nothing done yet'}</em></h2>`+
+  return `<section class="m-card keep"><h2>By month <em>${m.earned ? `Best: ${MONTHS[best]}, ${cur(m.earnedM[best])}` : 'Nothing done yet'}</em></h2>`+
     `<div class="mc">`+
       `<div class="mc-y" aria-hidden="true"><span>${kFmt(max)}</span><span>${kFmt(max / 2)}</span><span>0</span></div>`+
       `<div class="mc-plot">${svgTop}<div class="mc-hits">${hits}</div></div>`+
@@ -2446,8 +2527,6 @@ function moneySetHtml(y){
     `<input id="ts-${name}" name="${name}" type="number" inputmode="decimal" min="0" step="${step}" value="${s[name]}" oninput="saveTaxSetting(this)">`+
     `<p class="ef-hint">${hint}</p></div>`;
   return `<div class="m-side" data-y="${y}" id="taxSet">`+
-    `<div class="m-set"><h2>Log it</h2><p class="ef-hint">Expenses, business miles and income not on the job board live on the Expenses page.</p>`+
-    `<button class="btn" style="margin-top:0" onclick="setTool('expenses')">Open Expenses</button></div>`+
     `<form class="m-set" onsubmit="event.preventDefault()">`+
     `<h2>Tax settings, ${y}</h2>`+
     f('mileRate', 'Mileage rate ($ per mile)', 'IRS standard rate: $0.70 for 2025, $0.725 for 2026. Check irs.gov if it changed.', '0.005')+
@@ -2474,7 +2553,7 @@ function drawMoney(){
 function drawMoneyDesk(){
   const y = moneyYear(), m = moneyStats(y), el = $('dPanel');
   $('dTitle').textContent = `Summary, ${y}`;
-  $('dSub').textContent = `${cur(m.earned)} earned · ${plural(m.done.length, 'job')} done · ${cur(m.bookedAhead)} booked ahead`;
+  $('dSub').textContent = `${plural(m.done.length, 'job')} done · ${cur(m.bookedAhead)} booked ahead`;
   $('dBody').innerHTML = moneyBodyHtml(m);
   el.classList.remove('editing');
   if(el.dataset.key !== 'money' || !el.querySelector(`#taxSet[data-y="${y}"]`)){ el.innerHTML = moneySetHtml(y); el.dataset.key = 'money'; }
@@ -2612,6 +2691,7 @@ function setTool(t, quiet){
   }
   closeDrawer();
   if(SHEET) closeSheet(true);
+  if(t !== TOOL) shutPanel();
   TOOL = t;
   try{ history.replaceState(null, '', t==='jobs' ? location.pathname : '#' + t); }catch(e){}
   const q = TQ[t] || ''; $('dSearch').value = q; $('mSearch').value = q;
@@ -2684,11 +2764,18 @@ function toolBodyHtml(){
   return expBodyHtml();
 }
 function toolAdd(){
+  if(TOOL==='money'){ openPanel(); return; }
   if(!leaveForm()) return;
   if(TOOL==='customers'){ CSEL = null; CMODE = 'new'; }
   else if(TOOL==='inventory'){ ISEL = null; IMODE = 'new'; }
-  else { XSEL = null; XPRE = null; if(SCANQ.length) SCUR = null; }
+  else { XSEL = null; XPRE = null; SCUR = null; }
   showDetail(true);
+}
+
+function toolExport(){
+  if(TOOL==='customers') exportCustomersCsv();
+  else if(TOOL==='expenses') exportExpensesCsv();
+  else if(TOOL==='money') exportMoneyCsv();
 }
 
 /* The detail for whatever is picked: [key, html, isForm]. A form is only
@@ -2709,10 +2796,8 @@ function detailOf(){
     return ['i:view', invViewHtml(it), false];
   }
   const e = XSEL && ENTRIES.find(x => x.id===XSEL);
-  if(!e && SCANQ.length){
-    const q = scanCur();
-    return q ? ['x:scan:' + q.id, scanReviewHtml(q), true] : ['x:queue', scanQueueHtml(), false];
-  }
+  const q = !e && scanCur();
+  if(q) return ['x:scan:' + q.id, scanReviewHtml(q), true];
   return [e ? 'x:' + e.id : 'x:new:' + (XPRE ? XPRE.n : 0), expFormHtml(e || null), true];
 }
 function drawToolPanel(force){
@@ -2724,8 +2809,29 @@ function drawToolPanel(force){
   if($('sc-sum')) scanSum();
 }
 /* Open the picked one: the side panel on a computer, the sheet on a phone. */
+/* The details drawer (computer only; phones use the full-screen sheet). */
+let PANEL = false;
+function openPanel(){
+  if(!deskOn()) return;
+  PANEL = true; $('dSide').classList.add('open'); $('dScrim').classList.add('open');
+}
+function shutPanel(){ PANEL = false; $('dSide').classList.remove('open'); $('dScrim').classList.remove('open'); }
+/* Close it: asks first if something typed would be lost, then forgets the pick. */
+function closePanel(){
+  if(!PANEL) return;
+  if(EDIT && !closeEdit()) return;
+  if(!leaveForm()) return;
+  shutPanel();
+  if(TOOL==='jobs') DSEL = null;
+  if(TOOL==='customers'){ CSEL = null; CMODE = 'view'; }
+  if(TOOL==='inventory'){ ISEL = null; IMODE = 'new'; }
+  if(TOOL==='expenses'){ XSEL = null; XPRE = null; SCUR = null; }
+  redraw();
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape' && PANEL && !document.querySelector('#dSide:focus-within select:focus')) closePanel(); });
+
 function showDetail(focus){
-  if(deskOn()){ redraw(); drawToolPanel(true); }
+  if(deskOn()){ openPanel(); redraw(); drawToolPanel(true); }
   else { SHEET = true; drawSheet(true); }
   if(focus){ const f = (deskOn() ? $('dPanel') : $('sheet')).querySelector('input:not([type=hidden]),select'); if(f) f.focus({preventScroll:true}); }
 }
@@ -2744,7 +2850,7 @@ function sheetBack(){
   // From an edit, back goes to the one being edited; otherwise back to the list.
   if(TOOL==='customers' && CMODE==='edit'){ CMODE = 'view'; drawSheet(true); return; }
   if(TOOL==='inventory' && (IMODE==='edit' || IMODE==='restock') && ISEL){ IMODE = 'view'; drawSheet(true); return; }
-  if(TOOL==='expenses' && SCANQ.length && !XSEL && scanCur() && SCANQ.length > 1){ SCUR = null; drawSheet(true); return; }
+  if(TOOL==='expenses' && !XSEL && scanCur()){ TDIRTY = false; SCUR = null; closeSheet(); return; }
   closeSheet();
 }
 function closeSheet(quiet){
@@ -2834,14 +2940,14 @@ function custFilters(){
   return [['all','All'],['repeat','Repeat'],['upcoming','Booked ahead'],['referrals','Referrals'],['once','One visit'],['none','No jobs yet']]
     .map(([id, label]) => [id, label, cs.filter(CUST_F[id]).length]).filter(f => f[0]==='all' || f[2] || TF.customers===f[0]);
 }
-function custTags(c){
+function custTags(c, max){
   const t = [];
   if(c.repeat) t.push(`<span class="tag cu">Repeat · ${plural(c.live.length, 'visit')}</span>`);
   if(c.referred.length) t.push(`<span class="tag gr">Referred ${c.referred.length}</span>`);
   if(c.refBy) t.push(`<span class="tag">Referral</span>`);
   if(c.next) t.push(`<span class="tag am">Booked ${keyFmt(dayKey(c.next.slot_start), { month:'short', day:'numeric' })}</span>`);
   if(!c.live.length) t.push(`<span class="tag">No jobs yet</span>`);
-  return t.join('');
+  return t.slice(0, max || t.length).join('');
 }
 function custBodyHtml(){
   if(!TOOLS_LOADED && !JOBS.length) return '<p class="empty">Loading…</p>';
@@ -2854,18 +2960,17 @@ function custBodyHtml(){
   const refs = all.filter(c => c.refBy).length;
   const kpi = (v, label, sub) => `<div class="m-kpi"><b${/[a-z]{3}/i.test(String(v)) ? ' class="t"' : ''}>${v}</b><span>${label}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   const kpis = `<div class="t-kpis"><div class="m-kpis">`+
-    kpi(withJobs.length, 'Customers', all.length > withJobs.length ? `+${all.length - withJobs.length} with no jobs yet` : 'Everyone who has booked')+
+    kpi(withJobs.length, 'Customers', all.length > withJobs.length ? `+${all.length - withJobs.length} with no jobs yet` : '')+
     kpi(withJobs.length ? pct(rep.length / withJobs.length) : '—', 'Came back', `${plural(rep.length, 'repeat customer')}`)+
-    kpi(paying.length ? cur(spentAll / paying.length) : '—', 'Spent per customer', 'Jobs done, all time')+
-    kpi(refs, 'Referrals', refs ? (n => `${n===1 ? '1 person' : n + ' people'} sent someone`)(all.filter(c => c.referred.length).length) : 'Nobody named a referrer yet')+
-    kpi(topHeard ? esc(topHeard[0]).replace(/^(A|Our) /, '') : '—', 'Top way in', topHeard ? plural(topHeard[1], 'customer') : 'Asked at booking')+
+    kpi(paying.length ? cur(spentAll / paying.length) : '—', 'Spent per customer', '')+
+    kpi(refs, 'Referrals', topHeard ? `Top source: ${esc(topHeard[0])}` : '')+
     `</div></div>`;
   const err = CUST_ERR ? `<div class="m-flags"><div class="warn">Couldn’t load saved customer details (${esc(CUST_ERR)}). The list below is built from bookings only.</div></div>` : '';
   const cols = '--cols:minmax(0,1.5fr) minmax(0,1.2fr) 52px 84px 104px minmax(0,1fr)';
   const rows = list.map(c => {
     const veh = c.vehicle || c.size;
     return `<button class="tl-row${c.key===CSEL && CMODE!=='new' ? ' sel' : ''}" onclick="pickCust('${esc(c.key)}')">`+
-      `<span><b>${esc(c.name)}</b><small>${esc(fmtPhone(c.phone))}${c.town ? ' · ' + esc(c.town) : ''}</small><span class="tags">${custTags(c)}</span></span>`+
+      `<span><b>${esc(c.name)}</b><small>${esc(fmtPhone(c.phone))}${c.town ? ' · ' + esc(c.town) : ''}</small>${(t => t ? `<span class="tags">${t}</span>` : '')(custTags(c, 1))}</span>`+
       `<span class="x"><span class="${c.vehicle ? '' : 'mut'}">${esc(veh || '—')}</span></span>`+
       `<span class="x n">${c.done.length}</span>`+
       `<span class="n">${cur(c.spent)}${deskOn() ? '' : `<small>${plural(c.done.length, 'job')}</small>`}</span>`+
@@ -2874,9 +2979,8 @@ function custBodyHtml(){
   }).join('');
   const table = `<div class="tl" style="${cols}">`+
     `<div class="tl-head" aria-hidden="true"><span>Customer</span><span>Vehicle</span><span class="n">Jobs</span><span class="n">Spent</span><span class="n">Last job</span><span>Found you via</span></div>`+
-    (rows || `<div class="tl-empty">${all.length ? 'No one matches that.' : 'No customers yet. Everyone who books shows up here, and you can add people from your paper records with Add customer.'}</div>`)+`</div>`;
-  const foot = `<div class="t-foot"><button class="act act-ghost" onclick="exportCustomersCsv()">Download customers as CSV</button>`+
-    `<p>Bookings are matched to a customer by phone number. Repeat means two or more jobs that weren’t cancelled.</p></div>`;
+    (rows || `<div class="tl-empty">${all.length ? 'No one matches that' : 'No customers yet'}</div>`)+`</div>`;
+  const foot = `<div class="t-foot"><button class="act act-ghost" onclick="exportCustomersCsv()">Download as CSV</button></div>`;
   return kpis + err + table + foot;
 }
 function pickCust(key){
@@ -2922,7 +3026,7 @@ function custViewHtml(c){
     (c.notes ? `<div class="pn-sec"><h3>Notes</h3><div class="pn-note">${esc(c.notes)}</div></div>` : '')+
     `<div class="pn-sec"><h3>Job history <em>${plural(c.jobs.length, 'booking')}</em></h3>`+
       (hist ? `<div class="hist">${hist}</div>` : `<p class="ef-hint">No bookings under this phone number yet.</p>`)+`</div>`+
-    (c.rec ? '' : `<p class="ef-hint">Built from their bookings. Edit to save a vehicle, how they found you or notes.</p>`);
+''
 }
 function editCust(){ CMODE = 'edit'; showDetail(true); }
 function custFormHtml(c){
@@ -2962,7 +3066,7 @@ function cancelCust(){
   if(!leaveForm()) return;
   if(CMODE==='edit'){ CMODE = 'view'; showDetail(); return; }
   CMODE = 'view';
-  if(deskOn()) drawToolPanel(true); else closeSheet();
+  if(deskOn()){ TDIRTY = false; closePanel(); } else closeSheet();
 }
 async function saveCust(ev){
   ev.preventDefault();
@@ -2996,7 +3100,7 @@ async function deleteCust(){
   if(error || !data || !data.length) return toast('Couldn’t delete' + (error ? ': ' + error.message : ''));
   CUSTS = CUSTS.filter(x => x.id!==c.rec.id);
   TDIRTY = false;
-  if(!c.jobs.length){ CSEL = null; if(!deskOn()){ closeSheet(true); } }
+  if(!c.jobs.length){ CSEL = null; if(!deskOn()) closeSheet(true); else shutPanel(); }
   CMODE = 'view';
   afterSave(c.jobs.length ? 'Saved details cleared' : 'Customer deleted');
 }
@@ -3078,9 +3182,8 @@ function invBodyHtml(){
   const kpis = `<div class="t-kpis"><div class="m-kpis">`+
     kpi(INV.length, 'Products', (n => n ? plural(n, 'category').replace('categorys', 'categories') : 'No categories')(new Set(INV.map(i => i.category).filter(Boolean)).size))+
     kpi(low.length, 'Low stock', low.length ? esc(low.slice(0, 2).map(i => i.name).join(', ')) + (low.length > 2 ? '…' : '') : 'All stocked')+
-    kpi(cur(stockValue()), 'On the shelf', 'At what you paid')+
-    kpi(cur(supplies), `Supplies, ${y}`, 'From Expenses')+
-    kpi(restocks, `Restocks, ${y}`, 'Logged here')+
+    kpi(cur(stockValue()), 'On the shelf', '')+
+    kpi(cur(supplies), `Supplies, ${y}`, restocks ? plural(restocks, 'restock') : '')+
     `</div></div>`;
   const err = INV_ERR ? `<div class="m-flags"><div class="warn">Couldn’t load inventory (${esc(INV_ERR)}).</div></div>` : '';
   const cols = '--cols:minmax(0,1.6fr) minmax(0,1fr) 150px 72px 84px 84px';
@@ -3102,8 +3205,8 @@ function invBodyHtml(){
   }).join('');
   const table = `<div class="tl" style="${cols}">`+
     `<div class="tl-head" aria-hidden="true"><span>Product</span><span>Category</span><span>On hand</span><span class="n">Low at</span><span class="n">Unit cost</span><span class="n">Value</span></div>`+
-    (rows || `<div class="tl-empty">${INV.length ? 'Nothing matches that.' : 'No products yet. Add what you keep in the trailer: presoak, soap, towels, pads. Set a “low at” number and you’ll get a flag before you run out.'}</div>`)+`</div>`;
-  const foot = `<div class="t-foot"><p>Use − and + after a job to keep counts honest. Restock adds to what’s on hand and logs the purchase under Expenses → Supplies, so it counts against your taxes once.</p></div>`;
+    (rows || `<div class="tl-empty">${INV.length ? 'Nothing matches that' : 'No products yet'}</div>`)+`</div>`;
+  const foot = '';
   return kpis + err + table + foot;
 }
 function pickItem(id){
@@ -3188,7 +3291,7 @@ function cancelItem(){
   if(!leaveForm()) return;
   if(ISEL && INV.some(x => x.id===ISEL)){ IMODE = 'view'; showDetail(); return; }
   IMODE = 'new';
-  if(deskOn()) drawToolPanel(true); else closeSheet();
+  if(deskOn()){ TDIRTY = false; closePanel(); } else closeSheet();
 }
 const numIn = (id, dflt) => { const v = formVal(id); if(v==='') return dflt; const n = Number(v); return isFinite(n) && n >= 0 ? n : NaN; };
 async function saveItem(ev){
@@ -3217,7 +3320,7 @@ async function deleteItem(){
   INV = INV.filter(x => x.id!==it.id);
   for(const e of ENTRIES) if(e.item_id===it.id) e.item_id = null;
   ISEL = null; IMODE = 'new'; TDIRTY = false;
-  if(!deskOn()) closeSheet(true);
+  if(!deskOn()) closeSheet(true); else shutPanel();
   afterSave('Product deleted');
 }
 function invRestockHtml(it){
@@ -3306,7 +3409,6 @@ function expBodyHtml(){
     kpi(cur(s.expenses), 'Logged expenses', plural(entries.filter(e => e.kind==='expense').length, 'receipt'))+
     kpi(cur(m.fees), 'Card fees', m.deps ? `Auto, ${plural(m.deps, 'Stripe deposit')}` : 'No deposits yet')+
     kpi(cur(m.mileage), 'Mileage', s.miles ? `${s.miles.toLocaleString('en-US')} mi × $${s.mileRate}` : 'No miles logged')+
-    kpi(top ? esc(top[0]) : '—', 'Biggest category', top ? cur(top[1]) : 'Nothing logged')+
     `</div></div>`;
   const flags = [];
   const gas = byCat.Gas || 0;
@@ -3318,15 +3420,15 @@ function expBodyHtml(){
   const bar = (label, v, auto) => `<div class="bar-row"><span>${esc(label)}</span><span>${cur(v)}</span><i class="${auto ? 'auto' : ''}" style="width:${Math.max(2, v / barTop * 100)}%"></i></div>`;
   const bars = cats.map(([k, v]) => bar(k, v)).join('') + (m.fees ? bar('Card fees (automatic)', m.fees, true) : '') + (m.mileage ? bar('Mileage', m.mileage, true) : '');
   const catCard = `<section class="m-card"><h2>Where it went <em>${y}</em></h2>${bars ? `<div class="bars">${bars}</div>` : '<p class="m-note" style="margin:0">Nothing yet.</p>'}`+
-    `<p class="m-note">Outlined bars are figured for you: card fees from Stripe deposits, mileage from the miles you log. Don’t also log them as expenses.</p></section>`;
+    `</section>`;
   const hasAbn = ENTRIES.some(e => /\bABN\b|assumed business/i.test(e.note || ''));
-  const starter = entries.length < 6 ? `<section class="m-card"><h2>Start here</h2><div class="quick">`+
-    `<button onclick="if(SCANQ.length){scanShow(true)}else{toolAdd();setTimeout(()=>{const f=$('x-file');if(f)f.click()},50)}">Scan receipts</button>`+
+  const starter = !entries.length ? `<section class="m-card"><h2>Start here</h2><div class="quick">`+
+
     (hasAbn ? '' : `<button onclick="prefillExp('expense','Fees',25,'Idaho assumed business name (ABN) filing')">$25 ABN filing fee</button>`)+
     `<button onclick="prefillExp('expense','Supplies','','Summer supplies')">Summer supplies</button>`+
     `<button onclick="prefillExp('miles','','','Drive to a job')">Miles to a job</button>`+
     `<button onclick="prefillExp('income','Tips','','Tip')">A tip</button></div>`+
-    `<p class="m-note">Dig up the receipts from this summer. Anything bought for the business counts: chemicals, towels, the pressure washer, the extractor.</p></section>` : '';
+    `</section>` : '';
 
   const cols = '--cols:76px minmax(0,1.6fr) minmax(0,1fr) 96px';
   let rows = '', lastM = '';
@@ -3345,9 +3447,8 @@ function expBodyHtml(){
   const table = `<div class="tl" style="${cols}">`+
     `<div class="tl-head" aria-hidden="true"><span>Date</span><span>What</span><span>Category</span><span class="n">Amount</span></div>`+
     (rows || `<div class="tl-empty">${entries.length ? 'Nothing matches that.' : `Nothing logged for ${y} yet.`}</div>`)+`</div>`;
-  const foot = `<div class="t-foot"><button class="act act-ghost" onclick="exportExpensesCsv()">Download ${y} expenses as CSV</button>`+
-    `<p>Keep every receipt (a photo is fine). Card fees are counted automatically from Stripe deposits.</p></div>`;
-  return kpis + flagsHtml + (deskOn() ? `<div class="t-grid"><div>${table}</div><div>${starter}${catCard}</div></div>` : starter + table + catCard) + foot;
+  const foot = `<div class="t-foot"><button class="act act-ghost" onclick="exportExpensesCsv()">Download as CSV</button></div>`;
+  return scanBoxHtml() + kpis + flagsHtml + (deskOn() ? `<div class="t-grid"><div>${table}</div><div>${starter}${catCard}</div></div>` : starter + table + catCard) + foot;
 }
 function pickEntry(id){
   if(!leaveForm()) return;
@@ -3368,7 +3469,7 @@ function expFormHtml(e){
   const linked = e && e.item_id && INV.find(i => i.id===e.item_id);
   return `<form class="ef" id="expForm" data-kind="${p.kind}" novalidate oninput="TDIRTY=true" onsubmit="saveExp(event)">
     <h2 class="ef-title">${e ? 'Edit entry' : 'Log it'}</h2>
-    ${e ? (e.receipt_path ? `<button type="button" class="lnk" style="align-self:flex-start" onclick="openReceipt('${esc(e.receipt_path)}')">${CLIP}View receipt</button>` : '') : scanZoneHtml()}
+    ${e && e.receipt_path ? `<button type="button" class="lnk" style="align-self:flex-start" onclick="openReceipt('${esc(e.receipt_path)}')">${CLIP}View receipt</button>` : ''}
     <div class="viewswitch" role="group" aria-label="What to log" style="margin:0">${kb('expense')}${kb('miles')}${kb('income')}</div>
     <div class="ef-row">
       <div><label for="x-date">Date</label><input id="x-date" type="date" value="${esc(p.date)}"></div>
@@ -3432,6 +3533,7 @@ async function saveExp(ev){
   const y = +String(data.entry_date).slice(0, 4);
   XSEL = null; XPRE = null; TDIRTY = false;
   if(!deskOn() && SHEET) closeSheet(true);
+  if(deskOn() && e) shutPanel();   // an edit is done; a new entry leaves the form open for the next one
   afterSave(e ? 'Saved' : y===moneyYear() ? 'Logged' : `Logged under ${y}`);
   if(deskOn()){ const a = $('x-amt'); if(a && !e) a.focus(); }
 }
@@ -3446,37 +3548,63 @@ function exportExpensesCsv(){
 }
 
 /* ---------- Scan receipts ----------
-   Drop any number of photos or PDFs on the Expenses page (or pick several).
-   Each one is saved to the private "receipts" bucket (kept for taxes) and read
-   by the receipt-scan edge function, three at a time. Finished ones open for a
-   quick check, one after another, or "Log all ready" logs them as read. Ticked
-   items become expenses with the receipt attached; items that match an
-   Inventory product can add to its count. See supabase/functions/receipt-scan. */
+   The scan box sits at the top of the Expenses page. Drop any number of photos
+   or PDFs on the page (or pick several): every file uploads at once to the
+   private "receipts" bucket (kept for taxes), and the receipt-scan edge function
+   reads up to six at a time. Each receipt logs itself as soon as it's read:
+   Claude's categories, items it marked Other left out, tax and shipping spread
+   across the rest, matching Inventory products restocked. Only possible
+   duplicates and receipts with missing amounts wait to be checked. Every logged
+   receipt can be edited or undone from the list. See supabase/functions/receipt-scan. */
 const CLIP = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex-basis:14px;margin:0 6px -2px 0;color:var(--text-3)"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>';
 const SCAN_ICO = '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h10M7 12h10M7 16h6"/>';
-let SCANQ = [];          // receipts in this batch, in the order they were added
-let SCUR = null;         // id of the one open for review
-let SCAN_N = 0, SCAN_BUSY = 0;
-const SCAN_AT_ONCE = 3;
+let SCANQ = [];          // receipts dropped this session, newest batch last
+let SCUR = null;         // id of the one open to check
+let SCAN_N = 0, SCAN_READING = 0;
+const READ_AT_ONCE = 6;  // Claude reads this many at once; uploads all run together
 const SCAN_ERR = {
-  no_key: 'Receipt reading isn’t switched on yet. Add an ANTHROPIC_API_KEY secret to the Supabase project (Edge Functions → Secrets).',
-  bad_key: 'The Anthropic API key in Supabase was rejected. Check the ANTHROPIC_API_KEY secret.',
-  busy: 'Claude is busy. Try this one again in a minute.',
-  refused: 'Claude wouldn’t read this file. Log it by hand.',
+  no_key: 'Receipt reading isn’t switched on. Add the ANTHROPIC_API_KEY secret in Supabase.',
+  bad_key: 'The Anthropic API key in Supabase was rejected.',
+  busy: 'Claude was busy. Retry in a minute.',
+  refused: 'Claude wouldn’t read this one. Log it by hand.',
   too_big: 'Too big. Use a smaller photo or a PDF under 15 MB.',
-  file_type: 'Use a photo (JPG, PNG) or a PDF.',
+  file_type: 'Use a photo or a PDF.',
   signed_out: 'Your sign-in expired. Sign out and back in.',
   forbidden: 'This account can’t read receipts.'
 };
 const uid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 const money2 = n => '$' + (+n).toFixed(2);
+const scanBusy = q => ['queued','uploading','waiting','reading','logging'].includes(q.status);
 
-function scanZoneHtml(){
-  return `<label class="scan" for="x-file">
+/* Top of the Expenses page: the box, and the list of what's been dropped. */
+function scanBoxHtml(){
+  return `<label class="scan scan-top" for="x-file">
     ${ICO(SCAN_ICO)}
-    <span><b>Scan receipts</b><small>${deskOn() ? 'Drop photos or PDFs anywhere on this page, or click to pick. As many as you like.' : 'Take a photo or pick several. Claude fills in the rest.'}</small></span>
+    <span><b>Scan receipts</b><small>${deskOn() ? 'Drop photos or PDFs anywhere on this page, or click to pick. As many as you like.' : 'Take a photo or pick several at once'}</small></span>
     <input type="file" id="x-file" accept="image/*,application/pdf" multiple hidden onchange="scanFiles(this.files);this.value=''">
-  </label>`;
+  </label>` + scanListHtml();
+}
+function scanListHtml(){
+  if(!SCANQ.length) return '';
+  const busy = SCANQ.filter(scanBusy).length, logged = SCANQ.filter(x => x.status==='logged');
+  const check = SCANQ.filter(x => x.status==='ready').length, failed = SCANQ.filter(x => x.status==='error').length;
+  const head = [busy ? `${busy} reading` : '', logged.length ? `${logged.length} logged, ${money2(logged.reduce((n, q) => n + q.logged, 0))}` : '',
+    check ? `${check} to check` : '', failed ? `${failed} didn’t work` : ''].filter(Boolean).join(' · ');
+  const row = q => {
+    const st = { queued:'Waiting', uploading:'Uploading', waiting:'Waiting to read', reading:'Reading', logging:'Logging',
+      ready: q.why || 'Check this one', logged: `Logged ${money2(q.logged)} · ${plural(q.count, 'item')}${q.restocked ? ` · restocked ${q.restocked}` : ''}`,
+      error: q.msg, undone:'Undone' }[q.status];
+    const icon = scanBusy(q) ? '<i class="spin"></i>'
+      : `<i class="dot ${q.status==='logged' ? 's-completed' : q.status==='ready' ? 's-pending' : q.status==='error' ? 'rd' : 's-cancelled'}"></i>`;
+    const what = q.vendor ? `${esc(q.vendor)}${q.date ? ' · ' + keyFmt(q.date, { month:'short', day:'numeric' }) : ''}${q.total != null ? ' · ' + money2(q.total) : ''}` : esc(q.name);
+    const acts = q.status==='ready' ? `<button class="act act-pri sq-act" onclick="scanOpen('${q.id}')">Check</button>`
+      : q.status==='logged' ? `<button class="act act-ghost sq-act" onclick="scanEdit('${q.id}')">Edit</button><button class="act act-ghost sq-act" onclick="scanUndo('${q.id}')">Undo</button>`
+      : q.status==='error' ? `<button class="act act-ghost sq-act" onclick="scanRetry('${q.id}')">Retry</button>` : '';
+    return `<div class="sq-row${q.status==='ready' ? ' hot' : ''}">${icon}<span><b>${what}</b><small>${esc(st || '')}</small></span>${acts}</div>`;
+  };
+  return `<section class="sq-wrap" aria-live="polite"><div class="sq-head"><span>${head}</span>`+
+    (busy ? '' : `<button class="lnk" onclick="scanClear()">Clear list</button>`) + `</div>`+
+    `<div class="sq">${SCANQ.slice().reverse().map(row).join('')}</div></section>`;
 }
 
 /* Drop anywhere on the Expenses page. */
@@ -3498,18 +3626,11 @@ function scanFiles(list){
   const ok = files.filter(f => /^image\/|^application\/pdf$/.test(f.type) || /\.(heic|heif|pdf|jpe?g|png|webp)$/i.test(f.name));
   if(ok.length < files.length) toast(`Skipped ${plural(files.length - ok.length, 'file')} that isn’t a photo or PDF`);
   if(!ok.length) return;
-  if(TOOL!=='expenses') setTool('expenses', true);
-  XSEL = null; XPRE = null; TDIRTY = false;
-  for(const f of ok) SCANQ.push({ id: 's' + (++SCAN_N), file: f, name: f.name, status: 'queued' });
-  scanShow(true);
-  scanPump();
-}
-function scanPump(){
-  while(SCAN_BUSY < SCAN_AT_ONCE){
-    const q = SCANQ.find(x => x.status==='queued'); if(!q) break;
-    SCAN_BUSY++;
-    scanOne(q).catch(() => scanFail(q, 'Something went wrong with this one. Try again.')).finally(() => { SCAN_BUSY--; scanPump(); });
-  }
+  if(TOOL!=='expenses') setTool('expenses');
+  const batch = ok.map(f => ({ id: 's' + (++SCAN_N), file: f, name: f.name, status: 'queued' }));
+  SCANQ.push(...batch);
+  for(const q of batch) scanUpload(q);   // every upload at once
+  scanRefresh();
 }
 /* Photos are shrunk to 2000px on the long side: plenty for the text, a fraction of the size. PDFs go as they are. */
 async function shrinkImage(file){
@@ -3525,10 +3646,10 @@ async function shrinkImage(file){
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
   return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
 }
-function scanFail(q, msg){ q.status = 'error'; q.msg = msg; scanChanged(); }
-async function scanOne(q){
-  q.status = 'uploading'; q.msg = ''; scanChanged();
-  if(!q.path){
+function scanFail(q, msg){ q.status = 'error'; q.msg = msg; scanRefresh(); }
+async function scanUpload(q){
+  q.status = 'uploading'; scanRefresh();
+  try{
     let blob;
     try{ blob = await shrinkImage(q.file); }
     catch(e){ return scanFail(q, 'This browser can’t open that photo format. Screenshot it or export it as a JPG.'); }
@@ -3537,23 +3658,32 @@ async function scanOne(q){
     const path = `${todayKey().slice(0, 7)}/${uid()}.${ext}`;
     const up = await sb.storage.from('receipts').upload(path, blob, { contentType: blob.type || 'image/jpeg' });
     if(up.error) return scanFail(q, 'Couldn’t upload: ' + up.error.message);
-    q.path = path;
+    q.path = path; q.status = 'waiting'; scanRefresh();
+    scanPump();
+  }catch(e){ scanFail(q, 'Couldn’t upload this one. Retry.'); }
+}
+function scanPump(){
+  while(SCAN_READING < READ_AT_ONCE){
+    const q = SCANQ.find(x => x.status==='waiting'); if(!q) break;
+    SCAN_READING++;
+    scanRead(q).catch(() => scanFail(q, 'Something went wrong. Retry.')).finally(() => { SCAN_READING--; scanPump(); });
   }
-  if(!SCANQ.includes(q)) return;
-  q.status = 'reading'; scanChanged();
+}
+async function scanRead(q){
+  q.status = 'reading'; scanRefresh();
   const { data, error } = await sb.functions.invoke('receipt-scan', { body: { path: q.path } });
-  if(!SCANQ.includes(q)) return;   // removed while Claude was reading
+  if(!SCANQ.includes(q)) return;
   if(error){
     let code = ''; try{ code = (await error.context.json()).error; }catch(e){}
-    return scanFail(q, SCAN_ERR[code] || 'Couldn’t read it. Try again, or log it by hand.');
+    return scanFail(q, SCAN_ERR[code] || 'Couldn’t read it. Retry, or log it by hand.');
   }
   const r = data && data.receipt;
-  if(!r) return scanFail(q, 'Couldn’t read it. Try again, or log it by hand.');
-  if(r.is_receipt === false) return scanFail(q, 'Doesn’t look like a receipt. Try a clearer photo, or log it by hand.');
+  if(!r) return scanFail(q, 'Couldn’t read it. Retry, or log it by hand.');
+  if(r.is_receipt === false) return scanFail(q, 'Doesn’t look like a receipt.');
   let items = (r.items || []).filter(i => i && i.name);
   if(!items.length && r.total) items = [{ name: r.vendor || 'Receipt', amount: r.total, category: 'Other', quantity: null, unit: null, inventory_id: null }];
   Object.assign(q, {
-    status: 'ready', vendor: r.vendor || '', notes: r.notes || '', spread: true,
+    vendor: r.vendor || '', notes: r.notes || '', spread: true,
     date: /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') ? r.date : todayKey(), dateFound: !!r.date,
     extra: Math.round(((+r.tax || 0) + (+r.shipping || 0)) * 100) / 100, total: r.total == null ? null : +r.total,
     items: items.map(i => ({ use: i.category !== 'Other' || items.length === 1, name: String(i.name).slice(0, 200),
@@ -3561,66 +3691,81 @@ async function scanOne(q){
       category: EXPENSE_CATS.includes(i.category) ? i.category : 'Other',
       qty: i.quantity == null ? 1 : +i.quantity, inv: i.inventory_id || '', restock: !!i.inventory_id }))
   });
+  // Log it now, unless something needs a human.
   q.dupe = scanDupe(q);
-  scanChanged();
+  const missing = q.items.some(it => it.use && !(+it.amount > 0)) || !q.items.some(it => it.use);
+  q.why = q.dupe ? 'Possible duplicate' : missing ? 'Missing an amount' : !q.dateFound ? 'No date on the receipt' : '';
+  if(q.why){ q.status = 'ready'; return scanRefresh(); }
+  q.status = 'logging'; scanRefresh();
+  const err = await scanLog(q);
+  if(err){ q.status = 'ready'; q.why = 'Couldn’t log it automatically'; }
+  scanRefresh();
 }
-/* Same store, same day, same total as another in the batch, or already logged. */
+/* Same store, same day, same total as another dropped receipt, or already logged. */
 function scanDupe(q){
-  const twin = SCANQ.find(x => x !== q && x.vendor && x.vendor===q.vendor && x.date===q.date && x.total===q.total && x.status!=='error');
-  if(twin) return `Looks like the same receipt as another one in this batch (${twin.vendor}, ${shortKey(twin.date)}).`;
+  const twin = SCANQ.find(x => x !== q && x.vendor && x.vendor===q.vendor && x.date===q.date && x.total===q.total && ['logged','ready','logging'].includes(x.status));
+  if(twin) return `Same store, day and total as another receipt you dropped (${twin.vendor}, ${shortKey(twin.date)}).`;
   if(q.vendor && ENTRIES.some(e => String(e.entry_date)===q.date && (e.note || '').endsWith(`(${q.vendor})`)))
     return `You already logged something from ${q.vendor} on ${shortKey(q.date)}. Skip this one if it’s the same receipt.`;
   return '';
 }
-/* Status changed: open the next one to check if nothing is open, then repaint. */
-function scanChanged(){
-  const cur = SCANQ.find(x => x.id===SCUR);
-  if(!cur || cur.status!=='ready'){
-    const next = SCANQ.find(x => x.status==='ready');
-    if(!cur || ['logged','skipped'].includes(cur.status)) SCUR = next ? next.id : null;
-  }
-  scanShow();
-}
-function scanShow(open){
-  if(TOOL!=='expenses') return;
-  if(deskOn()){ if(open) redraw(); drawToolPanel(); $('dBody').innerHTML = toolBodyHtml(); }
-  else if(SHEET || open){ SHEET = true; drawSheet(open); }
+/* Repaint the list (and the numbers, once things get logged) without touching an open form. */
+let scanRefreshT = null;
+function scanRefresh(){
+  clearTimeout(scanRefreshT);
+  scanRefreshT = setTimeout(() => {
+    drawNav();
+    if(TOOL!=='expenses') return;
+    if(deskOn()){
+      $('dBody').innerHTML = toolBodyHtml();
+      const [title, sub] = toolTitle(); $('dTitle').textContent = title; $('dSub').textContent = sub; muteYear();
+      $('dFilters').innerHTML = toolFiltersHtml();
+    } else if($('mBody')){ $('mBody').innerHTML = toolBodyHtml(); $('mFilters').innerHTML = toolFiltersHtml(); }
+  }, 60);
 }
 const scanCur = () => SCANQ.find(x => x.id===SCUR && x.status==='ready');
-const scanLeft = () => SCANQ.filter(x => !['logged','skipped'].includes(x.status));
-
-/* The batch, while nothing is open to check. */
-function scanQueueHtml(){
-  const done = SCANQ.filter(x => ['ready','logged','skipped','error'].includes(x.status)).length;
-  const ready = SCANQ.filter(x => x.status==='ready'), working = SCANQ.some(x => ['queued','uploading','reading'].includes(x.status));
-  const row = q => {
-    const st = { queued:'Waiting', uploading:'Uploading', reading:'Reading', ready:'Ready to check', logged:'Logged', skipped:'Skipped', error:'Didn’t work' }[q.status];
-    const icon = ['queued','uploading','reading'].includes(q.status) ? '<i class="spin"></i>'
-      : `<i class="dot ${q.status==='logged' ? 's-completed' : q.status==='ready' ? 's-pending' : q.status==='error' ? 'rd' : 's-cancelled'}"></i>`;
-    const what = q.vendor ? `${esc(q.vendor)}${q.total != null ? ' · ' + money2(q.total) : ''}` : esc(q.name);
-    const act = q.status==='ready' ? `<button class="act act-ghost sq-act" onclick="scanOpen('${q.id}')">Check</button>`
-      : q.status==='error' ? `<button class="act act-ghost sq-act" onclick="scanRetry('${q.id}')">Retry</button>` : '';
-    return `<div class="sq-row">${icon}<span><b>${what}</b><small>${st}${q.status==='error' ? ': ' + esc(q.msg) : q.date && q.vendor ? ' · ' + shortKey(q.date) : ''}${q.dupe && q.status==='ready' ? ' · possible duplicate' : ''}</small></span>${act}</div>`;
-  };
-  return `<div class="pn-head"><div><h2 class="pn-name">Receipts</h2><p class="ef-hint" style="margin-top:6px">${done} of ${SCANQ.length} read${working ? ' · Claude is working on the rest' : ''}</p></div></div>`+
-    `<div class="sq">${SCANQ.map(row).join('')}</div>`+
-    (ready.length ? `<div class="actions"><button class="act act-pri" onclick="scanOpen('${ready[0].id}')">Check ${ready.length===1 ? 'it' : 'one by one'}</button>`+
-      (ready.length > 1 ? `<button class="act act-ghost" onclick="scanLogAll()">Log all ${ready.length} as read</button>` : '') + `</div>` : '')+
-    `<div class="actions"><button class="act act-ghost" onclick="$('x-more').click()">Add more</button>`+
-      `<button class="act act-ghost" onclick="scanDone()">${scanLeft().length ? 'Stop and clear' : 'Done'}</button></div>`+
-    `<input type="file" id="x-more" accept="image/*,application/pdf" multiple hidden onchange="scanFiles(this.files);this.value=''">`+
-    (ready.length > 1 ? `<p class="ef-hint">“Log all” keeps Claude’s categories, leaves out items it marked Other, and spreads tax across the rest. Check the list after.</p>` : '');
+function scanOpen(id){ if(!leaveForm()) return; SCUR = id; XSEL = null; showDetail(); }
+function scanRetry(id){
+  const q = SCANQ.find(x => x.id===id); if(!q) return;
+  if(q.path){ q.status = 'waiting'; scanRefresh(); scanPump(); } else scanUpload(q);
 }
-function scanOpen(id){ if(!leaveForm()) return; SCUR = id; scanShow(true); }
-function scanList(){ if(!leaveForm()) return; SCUR = null; TDIRTY = false; scanShow(true); }
-function scanRetry(id){ const q = SCANQ.find(x => x.id===id); if(!q) return; q.status = 'queued'; scanShow(); scanPump(); }
-async function scanDone(){
-  const loose = SCANQ.filter(x => x.path && !['logged'].includes(x.status));
-  const pending = SCANQ.filter(x => ['queued','uploading','reading','ready'].includes(x.status)).length;
-  if(pending && !confirm(`Clear ${plural(pending, 'receipt')} that ${pending===1 ? 'isn’t' : 'aren’t'} logged yet?`)) return;
-  if(loose.length) sb.storage.from('receipts').remove(loose.map(x => x.path));   // nothing points at them
-  SCANQ = []; SCUR = null; TDIRTY = false;
-  if(deskOn()){ redraw(); drawToolPanel(true); } else { closeSheet(); }
+/* Take a logged receipt back off the books: its expenses go, restocked counts come back down. */
+async function scanUnlog(q){
+  if(q.entryIds && q.entryIds.length){
+    const { error } = await sb.from('money_entries').delete().in('id', q.entryIds);
+    if(error){ toast('Couldn’t undo: ' + error.message); return false; }
+    ENTRIES = ENTRIES.filter(e => !q.entryIds.includes(e.id));
+  }
+  for(const r of q.restocks || []){
+    const it = INV.find(x => x.id===r.id); if(!it) continue;
+    const res = await sb.from('inventory_items').update({ on_hand: Math.max(0, Math.round((+it.on_hand - r.qty) * 100) / 100), updated_at: nowIso() }).eq('id', it.id).select().single();
+    if(!res.error) Object.assign(it, res.data);
+  }
+  q.entryIds = []; q.restocks = [];
+  return true;
+}
+async function scanUndo(id){
+  const q = SCANQ.find(x => x.id===id); if(!q || q.status!=='logged') return;
+  if(!(await scanUnlog(q))) return;
+  q.status = 'undone';
+  if(q.path) sb.storage.from('receipts').remove([q.path]);
+  toast(`Undid ${q.vendor || 'that receipt'}`);
+  scanRefresh();
+}
+/* Fix one Claude got wrong: take it back off the books and open it to check. */
+async function scanEdit(id){
+  const q = SCANQ.find(x => x.id===id); if(!q || q.status!=='logged') return;
+  if(!(await scanUnlog(q))) return;
+  q.status = 'ready'; q.why = 'Editing';
+  scanRefresh(); scanOpen(id);
+}
+function scanClear(){
+  const open = SCANQ.filter(x => x.status==='ready');
+  if(open.length && !confirm(`${plural(open.length, 'receipt')} still ${open.length===1 ? 'needs' : 'need'} checking. Clear ${open.length===1 ? 'it' : 'them'} without logging?`)) return;
+  const loose = SCANQ.filter(x => x.path && ['ready','error'].includes(x.status)).map(x => x.path);
+  if(loose.length) sb.storage.from('receipts').remove(loose);   // nothing points at them
+  SCANQ = SCANQ.filter(scanBusy); SCUR = null;
+  scanRefresh();
 }
 
 /* Tax and shipping split across the items by price, so what's logged adds up to what was paid. */
@@ -3641,12 +3786,10 @@ function scanSum(){
   const q = scanCur(), el = $('sc-sum'); if(!q || !el) return;
   const on = scanRows(q).filter(r => r.use), sum = on.reduce((n, r) => n + r.final, 0);
   el.innerHTML = `Logging <b>${money2(sum)}</b> in ${plural(on.length, 'expense')}` + (q.total != null ? ` · receipt total ${money2(q.total)}` : '');
-  const more = SCANQ.some(x => x !== q && ['queued','uploading','reading','ready'].includes(x.status));
-  $('sc-save').textContent = !on.length ? 'Nothing ticked' : more ? `Log ${on.length} & next` : `Log ${plural(on.length, 'expense')}`;
+  $('sc-save').textContent = on.length ? `Log ${plural(on.length, 'expense')}` : 'Nothing ticked';
   $('sc-save').disabled = !on.length;
 }
 function scanReviewHtml(q){
-  const pos = SCANQ.indexOf(q) + 1;
   const rows = q.items.map((it, i) => {
     const inv = it.inv && INV.find(x => x.id===it.inv);
     return `<div class="sc-item${it.use ? '' : ' off'}">
@@ -3662,45 +3805,36 @@ function scanReviewHtml(q){
     </div>`;
   }).join('');
   return `<form class="ef" id="scanForm" data-q="${q.id}" novalidate oninput="TDIRTY=true;scanSum()" onsubmit="saveScan(event)">
-    <h2 class="ef-title">Check the receipt${SCANQ.length > 1 ? ` <span class="sc-pos">${pos} of ${SCANQ.length}</span>` : ''}</h2>
-    <div class="sc-head"><span><b>${esc(q.vendor) || 'Receipt'}</b><small>Read by Claude. Fix anything it got wrong.</small></span>
+    <h2 class="ef-title">Check the receipt</h2>
+    <div class="sc-head"><span><b>${esc(q.vendor) || 'Receipt'}</b><small>Fix anything Claude got wrong</small></span>
       <button type="button" class="lnk" onclick="openReceipt('${esc(q.path)}')">${CLIP}View</button></div>
     ${q.dupe ? `<div class="warn">${esc(q.dupe)}</div>` : ''}
     ${q.notes ? `<div class="warn">${esc(q.notes)}</div>` : ''}
     <div><label for="sc-date">Date bought</label><input id="sc-date" type="date" value="${q.date}">
-      ${q.dateFound ? '' : '<p class="ef-hint" style="margin-top:6px">No date on the receipt, so it’s set to today.</p>'}</div>
+      ${q.dateFound ? '' : '<p class="ef-hint" style="margin-top:6px">No date on the receipt, so it’s set to today</p>'}</div>
     <fieldset><legend>Items <span style="color:var(--text-3);font-weight:400">· untick anything personal</span></legend><div class="sc-list">${rows}</div></fieldset>
     ${q.extra ? `<label class="ef-inline"><input type="checkbox" id="sc-spread"${q.spread ? ' checked' : ''}> Spread ${money2(q.extra)} tax and shipping across the items</label>` : ''}
     <p class="sc-sum" id="sc-sum"></p>
     <div class="msg" role="alert"></div>
     <div class="actions">
       <button class="act act-pri" id="sc-save">Log expenses</button>
-      <button type="button" class="act act-ghost" onclick="scanSkip('${q.id}')">Skip</button>
+      <button type="button" class="act act-ghost" onclick="scanSkip('${q.id}')">Don’t log</button>
     </div>
-    ${SCANQ.length > 1 ? `<button type="button" class="lnk" style="align-self:flex-start" onclick="scanList()">See all ${SCANQ.length} receipts</button>` : ''}
   </form>`;
 }
 function scanSkip(id){
   const q = SCANQ.find(x => x.id===id); if(!q) return;
   if(TDIRTY && !confirm('Skip this receipt without logging it?')) return;
-  q.status = 'skipped'; TDIRTY = false;
+  q.status = 'undone'; TDIRTY = false;
   if(q.path) sb.storage.from('receipts').remove([q.path]);
-  scanAfter();
+  scanClose();
 }
-/* After one is logged or skipped: the next one ready, the list, or done. */
-function scanAfter(){
-  const next = SCANQ.find(x => x.status==='ready');
-  SCUR = next ? next.id : null;
-  if(!scanLeft().length){
-    const n = SCANQ.filter(x => x.status==='logged').length;
-    SCANQ = []; SCUR = null;
-    if(deskOn()){ redraw(); drawToolPanel(true); } else closeSheet();
-    if(n > 1) toast(`All ${n} receipts logged`);
-    return;
-  }
-  scanShow(true);
+function scanClose(){
+  SCUR = null; TDIRTY = false;
+  if(deskOn()) shutPanel(); else if(SHEET) closeSheet(true);
+  redraw();
 }
-/* Log one receipt's ticked items (and restocks). Returns an error message or ''. */
+/* Log one receipt's ticked items (and restocks), remembering what to undo. Returns an error message or ''. */
 async function scanLog(q){
   const rows = scanRows(q).filter(r => r.use);
   if(!q.date) return 'Pick the date';
@@ -3712,13 +3846,15 @@ async function scanLog(q){
     note: (r.name + vendor).slice(0, 300), receipt_path: q.path, item_id: r.inv && r.restock ? r.inv : null }));
   const { data, error } = await sb.from('money_entries').insert(ins).select();
   if(error) return 'Couldn’t log: ' + error.message;
-  q.status = 'logged'; q.logged = rows.reduce((n, r) => n + r.final, 0);
+  q.status = 'logged'; q.logged = rows.reduce((n, r) => n + r.final, 0); q.count = rows.length;
+  q.entryIds = data.map(e => e.id); q.restocks = []; q.restocked = 0;
   ENTRIES = ENTRIES.concat(data).sort((a, b) => String(b.entry_date).localeCompare(String(a.entry_date)) || String(b.created_at).localeCompare(String(a.created_at)));
   for(const r of rows){
     const it = r.inv && r.restock && r.qty > 0 && INV.find(x => x.id===r.inv); if(!it) continue;
     const res = await sb.from('inventory_items').update({ on_hand: Math.round((+it.on_hand + r.qty) * 100) / 100,
       unit_cost: Math.round(r.final / r.qty * 100) / 100, updated_at: nowIso() }).eq('id', it.id).select().single();
-    if(!res.error) Object.assign(it, res.data); else toast(`Logged, but the ${it.name} count didn’t save`);
+    if(!res.error){ Object.assign(it, res.data); q.restocks.push({ id: it.id, qty: r.qty }); q.restocked++; }
+    else toast(`Logged, but the ${it.name} count didn’t save`);
   }
   return '';
 }
@@ -3728,21 +3864,8 @@ async function saveScan(ev){
   const btn = $('sc-save'); btn.disabled = true; btn.textContent = 'Logging…';
   const err = await scanLog(q);
   if(err){ btn.disabled = false; scanSum(); return formMsg(err); }
-  TDIRTY = false;
   toast(`Logged ${money2(q.logged)}${q.vendor ? ' from ' + q.vendor : ''}`);
-  scanAfter();
-}
-async function scanLogAll(){
-  const ready = SCANQ.filter(x => x.status==='ready');
-  const dupes = ready.filter(x => x.dupe).length;
-  if(!confirm(`Log ${plural(ready.length, 'receipt')} as Claude read ${ready.length===1 ? 'it' : 'them'}?` + (dupes ? ` ${dupes} might be duplicate${dupes===1 ? '' : 's'} and will be left for you to check.` : ''))) return;
-  let n = 0, total = 0;
-  for(const q of ready){
-    if(q.dupe) continue;
-    if(!(await scanLog(q))){ n++; total += q.logged; }
-  }
-  toast(`Logged ${plural(n, 'receipt')}, ${money2(total)}`);
-  scanAfter();
+  scanClose();
 }
 /* Receipts are private: open one through a link that works for a minute. */
 async function openReceipt(path){

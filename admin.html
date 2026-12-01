@@ -2018,8 +2018,7 @@ function startEdit(id){
   EDIT = id; EDIT_DIRTY = false;
   if(deskOn()){ DSEL = id; openPanel(); redraw(); }
   else { $('sheet').innerHTML = editFormHtml(j); $('sheet').hidden = false; document.body.classList.add('sheet-open'); $('sheet').scrollTop = 0; }
-  editHint();
-  $('e-date').focus({preventScroll:true});
+  editHint();   // nothing is focused on open, so no field jumps or keyboard pops up
 }
 /* Leave the editor. Returns false if there were unsaved changes and the owner chose to keep editing. */
 function closeEdit(saved){
@@ -2838,7 +2837,8 @@ document.addEventListener('keydown', e => { if(e.key==='Escape' && PANEL && !doc
 function showDetail(focus){
   if(deskOn()){ openPanel(); redraw(); drawToolPanel(true); }
   else { SHEET = true; drawSheet(true); }
-  if(focus){ const f = (deskOn() ? $('dPanel') : $('sheet')).querySelector('input:not([type=hidden]),select'); if(f) f.focus({preventScroll:true}); }
+  // On a computer, a new form puts the cursor in its first box. Never on a phone: it would pop the keyboard.
+  if(focus && deskOn()){ const f = $('dPanel').querySelector('input:not([type=hidden]),select'); if(f) f.focus({preventScroll:true}); }
 }
 function drawSheet(force){
   const el = $('sheet'), [key, html, form] = detailOf();

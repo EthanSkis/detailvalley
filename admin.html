@@ -2971,6 +2971,16 @@ function customers(){
     let c = map.get(k); if(!c){ c = { key:k, rec:null, jobs:[] }; map.set(k, c); }
     c.jobs.push(j);
   }
+  // Bookings with no usable phone number are grouped by name. A saved customer
+  // takes them in when its match_name (or its own name) is that name, so adding
+  // a phone number or fixing the spelling never splits one person into two.
+  for(const r of CUSTS){
+    const own = map.get(r.phone_key ? 'p' + r.phone_key : 'c' + r.id);
+    const nk = 'n' + normName(r.match_name || r.name), loose = map.get(nk);
+    if(!own || !loose || loose === own || loose.rec) continue;
+    own.jobs = own.jobs.concat(loose.jobs).sort((a, b) => new Date(a.slot_start) - new Date(b.slot_start));
+    map.delete(nk);
+  }
   const tk = todayKey();
   const list = [...map.values()].map(c => {
     const js = c.jobs, r = c.rec || {}, latest = js[js.length - 1] || {};
@@ -3146,6 +3156,8 @@ async function saveCust(ev){
   if(row.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email)) return formMsg('That email doesn’t look right');
   // Keep the link to their bookings: a customer with jobs keeps the key their bookings carry.
   row.phone_key = c && c.key[0]==='p' && c.jobs.length ? c.key.slice(1) : phoneKey(row.phone);
+  // A customer built from bookings with no phone on file keeps a note of the booking name, so the link survives this edit.
+  if(c && c.key[0]==='n') row.match_name = c.key.slice(1);
   if(!c && row.phone_key && customers().some(x => x.key==='p' + row.phone_key)) {
     const other = customers().find(x => x.key==='p' + row.phone_key);
     return formMsg(`${other.name} already has that phone number. Open them from the list instead.`);
@@ -3184,15 +3196,12 @@ function openJob(id){
 function openCust(jobId){
   const j = JOBS.find(x => x.id===jobId); if(!j) return;
   if(EDIT && !closeEdit(false, () => openCust(jobId))) return;
-  const pk = phoneKey(j.customer_phone);
-  CSEL = pk ? 'p' + pk : 'n' + normName(j.customer_name); CMODE = 'view'; TF.customers = 'all'; TQ.customers = '';
+  const c = custOfJob(j); if(!c) return;
+  CSEL = c.key; CMODE = 'view'; TF.customers = 'all'; TQ.customers = '';
   setTool('customers', true);
   redraw(); showDetail();
 }
-function custOfJob(j){
-  const pk = phoneKey(j.customer_phone), k = pk ? 'p' + pk : 'n' + normName(j.customer_name);
-  return customers().find(c => c.key===k);
-}
+function custOfJob(j){ return customers().find(c => c.jobs.includes(j)); }
 /* "3rd visit · Repeat" line under a job's customer name. */
 function custLineHtml(j){
   const c = custOfJob(j); if(!c) return '';

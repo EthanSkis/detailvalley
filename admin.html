@@ -1197,11 +1197,16 @@ async function boot(){
   if(!sb){ $('boot').textContent = 'Could not load Supabase. Check your connection and refresh.'; return; }
   const { data:{ session } } = await sb.auth.getSession();
   // React to login link returns + sign in/out.
-  sb.auth.onAuthStateChange((_e, s)=>render(s));
+  // Supabase re-announces the same session when the tab regains focus and on
+  // every token refresh. Only a different account (or a sign-out) re-renders,
+  // otherwise everything reloads and the page flickers on each tab switch.
+  sb.auth.onAuthStateChange((_e, s)=>{ if((s?.user?.id || null) !== AUTH_UID) render(s); });
   render(session);
 }
 
+let AUTH_UID;
 async function render(session){
+  AUTH_UID = session?.user?.id || null;
   $('boot').hidden = true;
   if(!session){ showLogin(false); return; }
   // Confirm this account is actually an admin (RLS-backed).

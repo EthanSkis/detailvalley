@@ -302,6 +302,12 @@ slot back up, or `confirmed` / `completed` to track it.
 meant to be public. Row-level security lets visitors only *create* a booking and
 *see which slots are taken*; nobody can read other customers' names or phone
 numbers through the public API. Only you, via the dashboard, can read them.
+On top of RLS, table grants are least-privilege
+(`supabase/migrations/20261201_tighten_table_grants.sql`): the public key holds
+`INSERT` on `bookings` and nothing else, so every other table answers
+"permission denied" instead of an empty list. New tables give the public key
+nothing by default; one the public site needs has to `grant ... to anon`
+explicitly, alongside its policy.
 
 **Optional next step:** get notified on new bookings — a Supabase Database
 Webhook or a small Edge Function can email or text you whenever a row is inserted.

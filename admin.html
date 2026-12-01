@@ -1044,8 +1044,8 @@
         <h2 class="d-label" id="dQueueH">Needs your reply <span id="dQueueN"></span></h2>
         <div id="dQueue"></div>
       </section>
-      <section id="dMini" aria-label="Month at a glance"></section>
     </div>
+    <section id="dMini" aria-label="Month at a glance"></section>
     <dl class="d-stats" id="dStats"></dl>
     <div class="d-foot" id="dFoot">
       <button class="tn" id="dSignout" onclick="signOut()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
@@ -1695,7 +1695,6 @@ function drawDesk(){
   }
   $('dNav').hidden = jobs ? DVIEW==='agenda' : !(TOOL==='money' || TOOL==='expenses');
   $('dFilters').hidden = jobs ? DVIEW!=='agenda' : !listTool;
-  $('dMini').hidden = DVIEW==='month';
   drawRail();
   if(TOOL==='money'){ drawMoneyDesk(); return; }
   if(listTool){ drawToolDesk(); return; }
@@ -1705,6 +1704,7 @@ function drawDesk(){
 
 function drawRail(){
   const tk = todayKey();
+  drawMini();   // the month at a glance stays in the rail on every page
   if(TOOL!=='jobs'){ drawGlance(); return; }
   const pend = JOBS.filter(j=>j.status==='pending');
   $('dQueueN').textContent = pend.length || '';
@@ -1720,8 +1720,12 @@ function drawRail(){
     `<div><dt>Upcoming</dt><dd>${upcoming.length}</dd></div>`+
     `<div><dt>Booked</dt><dd>${money(upcoming.reduce((s,j)=>s+(j.total_usd||0),0))}</dd></div>`;
 
-  // Month at a glance: a dot under any day with a live job, coloured by its status.
-  const { y, m } = CAL_REF;
+}
+/* Month at a glance: a dot under any day with a live job, coloured by its status.
+   Clicking a day jumps the schedule to it. */
+function drawMini(){
+  calInit();
+  const tk = todayKey(), { y, m } = CAL_REF;
   const live = {};
   for(const j of JOBS){ if(j.status==='cancelled') continue; const k = dayKey(j.slot_start); (live[k] = live[k] || []).push(j); }
   const startDow = new Date(y, m, 1).getDay(), daysIn = new Date(y, m+1, 0).getDate();

@@ -3591,11 +3591,16 @@ const SCAN_ICO = '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2
 let SCANQ = [];          // receipts dropped this session, newest batch last
 let SCUR = null;         // id of the one open to check
 let SCAN_N = 0, SCAN_READING = 0;
-const READ_AT_ONCE = 6;  // Claude reads this many at once; uploads all run together
+const READ_AT_ONCE = 10; // Claude reads this many at once; uploads all run together
+/* When Claude says it's busy (your API rate limit) or has a hiccup, the receipt
+   goes back in line and tries again by itself, waiting longer each time, and the
+   whole line pauses for that moment so it doesn't keep knocking. */
+const RETRY_WAITS = [5, 10, 20, 30, 45, 60];   // seconds
+let SCAN_COOL = 0;                             // no new reads start before this time
 const SCAN_ERR = {
   no_key: 'Receipt reading isn’t switched on. Add the ANTHROPIC_API_KEY secret in Supabase.',
   bad_key: 'The Anthropic API key in Supabase was rejected.',
-  busy: 'Claude was busy. Retry in a minute.',
+  busy: 'Claude stayed busy. Retry in a few minutes.',
   refused: 'Claude wouldn’t read this one. Log it by hand.',
   too_big: 'Too big. Use a smaller photo or a PDF under 15 MB.',
   file_type: 'Use a photo or a PDF.',
@@ -3621,7 +3626,7 @@ function scanListHtml(){
   const head = [busy ? `${busy} reading` : '', logged.length ? `${logged.length} logged, ${money2(logged.reduce((n, q) => n + q.logged, 0))}` : '',
     check ? `${check} to check` : '', failed ? `${failed} didn’t work` : ''].filter(Boolean).join(' · ');
   const row = q => {
-    const st = { queued:'Waiting', uploading:'Uploading', waiting:'Waiting to read', reading:'Reading', logging:'Logging',
+    const st = { queued:'Waiting', uploading:'Uploading', waiting: q.note || 'Waiting to read', reading:'Reading', logging:'Logging',
       ready: q.why || 'Check this one', logged: `Logged ${money2(q.logged)} · ${plural(q.count, 'item')}${q.restocked ? ` · restocked ${q.restocked}` : ''}`,
       error: q.msg, undone:'Undone' }[q.status];
     const icon = scanBusy(q) ? '<i class="spin"></i>'
@@ -3692,7 +3697,10 @@ async function scanUpload(q){
     scanPump();
   }catch(e){ scanFail(q, 'Couldn’t upload this one. Retry.'); }
 }
+let scanPumpT = null;
 function scanPump(){
+  const wait = SCAN_COOL - Date.now();
+  if(wait > 0){ clearTimeout(scanPumpT); scanPumpT = setTimeout(scanPump, wait + 50); return; }
   while(SCAN_READING < READ_AT_ONCE){
     const q = SCANQ.find(x => x.status==='waiting'); if(!q) break;
     SCAN_READING++;
@@ -3700,11 +3708,21 @@ function scanPump(){
   }
 }
 async function scanRead(q){
-  q.status = 'reading'; scanRefresh();
+  q.status = 'reading'; q.note = ''; scanRefresh();
   const { data, error } = await sb.functions.invoke('receipt-scan', { body: { path: q.path } });
   if(!SCANQ.includes(q)) return;
   if(error){
-    let code = ''; try{ code = (await error.context.json()).error; }catch(e){}
+    let code = '', status = 0;
+    try{ status = error.context.status; code = (await error.context.json()).error; }catch(e){}
+    // Busy, Claude overloaded, a server hiccup or a dropped connection: try again by itself.
+    const passing = code==='busy' || (code==='claude' && status >= 500) || status===429 || status >= 500 || !status;
+    q.tries = (q.tries || 0) + 1;
+    if(passing && q.tries <= RETRY_WAITS.length){
+      const secs = RETRY_WAITS[q.tries - 1] + Math.random() * 3;
+      SCAN_COOL = Math.max(SCAN_COOL, Date.now() + secs * 1000);
+      q.status = 'waiting'; q.note = `Claude is busy. Trying again in ${Math.round(secs)}s`;
+      return scanRefresh();
+    }
     return scanFail(q, SCAN_ERR[code] || 'Couldn’t read it. Retry, or log it by hand.');
   }
   const r = data && data.receipt;
@@ -3757,6 +3775,7 @@ const scanCur = () => SCANQ.find(x => x.id===SCUR && x.status==='ready');
 function scanOpen(id){ if(!leaveForm(() => scanOpen(id))) return; SCUR = id; XSEL = null; showDetail(); }
 function scanRetry(id){
   const q = SCANQ.find(x => x.id===id); if(!q) return;
+  q.tries = 0; q.note = '';
   if(q.path){ q.status = 'waiting'; scanRefresh(); scanPump(); } else scanUpload(q);
 }
 /* Take a logged receipt back off the books: its expenses go, restocked counts come back down. */

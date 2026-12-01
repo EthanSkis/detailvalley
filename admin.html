@@ -909,6 +909,22 @@
     .sq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   }
 
+  /* In-app confirm: an action sheet at the bottom of the drawer or phone form, a small box over the page otherwise */
+  .ask{position:fixed;z-index:55;display:flex;justify-content:center;background:rgba(10,10,11,.55);animation:askIn 160ms var(--ease)}
+  .ask-page{inset:0;align-items:center;padding:16px}
+  .ask-sheet{inset:0;align-items:flex-end}
+  .ask-drawer{top:0;right:0;bottom:0;width:440px;max-width:90vw;align-items:flex-end}
+  .ask-box{width:100%;max-width:400px;padding:20px;border-radius:14px;background:var(--card-2);
+    box-shadow:inset 0 0 0 1px var(--sep),inset 0 1px 0 rgba(255,255,255,.06),0 16px 40px rgba(0,0,0,.45)}
+  .ask-sheet .ask-box,.ask-drawer .ask-box{max-width:none;margin:12px;margin-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .ask-box p{font-size:.9375rem;line-height:1.45;color:var(--text);margin-bottom:16px}
+  .ask-acts{display:flex;gap:8px}
+  .ask-acts .act{flex:1;min-width:0}
+  .act-danger{background:#c4363b;color:#fff}
+  @keyframes askIn{from{opacity:0}}
+  @media(hover:hover){ .act-danger:enabled:hover{background:#ad2f34} }
+  @media(prefers-reduced-motion:reduce){ .ask{animation:none} }
+
   /* States: one easing, named properties, hover only where there is a pointer */
   .ghost,.btn,.vw,.chip,.act,.cal-nav,.cal-today,.cal-cell,.ef-check,.pw-eye,.dv,.d-q,.d-mday,.wd-job,.wd-x,.mo-chip,.ag-row{
     transition:background-color 150ms var(--ease),color 150ms var(--ease),transform 150ms var(--ease)}
@@ -1648,7 +1664,7 @@ function dReveal(k){
 }
 function dSelect(id, reveal){
   const j = JOBS.find(x=>x.id===id); if(!j) return;
-  if(EDIT && EDIT !== id && !closeEdit()) return;
+  if(EDIT && EDIT !== id && !closeEdit(false, () => dSelect(id, reveal))) return;
   const from = document.activeElement && document.activeElement.closest('#dQueue,#dBody');
   DSEL = id;
   if(TOOL!=='jobs') setTool('jobs', true);   // opening a job from anywhere goes back to the schedule
@@ -1661,7 +1677,7 @@ function dSelect(id, reveal){
   if(again) again.focus({preventScroll:true});
 }
 function dDay(k){
-  if(EDIT && !closeEdit()) return;
+  if(EDIT && !closeEdit(false, () => dDay(k))) return;
   if(TOOL!=='jobs') setTool('jobs', true);
   dReveal(k);
   const js = JOBS.filter(j=>dayKey(j.slot_start)===k);
@@ -2017,7 +2033,7 @@ function editFormHtml(j){
 }
 
 function startEdit(id){
-  if(EDIT && EDIT!==id && !closeEdit()) return;
+  if(EDIT && EDIT!==id && !closeEdit(false, () => startEdit(id))) return;
   const j = JOBS.find(x=>x.id===id); if(!j) return;
   EDIT = id; EDIT_DIRTY = false;
   if(deskOn()){ DSEL = id; openPanel(); redraw(); }
@@ -2025,9 +2041,13 @@ function startEdit(id){
   editHint();   // nothing is focused on open, so no field jumps or keyboard pops up
 }
 /* Leave the editor. Returns false if there were unsaved changes and the owner chose to keep editing. */
-function closeEdit(saved){
+function closeEdit(saved, retry){
   if(!EDIT) return true;
-  if(!saved && EDIT_DIRTY && !confirm('Discard your changes to this booking?')) return false;
+  if(!saved && EDIT_DIRTY){
+    ask('Discard your changes to this booking?', 'Discard', 'Keep editing', true)
+      .then(ok => { if(!ok) return; EDIT_DIRTY = false; if(retry) retry(); else closeEdit(true); });
+    return false;
+  }
   EDIT = null; EDIT_DIRTY = false;
   $('sheet').hidden = true; $('sheet').innerHTML = ''; document.body.classList.remove('sheet-open');
   redraw();
@@ -2164,7 +2184,7 @@ function saveTaxSetting(input){
 
 async function deleteEntry(id){
   const e = ENTRIES.find(x => x.id===id); if(!e) return;
-  if(!confirm('Delete this entry?')) return;
+  if(!(await ask('Delete this entry?', 'Delete', 'Cancel', true))) return;
   const { data, error } = await sb.from('money_entries').delete().eq('id', id).select('id');
   if(error || !data || !data.length) return toast('Couldn’t delete' + (error ? ': ' + error.message : ''));
   ENTRIES = ENTRIES.filter(x => x.id!==id);
@@ -2694,8 +2714,8 @@ function closeDrawer(){
 function setTool(t, quiet){
   if(!TOOLS.some(x => x.id===t)) return;
   if(t !== TOOL){
-    if(EDIT && !closeEdit()) return;
-    if(!leaveForm()) return;
+    if(EDIT && !closeEdit(false, () => setTool(t, quiet))) return;
+    if(!leaveForm(() => setTool(t, quiet))) return;
   }
   closeDrawer();
   if(SHEET) closeSheet(true);
@@ -2708,9 +2728,10 @@ function setTool(t, quiet){
   if(!deskOn()) window.scrollTo(0, 0);
 }
 /* A tool form with unsaved typing: ask before throwing it away. */
-function leaveForm(){
+function leaveForm(retry){
   if(!TDIRTY) return true;
-  if(!confirm('Discard what you typed?')) return false;
+  ask('Discard what you typed?', 'Discard', 'Keep editing', true).then(ok => { if(ok){ TDIRTY = false; if(retry) retry(); } });
+  return false;
   TDIRTY = false; return true;
 }
 
@@ -2773,7 +2794,7 @@ function toolBodyHtml(){
 }
 function toolAdd(){
   if(TOOL==='money'){ openPanel(); return; }
-  if(!leaveForm()) return;
+  if(!leaveForm(toolAdd)) return;
   if(TOOL==='customers'){ CSEL = null; CMODE = 'new'; }
   else if(TOOL==='inventory'){ ISEL = null; IMODE = 'new'; }
   else { XSEL = null; XPRE = null; SCUR = null; }
@@ -2827,8 +2848,8 @@ function shutPanel(){ PANEL = false; $('dSide').classList.remove('open'); $('dSc
 /* Close it: asks first if something typed would be lost, then forgets the pick. */
 function closePanel(){
   if(!PANEL) return;
-  if(EDIT && !closeEdit()) return;
-  if(!leaveForm()) return;
+  if(EDIT && !closeEdit(false, closePanel)) return;
+  if(!leaveForm(closePanel)) return;
   shutPanel();
   if(TOOL==='jobs') DSEL = null;
   if(TOOL==='customers'){ CSEL = null; CMODE = 'view'; }
@@ -2855,7 +2876,7 @@ function drawSheet(force){
   if($('sc-sum')) scanSum();
 }
 function sheetBack(){
-  if(!leaveForm()) return;
+  if(!leaveForm(sheetBack)) return;
   // From an edit, back goes to the one being edited; otherwise back to the list.
   if(TOOL==='customers' && CMODE==='edit'){ CMODE = 'view'; drawSheet(true); return; }
   if(TOOL==='inventory' && (IMODE==='edit' || IMODE==='restock') && ISEL){ IMODE = 'view'; drawSheet(true); return; }
@@ -2994,7 +3015,7 @@ function custBodyHtml(){
 }
 function pickCust(key){
   if(CSEL===key && CMODE==='view' && deskOn()) return;
-  if(!leaveForm()) return;
+  if(!leaveForm(() => pickCust(key))) return;
   CSEL = key; CMODE = 'view'; showDetail();
 }
 function custEmptyHtml(){
@@ -3072,7 +3093,7 @@ function custFormHtml(c){
   </form>`;
 }
 function cancelCust(){
-  if(!leaveForm()) return;
+  if(!leaveForm(cancelCust)) return;
   if(CMODE==='edit'){ CMODE = 'view'; showDetail(); return; }
   CMODE = 'view';
   if(deskOn()){ TDIRTY = false; closePanel(); } else closeSheet();
@@ -3104,7 +3125,7 @@ async function saveCust(ev){
 async function deleteCust(){
   const c = customers().find(x => x.key===CSEL); if(!c || !c.rec) return;
   const msg = c.jobs.length ? `Clear the saved details for ${c.name}? Their bookings stay; vehicle, notes and how they found you are removed.` : `Delete ${c.name}? This can’t be undone.`;
-  if(!confirm(msg)) return;
+  if(!(await ask(msg, c.jobs.length ? 'Clear details' : 'Delete', 'Cancel', true))) return;
   const { data, error } = await sb.from('customers').delete().eq('id', c.rec.id).select('id');
   if(error || !data || !data.length) return toast('Couldn’t delete' + (error ? ': ' + error.message : ''));
   CUSTS = CUSTS.filter(x => x.id!==c.rec.id);
@@ -3115,7 +3136,7 @@ async function deleteCust(){
 }
 /* From a customer's history to the job itself, on the schedule. */
 function openJob(id){
-  if(!leaveForm()) return;
+  if(!leaveForm(() => openJob(id))) return;
   if(SHEET) closeSheet(true);
   if(deskOn()){ dSelect(id, true); return; }
   setTool('jobs', true);
@@ -3125,7 +3146,7 @@ function openJob(id){
 /* From a job to its customer. */
 function openCust(jobId){
   const j = JOBS.find(x => x.id===jobId); if(!j) return;
-  if(EDIT && !closeEdit()) return;
+  if(EDIT && !closeEdit(false, () => openCust(jobId))) return;
   const pk = phoneKey(j.customer_phone);
   CSEL = pk ? 'p' + pk : 'n' + normName(j.customer_name); CMODE = 'view'; TF.customers = 'all'; TQ.customers = '';
   setTool('customers', true);
@@ -3220,7 +3241,7 @@ function invBodyHtml(){
 }
 function pickItem(id){
   if(ISEL===id && IMODE==='view' && deskOn()) return;
-  if(!leaveForm()) return;
+  if(!leaveForm(() => pickItem(id))) return;
   ISEL = id; IMODE = 'view'; showDetail();
 }
 /* − / + on a row: change it now, save once the clicking stops. */
@@ -3297,7 +3318,7 @@ function invFormHtml(it){
   </form>`;
 }
 function cancelItem(){
-  if(!leaveForm()) return;
+  if(!leaveForm(cancelItem)) return;
   if(ISEL && INV.some(x => x.id===ISEL)){ IMODE = 'view'; showDetail(); return; }
   IMODE = 'new';
   if(deskOn()){ TDIRTY = false; closePanel(); } else closeSheet();
@@ -3323,7 +3344,7 @@ async function saveItem(ev){
 }
 async function deleteItem(){
   const it = INV.find(x => x.id===ISEL); if(!it) return;
-  if(!confirm(`Delete ${it.name}? Expenses logged for its restocks stay under Expenses.`)) return;
+  if(!(await ask(`Delete ${it.name}? Expenses logged for its restocks stay under Expenses.`, 'Delete', 'Cancel', true))) return;
   const { data, error } = await sb.from('inventory_items').delete().eq('id', it.id).select('id');
   if(error || !data || !data.length) return toast('Couldn’t delete' + (error ? ': ' + error.message : ''));
   INV = INV.filter(x => x.id!==it.id);
@@ -3460,13 +3481,13 @@ function expBodyHtml(){
   return scanBoxHtml() + kpis + flagsHtml + (deskOn() ? `<div class="t-grid"><div>${table}</div><div>${starter}${catCard}</div></div>` : starter + table + catCard) + foot;
 }
 function pickEntry(id){
-  if(!leaveForm()) return;
+  if(!leaveForm(() => pickEntry(id))) return;
   if(TOOL!=='expenses'){ XSEL = id; setTool('expenses', true); redraw(); showDetail(); return; }
   XSEL = id; XPRE = null; showDetail();
 }
 let XPRE_N = 0;
 function prefillExp(kind, cat, amt, note){
-  if(!leaveForm()) return;
+  if(!leaveForm(() => prefillExp(kind, cat, amt, note))) return;
   XSEL = null; XPRE = { kind, cat, amt, note, n: ++XPRE_N };
   showDetail();
   const a = $('x-amt'); if(a && amt==='') a.focus();
@@ -3521,7 +3542,7 @@ function expHint(){
     : c==='Supplies' ? 'Tip: restocking a product from Inventory logs it here for you and updates the count.'
     : 'Keep the receipt (a photo is fine).';
 }
-function newExp(){ if(!leaveForm()) return; XSEL = null; XPRE = null; showDetail(true); }
+function newExp(){ if(!leaveForm(newExp)) return; XSEL = null; XPRE = null; showDetail(true); }
 async function saveExp(ev){
   ev.preventDefault();
   const e = XSEL && ENTRIES.find(x => x.id===XSEL);
@@ -3733,7 +3754,7 @@ function scanRefresh(){
   }, 60);
 }
 const scanCur = () => SCANQ.find(x => x.id===SCUR && x.status==='ready');
-function scanOpen(id){ if(!leaveForm()) return; SCUR = id; XSEL = null; showDetail(); }
+function scanOpen(id){ if(!leaveForm(() => scanOpen(id))) return; SCUR = id; XSEL = null; showDetail(); }
 function scanRetry(id){
   const q = SCANQ.find(x => x.id===id); if(!q) return;
   if(q.path){ q.status = 'waiting'; scanRefresh(); scanPump(); } else scanUpload(q);
@@ -3768,9 +3789,9 @@ async function scanEdit(id){
   q.status = 'ready'; q.why = 'Editing';
   scanRefresh(); scanOpen(id);
 }
-function scanClear(){
+async function scanClear(){
   const open = SCANQ.filter(x => x.status==='ready');
-  if(open.length && !confirm(`${plural(open.length, 'receipt')} still ${open.length===1 ? 'needs' : 'need'} checking. Clear ${open.length===1 ? 'it' : 'them'} without logging?`)) return;
+  if(open.length && !await ask(`${plural(open.length, 'receipt')} still ${open.length===1 ? 'needs' : 'need'} checking. Clear ${open.length===1 ? 'it' : 'them'} without logging?`, 'Clear', 'Cancel', true)) return;
   const loose = SCANQ.filter(x => x.path && ['ready','error'].includes(x.status)).map(x => x.path);
   if(loose.length) sb.storage.from('receipts').remove(loose);   // nothing points at them
   SCANQ = SCANQ.filter(scanBusy); SCUR = null;
@@ -3831,9 +3852,9 @@ function scanReviewHtml(q){
     </div>
   </form>`;
 }
-function scanSkip(id){
+async function scanSkip(id){
   const q = SCANQ.find(x => x.id===id); if(!q) return;
-  if(TDIRTY && !confirm('Skip this receipt without logging it?')) return;
+  if(TDIRTY && !(await ask('Skip this receipt without logging it?', 'Don’t log', 'Keep editing', true))) return;
   q.status = 'undone'; TDIRTY = false;
   if(q.path) sb.storage.from('receipts').remove([q.path]);
   scanClose();
@@ -3882,6 +3903,47 @@ async function openReceipt(path){
   const { data, error } = await sb.storage.from('receipts').createSignedUrl(path, 60);
   if(error || !data){ if(w) w.close(); return toast('Couldn’t open the receipt'); }
   if(w) w.location = data.signedUrl; else location.href = data.signedUrl;
+}
+
+/* ---------- Confirm, in the app ----------
+   Takes the place of the browser's confirm(). It opens inside whatever is open:
+   the drawer on a computer, the full-screen form on a phone, or as a small box
+   over the page when nothing is. Resolves true for the main button, false for
+   the other one, Esc or a click outside. */
+let ASK = null;
+function ask(message, okLabel, cancelLabel, danger){
+  return new Promise(resolve => {
+    if(ASK) ASK(false);
+    const inDrawer = deskOn() && PANEL, inSheet = !deskOn() && !$('sheet').hidden;
+    const el = document.createElement('div');
+    el.className = 'ask' + (inDrawer ? ' ask-drawer' : inSheet ? ' ask-sheet' : ' ask-page');
+    el.innerHTML = `<div class="ask-box" role="alertdialog" aria-modal="true" aria-labelledby="askMsg">`+
+      `<p id="askMsg">${esc(message)}</p><div class="ask-acts">`+
+      `<button type="button" class="act act-ghost" data-a="0">${esc(cancelLabel || 'Cancel')}</button>`+
+      `<button type="button" class="act ${danger ? 'act-danger' : 'act-pri'}" data-a="1">${esc(okLabel || 'OK')}</button></div></div>`;
+    const back = document.activeElement;
+    const onKey = e => {
+      if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); done(false); }
+      else if(e.key === 'Tab'){   // keep the keyboard inside the two buttons
+        const bs = [...el.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+        e.preventDefault(); bs[(i + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus();
+      }
+    };
+    function done(v){
+      if(ASK !== done) return;
+      ASK = null; document.removeEventListener('keydown', onKey, true); el.remove();
+      if(back && back.isConnected && back.focus) back.focus({ preventScroll:true });
+      resolve(v);
+    }
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-a]');
+      if(b) done(b.dataset.a === '1'); else if(!e.target.closest('.ask-box')) done(false);
+    });
+    document.addEventListener('keydown', onKey, true);
+    ASK = done;
+    document.body.appendChild(el);
+    el.querySelector('[data-a="0"]').focus({ preventScroll:true });
+  });
 }
 
 boot();

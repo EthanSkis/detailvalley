@@ -1223,6 +1223,7 @@ async function render(session){
   loadJobs();
   loadMoney();
   loadTools();
+  loadHome();
 }
 
 /* The signed-out screen (also shown to a signed-in account that is not an owner).
@@ -1231,7 +1232,7 @@ async function render(session){
 function showLogin(notOwner){
   JOBS = []; DSEL = null; EDIT = null; EDIT_DIRTY = false;
   ENTRIES = []; TAXSET = {}; MONEY_LOADED = false; MONEY_ERR = null;
-  CUSTS = []; INV = []; TOOLS_LOADED = false; CUST_ERR = INV_ERR = null; SHEET = false;
+  CUSTS = []; INV = []; TOOLS_LOADED = false; CUST_ERR = INV_ERR = null; SHEET = false; HOME = null;
   CSEL = null; ISEL = null; XSEL = null; SCANQ = []; SCUR = null; TQ = {}; closeDrawer();
   for(const id of ['jobs','calDay','money','dBody','dPanel','sheet','mBody']) $(id).innerHTML = '';
   $('dPanel').dataset.key = '';
@@ -1591,9 +1592,12 @@ async function setStatus(id, status){
   if(card) card.querySelectorAll('.act').forEach(b=>b.disabled=true);
   const { error } = await sb.from('bookings').update({ status }).eq('id', id);
   if(error){ toast('Update failed: '+error.message); if(card) card.querySelectorAll('.act').forEach(b=>b.disabled=false); return; }
-  const j = JOBS.find(x=>x.id===id); if(j) j.status = status;
+  const j = JOBS.find(x=>x.id===id), was = j && j.status; if(j) j.status = status;
   toast(status==='confirmed'?'Confirmed':status==='completed'?'Marked done':status==='cancelled'?'Cancelled':'Updated');
   redraw();
+  // Miles: log the round trip when a job is done; take it back off if the job is reopened.
+  if(j && status==='completed') autoMiles(j);
+  else if(j && was==='completed') unlogMiles(j);
 }
 
 async function saveNotes(el){
@@ -2591,7 +2595,15 @@ function moneySetHtml(y){
   const f = (name, label, hint, step) => `<div><label for="ts-${name}">${label}</label>`+
     `<input id="ts-${name}" name="${name}" type="number" inputmode="decimal" min="0" step="${step}" value="${s[name]}" oninput="saveTaxSetting(this)">`+
     `<p class="ef-hint">${hint}</p></div>`;
+  const h = HOME || {};
   return `<div class="m-side" data-y="${y}" id="taxSet">`+
+    `<form class="m-set ef" id="homeForm" novalidate onsubmit="saveHome(event)">`+
+    `<h2>Miles</h2>`+
+    `<div><label for="home-addr">Home address (trips start here)</label><input id="home-addr" maxlength="200" autocomplete="off" value="${esc(h.address)}" placeholder="Street, town">`+
+    `<p class="ef-hint" id="home-hint" style="margin-top:6px">${h.lat ? 'Found on the map.' : 'Add it to have trips logged for you.'}</p></div>`+
+    `<label class="ef-inline"><input type="checkbox" id="home-auto"${h.auto_miles !== false ? ' checked' : ''} onchange="saveHome()"> Log the round trip when a job is marked done</label>`+
+    `<button class="btn" style="margin-top:0" id="home-save">Save address</button>`+
+    `</form>`+
     `<form class="m-set" onsubmit="event.preventDefault()">`+
     `<h2>Tax settings, ${y}</h2>`+
     f('mileRate', 'Mileage rate ($ per mile)', 'IRS standard rate: $0.70 for 2025, $0.725 for 2026. Check irs.gov if it changed.', '0.005')+
@@ -4021,6 +4033,89 @@ function ask(message, okLabel, cancelLabel, danger){
     document.body.appendChild(el);
     el.querySelector('[data-a="0"]').focus({ preventScroll:true });
   });
+}
+
+/* ---------- Miles, logged when a job is done ----------
+   Marking a job done looks up its address on OpenStreetMap (Nominatim), works
+   out the round-trip driving distance from home (OSRM) and logs it as business
+   miles on the job date, linked to the booking. Same address, same day counts
+   once; reopening a job removes its trip. Home lives in business_settings. */
+let HOME = null;   // { address, lat, lon, auto_miles }
+async function loadHome(){
+  const { data } = await sb.from('business_settings').select('value').eq('key', 'home').maybeSingle();
+  HOME = data ? data.value : null;
+  const f = $('taxSet'); if(f){ f.removeAttribute('data-y'); if(TOOL==='money') drawMoneyBody(true); }
+}
+const OSM_HEAD = { 'Accept': 'application/json' };
+async function geocode(q){
+  const k = 'dv-geo:' + q.toLowerCase();
+  try{ const c = localStorage.getItem(k); if(c) return JSON.parse(c); }catch(e){}
+  const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q=' + encodeURIComponent(q), { headers: OSM_HEAD });
+  if(!r.ok) throw new Error('geocode ' + r.status);
+  const x = (await r.json())[0], p = x ? { lat: +x.lat, lon: +x.lon } : null;
+  if(p) try{ localStorage.setItem(k, JSON.stringify(p)); }catch(e){}
+  return p;
+}
+/* The job's spot: the exact house if the map has it, else the street, else the town. */
+async function locateJob(j){
+  const town = (j.town || '').trim(), addr = String(j.address || '').replace(/\s+/g, ' ').trim();
+  const where = /idaho|\bID\b/i.test(addr) ? addr : `${addr}${town && !addr.toLowerCase().includes(town.toLowerCase()) ? ', ' + town : ''}, Idaho`;
+  let p = await geocode(where); if(p) return Object.assign(p, { approx:'' });
+  const street = addr.replace(/^\s*\d+[A-Za-z]?\s+/, '').split(',')[0];
+  if(street && street !== addr.split(',')[0]){ p = await geocode(`${street}, ${town || 'Valley County'}, Idaho`); if(p) return Object.assign(p, { approx:'street' }); }
+  if(town){ p = await geocode(`${town}, Idaho`); if(p) return Object.assign(p, { approx:'town' }); }
+  return null;
+}
+async function roundTrip(p){
+  const pts = `${HOME.lon},${HOME.lat};${p.lon},${p.lat};${HOME.lon},${HOME.lat}`;
+  const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${pts}?overview=false`, { headers: OSM_HEAD });
+  if(!r.ok) throw new Error('route ' + r.status);
+  const x = await r.json(); if(!x.routes || !x.routes[0]) throw new Error('no route');
+  return Math.round(x.routes[0].distance / 1609.344 * 10) / 10;
+}
+const addrKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+async function autoMiles(j){
+  if(!HOME || HOME.auto_miles === false || !HOME.lat) return;
+  if(ENTRIES.some(e => e.booking_id === j.id)) return;                  // already logged for this job
+  const dk = dayKey(j.slot_start);
+  const twin = ENTRIES.find(e => e.kind==='miles' && String(e.entry_date)===dk && e.booking_id && (b => b && b.id !== j.id && addrKey(b.address)===addrKey(j.address))(JOBS.find(x => x.id===e.booking_id)));
+  if(twin) return toast('Marked done · the trip to this address that day is already logged');
+  if(!j.address || /not on file/i.test(j.address)) return toast('Marked done · no address, so no miles were logged');
+  let loc, mi;
+  try{ loc = await locateJob(j); if(!loc) throw new Error('not found'); mi = await roundTrip(loc); }
+  catch(e){ return toast('Marked done · couldn’t work out the miles. Log them under Expenses → Miles'); }
+  if(!(mi >= 0.1)) return;                                                // next door
+  const row = { entry_date: dk, kind:'miles', category:null, amount_usd:0, miles: mi, booking_id: j.id,
+    note: (`Round trip from home: ${j.customer_name}` + (loc.approx ? ` (≈ ${loc.approx})` : '')).slice(0, 300) };
+  const { data, error } = await sb.from('money_entries').insert(row).select().single();
+  if(error) return toast('Marked done · couldn’t log the miles: ' + error.message);
+  ENTRIES.push(data); ENTRIES.sort((a, b) => String(b.entry_date).localeCompare(String(a.entry_date)));
+  toast(`Marked done · ${mi} mi logged${loc.approx ? ' (≈ ' + loc.approx + ')' : ''}`);
+  redrawJobs();
+}
+async function unlogMiles(j){
+  const mine = ENTRIES.filter(e => e.booking_id === j.id && e.kind === 'miles');
+  if(!mine.length) return;
+  const { error } = await sb.from('money_entries').delete().in('id', mine.map(e => e.id));
+  if(error) return toast('Couldn’t remove the logged miles: ' + error.message);
+  ENTRIES = ENTRIES.filter(e => !mine.includes(e));
+  toast(`Reopened · removed the ${mine.reduce((n, e) => n + +e.miles, 0)} mi trip`);
+  redrawJobs();
+}
+async function saveHome(ev){
+  if(ev) ev.preventDefault();
+  const addr = formVal('home-addr'), auto = $('home-auto').checked, hint = $('home-hint');
+  let p = HOME && HOME.address === addr && HOME.lat ? { lat: HOME.lat, lon: HOME.lon } : null;
+  if(addr && !p){
+    hint.textContent = 'Looking it up…';
+    try{ p = await geocode(/idaho|\bID\b/i.test(addr) ? addr : addr + ', Idaho'); }catch(e){ p = null; }
+    if(!p){ hint.textContent = 'Couldn’t find that address on the map. Check the spelling, or add the town.'; return; }
+  }
+  const value = { address: addr, lat: p ? p.lat : null, lon: p ? p.lon : null, auto_miles: auto };
+  const { error } = await sb.from('business_settings').upsert({ key:'home', value, updated_at: nowIso() });
+  if(error){ hint.textContent = 'Couldn’t save: ' + error.message; return; }
+  HOME = value; hint.textContent = addr ? 'Found on the map.' : 'Add it to have trips logged for you.';
+  toast(addr ? (auto ? 'Saved. Trips will log when jobs are marked done' : 'Saved. Auto-logging is off') : 'Saved');
 }
 
 boot();

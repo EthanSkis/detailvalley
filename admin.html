@@ -546,6 +546,171 @@
   }
   @media(min-width:1920px){ .m-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)} }
 
+  /* ---------- Tools: sidebar, lists, detail panels ----------
+     One nav for every tool. On a computer it heads the left rail; on phones and
+     tablets it lives in a drawer behind the menu button. */
+  .tnav{display:flex;flex-direction:column;gap:16px}
+  .tnav-g{display:flex;flex-direction:column;gap:2px}
+  .tnav-h{font-size:.6875rem;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--text-3);padding:0 12px 6px}
+  .tn{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 12px;border:none;border-radius:8px;
+    background:transparent;color:var(--text-2);font:inherit;font-size:.875rem;font-weight:500;text-align:left;cursor:pointer}
+  .tn .ico{width:18px;height:18px;flex-basis:18px}
+  .tn em{margin-left:auto;font-style:normal;font-weight:400;font-size:.75rem;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .tn em.hot{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:rgba(224,162,58,.14);color:var(--amber);
+    font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+  .tn.on{background:var(--card-2);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .tn.on::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 2px 2px 0;background:var(--accent)}
+  .tn.on .ico{color:var(--accent-ink)}
+  .menu-btn{flex:0 0 40px;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .menu-btn .ico{width:20px;height:20px;flex-basis:20px}
+  #drawer{position:fixed;inset:0;z-index:45}
+  .dr-scrim{position:absolute;inset:0;background:var(--scrim)}
+  .dr-panel{position:absolute;top:0;bottom:0;left:0;width:min(300px,85vw);display:flex;flex-direction:column;gap:24px;overflow-y:auto;
+    padding:16px 12px calc(16px + env(safe-area-inset-bottom));background:var(--deep);box-shadow:inset -1px 0 0 var(--sep),16px 0 48px rgba(0,0,0,.4);
+    animation:drIn 220ms var(--ease)}
+  .dr-panel .brand{flex:0 0 auto;padding:0 4px}
+  .dr-panel .ghost{margin-top:auto}
+  @keyframes drIn{from{transform:translateX(-100%)}}
+
+  /* Tool pages on a phone: a title, search, filters, then the list */
+  .t-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}
+  .t-title{font-size:1.5rem;line-height:1.2;font-weight:500}
+  .t-add{flex:0 0 auto;min-width:0;padding:10px 16px}
+  .search{position:relative;margin-bottom:12px}
+  .search .ico{position:absolute;left:12px;top:50%;margin-top:-8px;color:var(--text-3);pointer-events:none}
+  .search input{padding-left:38px}
+  .search input::-webkit-search-cancel-button{filter:invert(.6)}
+
+  /* Lists: a table on a computer, two-line rows on a phone */
+  .tl{background:var(--card);border:1px solid var(--sep);border-radius:12px;overflow:hidden;margin-bottom:12px}
+  .tl-head,.tl-row{display:grid;grid-template-columns:var(--cols);gap:16px;align-items:center;padding:10px 16px}
+  .tl-head{font-size:.75rem;color:var(--text-2);border-bottom:1px solid var(--sep)}
+  .tl-row{width:100%;min-height:60px;border:none;border-top:1px solid var(--sep);background:transparent;color:var(--text);
+    font:inherit;font-size:.875rem;text-align:left;cursor:pointer}
+  .tl-head+.tl-row{border-top:none}
+  .tl-row b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tl-row small{display:block;font-size:.75rem;line-height:1.3333;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-variant-numeric:tabular-nums}
+  .tl-row>span{min-width:0}
+  .tl-row.sel{background:var(--hover);box-shadow:inset 3px 0 0 var(--accent)}
+  .tl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tl-row .mut{color:var(--text-2)}
+  .tl-empty{padding:32px 16px;text-align:center;color:var(--text-2);font-size:.875rem}
+  .tl-day{padding:14px 16px 6px;font-size:.75rem;font-weight:500;color:var(--text-2);border-top:1px solid var(--sep);background:var(--wash)}
+  .tl-head+.tl-day{border-top:none}
+  @media(max-width:1279px){
+    .tl-head{display:none}
+    .tl-row{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px}
+    .tl-row>.x{display:none}
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:4px}
+  .tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:10px;font-size:.6875rem;font-weight:500;
+    line-height:1;white-space:nowrap;background:var(--card-2);color:var(--text-2);box-shadow:inset 0 0 0 1px var(--sep)}
+  .tag.cu{color:var(--accent-ink);background:rgba(164,82,31,.16);box-shadow:none}
+  .tag.am{color:var(--amber);background:rgba(224,162,58,.12);box-shadow:none}
+  .tag.gr{color:var(--green);background:rgba(76,195,138,.12);box-shadow:none}
+  .tag.rd{color:var(--red);background:rgba(229,72,77,.12);box-shadow:none}
+  .tl-row .tags{margin-top:4px}
+
+  /* Stock: a stepper and a level bar */
+  .qty{display:inline-flex;align-items:center;gap:2px;background:var(--deep);border-radius:8px;box-shadow:inset 0 0 0 1px var(--sep);padding:2px}
+  .qb{position:relative;width:30px;height:30px;border:none;border-radius:6px;background:transparent;color:var(--text-2);font:inherit;font-size:1rem;cursor:pointer}
+  .qb::after{content:'';position:absolute;inset:-4px -1px}
+  .qty b{min-width:44px;text-align:center;font-weight:500;font-size:.875rem;font-variant-numeric:tabular-nums}
+  .qty b small{display:inline;font-size:.6875rem;color:var(--text-3);font-weight:400;margin-left:2px}
+  .lvl{height:4px;border-radius:2px;background:var(--card-2);overflow:hidden;margin-top:6px;max-width:120px}
+  .lvl i{display:block;height:100%;border-radius:2px;background:var(--green)}
+  .lvl i.am{background:var(--amber)}
+  .lvl i.rd{background:var(--red)}
+
+  /* Category bars */
+  .bars{display:flex;flex-direction:column;gap:10px;font-size:.8125rem}
+  .bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .bar-row span:last-child{font-variant-numeric:tabular-nums;color:var(--text)}
+  .bar-row span:first-child{color:var(--text-2)}
+  .bar-row i{grid-column:1/-1;display:block;height:6px;border-radius:3px;background:var(--accent)}
+  .bar-row i.auto{background:transparent;box-shadow:inset 0 0 0 1px var(--accent-ink)}
+
+  /* Profit line: revenue minus expenses equals profit */
+  .pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .pl-box{position:relative;background:var(--card);border:1px solid var(--sep);border-radius:12px;padding:12px 14px;min-width:0}
+  .pl-box span{display:block;font-size:.75rem;color:var(--text-2)}
+  .pl-box b{display:block;font-size:1.375rem;line-height:1.25;font-weight:500;font-variant-numeric:tabular-nums}
+  .pl-box small{display:block;font-size:.75rem;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .pl-box.hi{background:linear-gradient(180deg,rgba(164,82,31,.22),rgba(164,82,31,.08));border-color:rgba(240,194,158,.25)}
+  .pl-box.hi b{color:var(--accent-ink)}
+  .pl-op{display:none}
+  .lnk{position:relative;background:none;border:none;padding:0;color:var(--accent-ink);font:inherit;font-weight:500;cursor:pointer}
+  .lnk::after{content:'';position:absolute;inset:-10px -6px}
+
+  /* Detail panels: the selected customer, product or entry */
+  .pn{display:flex;flex-direction:column;gap:20px}
+  .pn-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .pn-name{font-size:1.375rem;line-height:1.2;font-weight:500;overflow-wrap:anywhere}
+  .pn-head .tags{margin-top:8px}
+  .pn-links{display:flex;flex-wrap:wrap;gap:8px}
+  .pn-links a,.pn-links button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:none;border-radius:8px;
+    background:var(--card-2);box-shadow:inset 0 0 0 1px var(--sep);color:var(--text);font:inherit;font-size:.8125rem;font-weight:500;cursor:pointer}
+  .pn-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pn-stat{background:var(--card);border:1px solid var(--sep);border-radius:10px;padding:10px 12px;min-width:0}
+  .pn-stat b{display:block;font-size:1.125rem;line-height:1.3;font-weight:500;font-variant-numeric:tabular-nums}
+  .pn-stat span{display:block;font-size:.75rem;color:var(--text-2)}
+  .pn-dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 16px;font-size:.875rem}
+  .pn-dl dt{color:var(--text-2)}
+  .pn-dl dd{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .pn-dl dd small{color:var(--text-3)}
+  .pn-sec h3{font-size:.8125rem;font-weight:500;color:var(--text-2);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+  .pn-sec h3 em{font-style:normal;font-weight:400;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .pn-note{font-size:.875rem;line-height:1.5;white-space:pre-wrap;padding:12px;border-radius:8px;background:var(--card);border:1px solid var(--sep)}
+  .pn .actions{margin-top:0}
+  .hist{display:flex;flex-direction:column;gap:4px}
+  .hist button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:52px;padding:8px 12px;
+    border:none;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1px var(--sep);color:var(--text);font:inherit;font-size:.8125rem;
+    text-align:left;cursor:pointer}
+  .hist b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hist small{display:block;font-size:.75rem;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .hist .n{font-weight:500;font-variant-numeric:tabular-nums}
+  .hist .is-cancelled{opacity:.6}
+  .hist .dot{display:inline-block}
+  .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--text-3)}
+  .dot.s-pending{background:var(--amber)} .dot.s-confirmed{background:var(--text)} .dot.s-completed{background:var(--green)}
+  .dot.s-cancelled{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text-3)}
+  .quick{display:flex;flex-wrap:wrap;gap:6px}
+  .quick button{height:32px;padding:0 12px;border:none;border-radius:16px;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--sep);
+    color:var(--text-2);font:inherit;font-size:.8125rem;cursor:pointer}
+  .ef .ef-inline{display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--text);margin:0;font-weight:400}
+  .ef .ef-inline input{width:18px;height:18px;accent-color:var(--accent)}
+  .ef textarea.notes.sm{min-height:64px}
+  .ef-danger{align-self:flex-start;background:none;border:none;padding:8px 0;color:var(--red);font:inherit;font-size:.8125rem;font-weight:500;cursor:pointer}
+  .sh-bar{display:flex;align-items:center;gap:8px;max-width:648px;margin:0 auto 16px}
+  #sheet .pn{max-width:648px;margin:0 auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .t-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:4px 0 12px}
+  .t-foot .act{flex:0 0 auto}
+  .t-foot p{flex:1 1 220px;font-size:.75rem;line-height:1.5;color:var(--text-3)}
+  @media(min-width:1280px) and (max-width:1439px){ .d-title{font-size:1.375rem} .dv{padding:0 10px} .d-bar-end{gap:8px} }
+  @media(max-width:560px){ .t-kpis .m-kpi:last-child:nth-child(odd){grid-column:1/-1} }
+  @media(min-width:561px){ .pl{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media(min-width:1280px){
+    .menu-btn{display:none!important}
+    .d-rail .tnav{padding-bottom:20px;border-bottom:1px solid var(--sep)}
+    .d-bar{flex-wrap:nowrap}
+    .d-head{min-width:0}
+    .d-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .d-bar-end{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}
+    .d-bar-end .search{margin:0;flex:1 1 240px;width:240px;min-width:140px}
+    .d-bar-end .search input{height:36px;padding-top:0;padding-bottom:0;font-size:.875rem}
+    .d-bar-end .act{flex:0 0 auto;min-width:0;height:36px;padding:0 16px;display:inline-flex;align-items:center}
+    .pn-name{font-family:'Sora','Inter',sans-serif}
+    .dv{white-space:nowrap}
+    .pl{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0}
+    .pl-op{display:flex;position:absolute;right:-22px;top:50%;width:16px;margin-top:-10px;height:20px;align-items:center;justify-content:center;
+      color:var(--text-3);font-size:1.125rem;font-weight:400}
+    .t-kpis .m-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .t-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+    .t-grid>div>*:last-child{margin-bottom:0}
+    #dBody>.tl,#dBody .t-grid .tl{margin:0}
+  }
+
   /* States: one easing, named properties, hover only where there is a pointer */
   .ghost,.btn,.vw,.chip,.act,.cal-nav,.cal-today,.cal-cell,.ef-check,.pw-eye,.dv,.d-q,.d-mday,.wd-job,.wd-x,.mo-chip,.ag-row{
     transition:background-color 150ms var(--ease),color 150ms var(--ease),transform 150ms var(--ease)}
@@ -559,7 +724,11 @@
     .cal-cell:hover:not(.out):not(.sel){background:var(--wash)}
     .vw:hover:not(.on),.chip:hover:not(.on),.dv:hover:not(.on),.wd-x:hover{color:var(--text)}
     .d-q:hover:not(.sel),.wd-job:hover:not(.sel),.mo-chip:hover:not(.sel){background:var(--hover)}
-    .ag-row:hover:not(.sel),.d-mday:hover{background:var(--wash)}
+    .ag-row:hover:not(.sel),.d-mday:hover,.tl-row:hover:not(.sel){background:var(--wash)}
+    .tn:hover:not(.on){background:var(--wash);color:var(--text)}
+    .hist button:hover,.pn-links a:hover,.pn-links button:hover,.quick button:hover{background:var(--hover);color:var(--text)}
+    .qb:hover{background:var(--card-2);color:var(--text)}
+    .lnk:hover{text-decoration:underline}
     a:hover,.linkbtn:hover,.ef-use:hover,.edit-btn:hover{text-decoration:underline}
     .login-foot a:hover,.login .linkbtn:hover,.pw-eye:hover{color:var(--text)}
     .ef-check:not(.inc):hover{background:var(--hover)}
@@ -570,16 +739,11 @@
 <body>
 <header>
   <div class="wrap head-row">
+    <button class="ghost menu-btn" id="menuBtn" hidden onclick="openDrawer()" aria-label="Open the tools menu" aria-controls="drawer" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="brand">
       <img src="logo.svg" alt="Detail Valley">
-      <div><b>Detail Valley</b><span>Job board</span></div>
+      <div><b>Detail Valley</b><span id="brandSub">Owner tools</span></div>
     </div>
-    <nav class="dviews" aria-label="Calendar view">
-      <button class="dv" id="dv-days" aria-pressed="true" onclick="setDView('days')">Work days</button>
-      <button class="dv" id="dv-month" aria-pressed="false" onclick="setDView('month')">Month</button>
-      <button class="dv" id="dv-agenda" aria-pressed="false" onclick="setDView('agenda')">Agenda</button>
-      <button class="dv" id="dv-money" aria-pressed="false" onclick="setDView('money')">Money</button>
-    </nav>
     <button class="ghost" id="signout" hidden onclick="signOut()">Sign out</button>
   </div>
 </header>
@@ -612,12 +776,12 @@
 
   <!-- Board -->
   <section id="board" hidden>
+   <div id="jobsTool">
     <div class="summary" id="summary"></div>
 
     <div class="viewswitch">
       <button id="vw-list" class="vw on" onclick="setView('list')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
       <button id="vw-cal" class="vw" onclick="setView('cal')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>Calendar</button>
-      <button id="vw-money" class="vw" onclick="setView('money')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Money</button>
     </div>
 
     <div class="filters" id="filters"></div>
@@ -643,9 +807,20 @@
       </div>
       <div id="calDay"></div>
     </div>
+   </div>
 
-    <!-- Money view: income, where it came from, what to set aside for taxes -->
+    <!-- Summary: income, expenses, profit, what to set aside for taxes -->
     <div id="money" hidden></div>
+
+    <!-- Customers, Inventory and Expenses on a phone: title, search, filters, list.
+         Picking a row opens it in the full-screen sheet. -->
+    <div id="tool" hidden>
+      <div class="t-head"><h1 class="t-title" id="tTitle"></h1><button class="act act-pri t-add" id="tAdd" onclick="toolAdd()">Add</button></div>
+      <div class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="mSearch" type="search" autocomplete="off" oninput="toolSearch(this.value)" aria-label="Search"></div>
+      <div class="filters" id="mFilters"></div>
+      <div id="mBody"></div>
+    </div>
 
     <details class="acct" id="acct">
       <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>Account &amp; password</summary>
@@ -664,11 +839,14 @@
      Phones and tablets keep the job board above. -->
 <div id="desk">
   <div class="d-rail" id="dRail">
-    <section aria-labelledby="dQueueH">
-      <h2 class="d-label" id="dQueueH">Needs your reply <span id="dQueueN"></span></h2>
-      <div id="dQueue"></div>
-    </section>
-    <section id="dMini" aria-label="Month at a glance"></section>
+    <nav class="tnav" id="dTools" aria-label="Tools"></nav>
+    <div id="dJobsRail" style="display:contents">
+      <section aria-labelledby="dQueueH">
+        <h2 class="d-label" id="dQueueH">Needs your reply <span id="dQueueN"></span></h2>
+        <div id="dQueue"></div>
+      </section>
+      <section id="dMini" aria-label="Month at a glance"></section>
+    </div>
     <dl class="d-stats" id="dStats"></dl>
   </div>
 
@@ -677,9 +855,19 @@
       <div class="d-nav" id="dNav">
         <button class="cal-nav" onclick="dShift(-1)" aria-label="Earlier"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
         <button class="cal-nav" onclick="dShift(1)" aria-label="Later"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        <button class="cal-today" onclick="dToday()">Today</button>
+        <button class="cal-today" id="dTodayBtn" onclick="dToday()">Today</button>
       </div>
       <div class="d-head"><h1 class="d-title" id="dTitle"></h1><span class="d-sub" id="dSub"></span></div>
+      <div class="d-bar-end">
+        <nav class="dviews" id="dViews" aria-label="Calendar view">
+          <button class="dv" id="dv-days" aria-pressed="true" onclick="setDView('days')">Work days</button>
+          <button class="dv" id="dv-month" aria-pressed="false" onclick="setDView('month')">Month</button>
+          <button class="dv" id="dv-agenda" aria-pressed="false" onclick="setDView('agenda')">Agenda</button>
+        </nav>
+        <div class="search" id="dSearchW" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="dSearch" type="search" autocomplete="off" oninput="toolSearch(this.value)" aria-label="Search"></div>
+        <button class="act act-pri" id="dAdd" hidden onclick="toolAdd()">Add</button>
+      </div>
     </div>
     <div class="filters" id="dFilters" hidden></div>
     <div id="dBody"></div>
@@ -690,6 +878,16 @@
 
 <!-- Phone editor: a full-screen sheet over the job board -->
 <div id="sheet" hidden></div>
+
+<!-- Phones and tablets: the tools menu slides in from the left -->
+<div id="drawer" hidden>
+  <div class="dr-scrim" onclick="closeDrawer()"></div>
+  <div class="dr-panel" role="dialog" aria-modal="true" aria-label="Tools" onkeydown="if(event.key==='Escape')closeDrawer()">
+    <div class="brand"><img src="logo.svg" alt=""><div><b>Detail Valley</b><span>Owner tools</span></div></div>
+    <nav class="tnav" id="mTools" aria-label="Tools"></nav>
+    <button class="ghost" onclick="closeDrawer();signOut()">Sign out</button>
+  </div>
+</div>
 
 <div id="toast"></div>
 
@@ -706,7 +904,7 @@ const TZ = 'America/Boise';   // Valley County, Idaho — Mountain Time
 const $ = id => document.getElementById(id);
 let JOBS = [];
 let FILTER = 'todo';
-let VIEW = 'list';      // 'list' | 'cal'
+let VIEW = 'list';      // 'list' | 'cal' (Schedule on a phone)
 let CAL_REF = null;     // {y, m} — month shown in the calendar
 let CAL_SEL = null;     // 'YYYY-MM-DD' — selected day
 
@@ -755,11 +953,13 @@ async function render(session){
   $('signout').hidden = false;
   document.body.classList.remove('out');
   document.body.classList.add('in');
-  $('desk').inert = false; document.querySelector('.dviews').inert = false;
+  $('desk').inert = false;
+  $('menuBtn').hidden = false;
   hidePws();
   layout();
   loadJobs();
   loadMoney();
+  loadTools();
 }
 
 /* The signed-out screen (also shown to a signed-in account that is not an owner).
@@ -768,7 +968,11 @@ async function render(session){
 function showLogin(notOwner){
   JOBS = []; DSEL = null; EDIT = null; EDIT_DIRTY = false;
   ENTRIES = []; TAXSET = {}; MONEY_LOADED = false; MONEY_ERR = null;
-  for(const id of ['jobs','calDay','money','dBody','dPanel','sheet']) $(id).innerHTML = '';
+  CUSTS = []; INV = []; TOOLS_LOADED = false; CUST_ERR = INV_ERR = null; SHEET = false;
+  CSEL = null; ISEL = null; XSEL = null; TQ = {}; closeDrawer();
+  for(const id of ['jobs','calDay','money','dBody','dPanel','sheet','mBody']) $(id).innerHTML = '';
+  $('dPanel').dataset.key = '';
+  $('menuBtn').hidden = true;
   $('sheet').hidden = true;
   document.body.classList.remove('in','sheet-open');
   document.body.classList.add('out');
@@ -786,11 +990,13 @@ function showLogin(notOwner){
 /* Big screens only: the calendar's empty frame behind the sign-in, the working
    days and the hours with no bookings in them. It cannot be clicked or tabbed into. */
 function drawOut(){
-  $('desk').inert = true; document.querySelector('.dviews').inert = true;
+  $('desk').inert = true;
   if(!deskOn()) return;
   DVIEW = 'days'; WD_SHIFT = 0;
-  for(const v of ['days','month','agenda','money']) $('dv-'+v).classList.toggle('on', v==='days');
+  for(const v of ['days','month','agenda']) $('dv-'+v).classList.toggle('on', v==='days');
   $('dNav').hidden = false; $('dFilters').hidden = true;
+  $('dViews').hidden = false; $('dSearchW').hidden = true; $('dAdd').hidden = true; $('dJobsRail').hidden = false;
+  $('dTools').innerHTML = navHtml(true);
   $('dQueueN').textContent = '';
   $('dQueue').innerHTML = '';
   $('dMini').innerHTML = ''; $('dStats').innerHTML = ''; $('dPanel').innerHTML = '';
@@ -873,23 +1079,25 @@ async function loadJobs(){
 
 /* Repaint whichever view is active (plus the shared summary + filter counts). */
 function redraw(){
+  drawNav();
   if(deskOn()){ drawDesk(); return; }
+  showPhoneTool();
+  if(TOOL==='money'){ drawMoney(); return; }
+  if(TOOL!=='jobs'){ drawToolPhone(); return; }
   drawSummary();
   drawFilters();
-  if(VIEW==='cal') drawCalendar(); else if(VIEW==='money') drawMoney(); else drawJobs();
+  if(VIEW==='cal') drawCalendar(); else drawJobs();
 }
 
 function setView(v){
   VIEW = v;
-  for(const x of ['list','cal','money']) $('vw-'+x).classList.toggle('on', v===x);
+  for(const x of ['list','cal']) $('vw-'+x).classList.toggle('on', v===x);
   $('filters').hidden = v!=='list';
   $('jobs').hidden = v!=='list';
   $('calendar').hidden = v!=='cal';
-  $('money').hidden = v!=='money';
   // Only one view renders job cards at a time so element ids stay unique.
   if(v==='list'){ $('calDay').innerHTML=''; drawJobs(); }
-  else if(v==='cal'){ $('jobs').innerHTML=''; drawCalendar(); }
-  else { $('jobs').innerHTML=''; $('calDay').innerHTML=''; drawMoney(); }
+  else { $('jobs').innerHTML=''; drawCalendar(); }
 }
 
 const FILTERS = [
@@ -1023,7 +1231,7 @@ function jobCard(j){
     <textarea class="notes" placeholder="Notes (gate code, dog, reminders)"
       data-id="${j.id}" onblur="saveNotes(this)">${esc(j.notes)}</textarea>
     <div class="actions">${actions}</div>
-    <div class="meta-foot"><span>Booked ${booked}</span><button class="edit-btn" onclick="startEdit('${j.id}')">Edit booking</button></div>
+    <div class="meta-foot"><span>Booked ${booked}</span><span style="display:flex;gap:16px"><button class="edit-btn" onclick="openCust('${j.id}')">Customer</button><button class="edit-btn" onclick="startEdit('${j.id}')">Edit booking</button></span></div>
   </div>`;
 }
 
@@ -1185,15 +1393,16 @@ function layout(){
   const acct = $('acct');
   if(deskOn()){
     if(acct.parentNode !== $('dRail')) $('dRail').appendChild(acct);
-    $('jobs').innerHTML = ''; $('calDay').innerHTML = ''; $('money').innerHTML = '';
+    $('jobs').innerHTML = ''; $('calDay').innerHTML = ''; $('money').innerHTML = ''; $('mBody').innerHTML = '';
+    closeDrawer();
   } else {
     if(acct.parentNode !== $('board')) $('board').appendChild(acct);
-    $('dBody').innerHTML = ''; $('dPanel').innerHTML = '';
+    $('dBody').innerHTML = ''; $('dPanel').innerHTML = ''; $('dPanel').dataset.key = '';
   }
 }
 DESK.addEventListener('change', ()=>{
   // The editor lives in a different place in each layout, so a layout change closes it.
-  EDIT = null; EDIT_DIRTY = false; $('sheet').hidden = true; $('sheet').innerHTML = ''; document.body.classList.remove('sheet-open');
+  EDIT = null; EDIT_DIRTY = false; SHEET = false; TDIRTY = false; $('sheet').hidden = true; $('sheet').innerHTML = ''; document.body.classList.remove('sheet-open');
   layout();
   if(document.body.classList.contains('in')) redraw();
   else if(document.body.classList.contains('out')) drawOut();
@@ -1205,16 +1414,13 @@ window.addEventListener('resize', ()=>{
   clearTimeout(wdResizeT);
   wdResizeT = setTimeout(()=>{
     const out = document.body.classList.contains('out');
-    if(!deskOn() || DVIEW!=='days' || !(out || document.body.classList.contains('in'))) return;
+    if(!deskOn() || DVIEW!=='days' || (!out && TOOL!=='jobs') || !(out || document.body.classList.contains('in'))) return;
     if(wdWeeks() + 'x' + wdRow(wdHours) !== wdDrawn){ if(out) drawOut(); else drawDays(); }
   }, 150);
 });
 
-function setDView(v){
-  if(v==='money' && EDIT && !closeEdit()) return;   // Money uses the side panel, so an open edit has to close first
-  DVIEW = v; redraw();
-}
-function dShift(n){ if(DVIEW==='days'){ WD_SHIFT += n; redraw(); } else if(DVIEW==='money') moneyShift(n); else calShift(n); }
+function setDView(v){ DVIEW = v; redraw(); }
+function dShift(n){ if(TOOL==='money' || TOOL==='expenses') moneyShift(n); else if(DVIEW==='days'){ WD_SHIFT += n; redraw(); } else calShift(n); }
 function dToday(){ WD_SHIFT = 0; MYEAR = null; calToday(); }
 
 /* Work days window: starts the Sunday before last, so the most recent working
@@ -1233,7 +1439,7 @@ function dSelect(id, reveal){
   if(EDIT && EDIT !== id && !closeEdit()) return;
   const from = document.activeElement && document.activeElement.closest('#dQueue,#dBody');
   DSEL = id;
-  if(DVIEW==='money') DVIEW = 'days';   // opening a job from the rail goes back to the calendar
+  if(TOOL!=='jobs') setTool('jobs', true);   // opening a job from anywhere goes back to the schedule
   if(reveal) dReveal(dayKey(j.slot_start));
   if(DVIEW==='agenda' && !FILTERS.find(f=>f.id===FILTER).match(j)) FILTER = 'all';
   redraw();
@@ -1243,7 +1449,7 @@ function dSelect(id, reveal){
 }
 function dDay(k){
   if(EDIT && !closeEdit()) return;
-  if(DVIEW==='money') DVIEW = 'days';
+  if(TOOL!=='jobs') setTool('jobs', true);
   dReveal(k);
   const js = JOBS.filter(j=>dayKey(j.slot_start)===k);
   const j = js.find(x=>x.status!=='cancelled') || js[0];
@@ -1261,22 +1467,30 @@ function dPickDefault(){
 
 function drawDesk(){
   calInit();
-  dPickDefault();
-  for(const v of ['days','month','agenda','money']){
+  const jobs = TOOL==='jobs', listTool = ['customers','inventory','expenses'].includes(TOOL);
+  $('dViews').hidden = !jobs;
+  $('dJobsRail').hidden = !jobs;
+  $('dSearchW').hidden = !listTool;
+  $('dAdd').hidden = !listTool;
+  $('dTodayBtn').textContent = jobs ? 'Today' : 'This year';
+  for(const v of ['days','month','agenda']){
     $('dv-'+v).classList.toggle('on', v===DVIEW);
     $('dv-'+v).setAttribute('aria-pressed', v===DVIEW);
   }
-  $('dNav').hidden = DVIEW==='agenda';
-  $('dFilters').hidden = DVIEW!=='agenda';
+  $('dNav').hidden = jobs ? DVIEW==='agenda' : !(TOOL==='money' || TOOL==='expenses');
+  $('dFilters').hidden = jobs ? DVIEW!=='agenda' : !listTool;
   $('dMini').hidden = DVIEW==='month';
   drawRail();
-  if(DVIEW==='money'){ drawMoneyDesk(); return; }
+  if(TOOL==='money'){ drawMoneyDesk(); return; }
+  if(listTool){ drawToolDesk(); return; }
+  dPickDefault();
   if(DVIEW==='days') drawDays(); else if(DVIEW==='month') drawMonth(); else drawAgenda();
   drawPanel();
 }
 
 function drawRail(){
   const tk = todayKey();
+  if(TOOL!=='jobs'){ drawGlance(); return; }
   const pend = JOBS.filter(j=>j.status==='pending');
   $('dQueueN').textContent = pend.length || '';
   $('dQueue').innerHTML = pend.length ? pend.map(j=>
@@ -1443,6 +1657,7 @@ function drawAgenda(){
 /* The selected job: everything the phone's job card shows, with the same actions. */
 function drawPanel(){
   const el = $('dPanel'), j = JOBS.find(x=>x.id===DSEL);
+  el.dataset.key = '';
   el.classList.toggle('editing', !!j && EDIT === j.id);
   if(!j){ el.innerHTML = '<p class="empty">Pick a job to see its details</p>'; return; }
   if(EDIT === j.id){
@@ -1460,6 +1675,7 @@ function drawPanel(){
         <button class="ghost" onclick="startEdit('${j.id}')">Edit</button></div>
       <h2 class="in-name">${esc(j.customer_name)}</h2>
       <a href="${esc(smsHref(j))}">${esc(j.customer_phone)} · Text to confirm</a>
+      ${custLineHtml(j)}
     </div>
     <div class="in-when"><b>${longDay.format(start)}</b><span>${timeFmt.format(start)} to about ${timeFmt.format(jobEnd(j))} · ${hrs} hr${hrs===1?'':'s'}</span></div>
     <dl class="in-dl">
@@ -1679,7 +1895,7 @@ let ENTRIES = [];       // money_entries rows, newest first
 let TAXSET = {};        // tax_settings rows by year
 let MONEY_ERR = null;   // why the two tables could not be loaded, if they could not
 let MONEY_LOADED = false;
-const EXPENSE_CATS = ['Supplies','Equipment','Insurance','Phone & software','Marketing','Fees','Other'];
+const EXPENSE_CATS = ['Supplies','Equipment','Gas','Insurance','Phone & software','Marketing','Fees','Other'];
 const INCOME_CATS = ['Tips','Cash job','Kept deposit','Other'];
 
 let GIFTS = [];          // gift_cards rows (sold online), newest first
@@ -1699,9 +1915,9 @@ async function loadMoney(){
   ENTRIES = e.data || [];
   TAXSET = {}; for(const r of (t.data || [])) TAXSET[r.year] = r;
   MONEY_LOADED = true;
-  if(moneyShowing()) drawMoneyBody(true);
+  if(moneyShowing()) drawMoneyBody(true); else redrawJobs();
 }
-const moneyShowing = () => document.body.classList.contains('in') && (deskOn() ? DVIEW==='money' : VIEW==='money');
+const moneyShowing = () => document.body.classList.contains('in') && TOOL==='money';
 const entriesIn = y => ENTRIES.filter(e => String(e.entry_date).slice(0, 4) === String(y));
 
 /* The year's settings: rates and wages from tax_settings, totals from money_entries. */
@@ -1728,46 +1944,14 @@ function saveTaxSetting(input){
   }, 700);
 }
 
-/* Log an expense, a drive or some income. */
-function entryKind(kind){
-  const f = $('entryForm'); if(!f) return;
-  f.dataset.kind = kind;
-  for(const b of f.querySelectorAll('[data-k]')){ b.classList.toggle('on', b.dataset.k===kind); b.setAttribute('aria-pressed', b.dataset.k===kind); }
-  $('en-amt-l').textContent = kind==='miles' ? 'Miles' : 'Amount ($)';
-  $('en-amt').step = kind==='miles' ? '0.1' : '0.01';
-  const cats = kind==='expense' ? EXPENSE_CATS : kind==='income' ? INCOME_CATS : [];
-  $('en-cat-w').hidden = !cats.length;
-  $('en-cat').innerHTML = cats.map(c => optHtml(c, c, false)).join('');
-  $('en-note').placeholder = kind==='miles' ? 'Where to (e.g. Smith job, Cascade)' : kind==='income' ? 'Who or what for' : 'What you bought';
-  $('en-hint').textContent = kind==='miles' ? 'Using the mileage rate covers gas and wear, so don’t also log gas as an expense.'
-    : kind==='income' ? 'Money the job board doesn’t already know about.' : 'Keep the receipt (a photo is fine).';
-}
-async function addEntry(ev){
-  ev.preventDefault();
-  const f = $('entryForm'), kind = f.dataset.kind, date = $('en-date').value, n = parseFloat($('en-amt').value);
-  if(!date) return toast('Pick a date');
-  if(!(n > 0)) return toast(kind==='miles' ? 'Enter the miles' : 'Enter an amount');
-  const row = { entry_date: date, kind, note: $('en-note').value.trim().slice(0, 300) || null,
-    category: kind==='miles' ? null : $('en-cat').value,
-    amount_usd: kind==='miles' ? 0 : Math.round(n * 100) / 100, miles: kind==='miles' ? Math.round(n * 10) / 10 : 0 };
-  const btn = $('en-add'); btn.disabled = true;
-  const { data, error } = await sb.from('money_entries').insert(row).select().single();
-  btn.disabled = false;
-  if(error) return toast('Couldn’t save: ' + error.message);
-  ENTRIES.unshift(data);
-  ENTRIES.sort((a, b) => String(b.entry_date).localeCompare(String(a.entry_date)));
-  $('en-amt').value = ''; $('en-note').value = ''; $('en-amt').focus();
-  const y = +String(data.entry_date).slice(0, 4);
-  toast(y===moneyYear() ? 'Logged' : `Logged under ${y}`);
-  drawMoneyBody();
-}
 async function deleteEntry(id){
   const e = ENTRIES.find(x => x.id===id); if(!e) return;
   if(!confirm('Delete this entry?')) return;
   const { data, error } = await sb.from('money_entries').delete().eq('id', id).select('id');
   if(error || !data || !data.length) return toast('Couldn’t delete' + (error ? ': ' + error.message : ''));
   ENTRIES = ENTRIES.filter(x => x.id!==id);
-  toast('Deleted'); drawMoneyBody();
+  if(XSEL===id) XSEL = null;
+  toast('Deleted'); if(TOOL==='money') drawMoneyBody(); else { if(SHEET) closeSheet(true); redraw(); }
 }
 
 const cur = n => (n < -0.5 ? '−' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
@@ -1864,7 +2048,8 @@ function moneyStats(y){
     }, 0);
   });
 
-  return { y, s, tk, done, ahead, stale, cancelled, keptDeps, earned: sum(done), doneMins: sum(done, jobMins),
+  const cs = customers().filter(c => c.live.some(j => inY(dayKey(j.slot_start))));
+  return { custs: cs.length, repeat: cs.filter(c => c.repeat).length, y, s, tk, done, ahead, stale, cancelled, keptDeps, earned: sum(done), doneMins: sum(done, jobMins),
     bookedAhead: sum(ahead), lost: sum(cancelled), staleSum: sum(stale), keptSum: sum(keptDeps, j => j.deposit_paid_usd),
     cashIn, depsAhead, deps: deps.length, fees, mileage, income, net, tax, earnedM, bookedM, periods,
     byPkg: group(done, pkgName), byTown: group(done, j => j.town), addonRev };
@@ -1877,6 +2062,7 @@ function moneyYears(){
     ys.add(+yearKey(dayKey(j.slot_start)));
     if(j.deposit_paid_at) ys.add(+yearKey(dayKey(j.deposit_paid_at)));
   }
+  for(const e of ENTRIES) ys.add(+String(e.entry_date).slice(0, 4));
   return [...ys].sort((a, b) => a - b);
 }
 function moneyYear(){
@@ -1900,11 +2086,15 @@ function moneyBodyHtml(m){
     kpi(perHr ? cur(perHr) : '—', 'Per hour on site', m.doneMins ? `${Math.round(m.doneMins / 6) / 10} hrs worked` : '')+
     kpi(cur(m.bookedAhead), 'Booked ahead', plural(m.ahead.length, 'job'))+
     kpi(cur(m.lost), 'Cancelled', plural(m.cancelled.length, 'job'))+
-    kpi(cur(tax.total), 'Set aside for tax', m.income > 0 ? pct(tax.total / m.income) + ' of income' : '')+
+    kpi(String(m.custs), 'Customers', m.repeat ? `${m.repeat} came back` : 'No repeats yet')+
     `</div>`;
 
   const flags = [];
   if(m.stale.length) flags.push(`${plural(m.stale.length, 'past job')} still ${m.stale.length===1 ? 'shows' : 'show'} as New or Confirmed (${cur(m.staleSum)}). Mark ${m.stale.length===1 ? 'it' : 'them'} done or cancelled so the numbers count ${m.stale.length===1 ? 'it' : 'them'} right.`);
+  const gas = entriesIn(y).filter(e => e.kind==='expense' && e.category==='Gas');
+  if(gas.length && s.miles) flags.push(`You logged gas (${cur(gas.reduce((n, e) => n + (+e.amount_usd || 0), 0))}) and business miles in ${y}. The mileage rate already covers gas, so counting both deducts it twice. Pick one: delete the gas entries, or stop logging miles.`);
+  const low = lowItems();
+  if(low.length) flags.push(`Low on ${low.map(i => i.name).join(', ')}. Restock from Inventory.`);
   if(m.keptDeps.length) flags.push(`${plural(m.keptDeps.length, 'cancelled job')} had a paid deposit (${cur(m.keptSum)}). It isn't counted. If you kept it (late cancel or no-show), log it as income (Kept deposit).`);
   const flagsHtml = flags.length ? `<div class="m-flags">${flags.map(f => `<div class="warn">${esc(f)}</div>`).join('')}</div>` : '';
 
@@ -1969,17 +2159,25 @@ function moneyBodyHtml(m){
     return `<tr><td>${what}<small>${keyFmt(String(e.entry_date), { month:'short', day:'numeric' })}${e.note ? ' · ' + esc(e.note) : ''}</small></td>`+
       `<td>${v}</td><td><button class="m-del" onclick="deleteEntry('${e.id}')" aria-label="Delete ${what} entry">${XICON}</button></td></tr>`;
   };
-  const logCard = `<section class="m-card"><h2>Logged <em>${plural(es.length, 'entry').replace('entrys', 'entries')}</em></h2>`+
+  const logCard = `<section class="m-card"><h2>Logged <em><button class="lnk" onclick="setTool('expenses')">${plural(es.length, 'entry').replace('entrys', 'entries')} · Open Expenses</button></em></h2>`+
     (!MONEY_LOADED ? '<p class="m-note">Loading…</p>'
       : es.length ? `<div class="m-scroll"><table class="m-tbl"><tbody>${es.map(entRow).join('')}</tbody></table></div>`
-      : `<p class="m-note">Nothing logged for ${y} yet. Add expenses, miles and tips with <b>Log it</b>${deskOn() ? ' on the right' : ' above'}. Every receipt you skip is tax you pay for nothing.</p>`)+
+      : `<p class="m-note">Nothing logged for ${y} yet. Add expenses, miles and tips on the <button class="lnk" onclick="setTool('expenses')">Expenses</button> page. Every receipt you skip is tax you pay for nothing.</p>`)+
     `</section>`;
   const errHtml = MONEY_ERR ? `<div class="m-flags"><div class="warn">Couldn’t load expenses and tax settings (${esc(MONEY_ERR)}). The numbers below leave them out.</div></div>` : '';
 
   const foot = `<div class="m-foot"><button class="act act-ghost" onclick="exportMoneyCsv()">Download ${y} as CSV</button>`+
     `<p>Estimates for planning, not tax advice. Per hour is time on site, not drive time. Check the numbers with a tax pro or IRS Free File before you file.</p></div>`;
 
-  return kpis + errHtml + flagsHtml + `<div class="m-grid"><div>${chart}${logCard}${pkgCard}${townCard}</div><div>${taxCard}${payCard}${heardCardHtml(y)}${giftCardHtml()}</div></div>` + foot;
+  const outgo = m.fees + s.expenses + m.mileage;
+  const plBox = (label, v, sub, cls, op) => `<div class="pl-box${cls ? ' ' + cls : ''}"><span>${label}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}${op ? `<i class="pl-op" aria-hidden="true">${op}</i>` : ''}</div>`;
+  const pl = `<div class="pl" role="group" aria-label="Profit for ${y}">`+
+    plBox('Revenue', cur(m.income), `${plural(m.done.length, 'job')} done${s.extra ? ' + other income' : ''}`, '', '−')+
+    plBox('Expenses', cur(outgo), `<button class="lnk" onclick="setTool('expenses')">Fees, supplies, miles</button>`, '', '=')+
+    plBox('Profit', cur(m.net), m.income > 0 ? pct(m.net / m.income) + ' margin' : '', 'hi', '')+
+    plBox('Set aside for tax', cur(tax.total), `Keep ${cur(Math.max(0, m.net - tax.total))} after tax`, '', '')+
+    `</div>`;
+  return pl + kpis + errHtml + flagsHtml + `<div class="m-grid"><div>${chart}${logCard}${pkgCard}${townCard}</div><div>${taxCard}${payCard}${heardCardHtml(y)}${giftCardHtml()}</div></div>` + foot;
 }
 
 /* Gift cards sold on detailvalley.com/gift: who, what's left. Bonus value expires. */
@@ -2011,7 +2209,7 @@ function heardCardHtml(y){
   }
   const rows = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
   if(!rows.length) return `<section class="m-card"><h2>How customers found you</h2><p class="m-note">No answers yet. New bookings ask “How’d you hear about us?” on the last step.</p></section>`;
-  return `<section class="m-card"><h2>How customers found you <em>${plural(rows.reduce((n,r)=>n+r[1],0), 'answer')}</em></h2>`+
+  return `<section class="m-card"><h2>How customers found you <em><button class="lnk" onclick="setTool('customers')">${plural(rows.reduce((n,r)=>n+r[1],0), 'answer')} · Customers</button></em></h2>`+
     `<div class="m-scroll"><table class="m-tbl"><tbody>${rows.map(([k,n])=>`<tr><td>${esc(k)}</td><td>${n}</td></tr>`).join('')}</tbody></table></div>`+
     (refs.length ? `<p class="m-note"><b>Referrals (both get $20 off):</b> ${refs.join(' · ')}</p>` : '')+`</section>`;
 }
@@ -2046,22 +2244,13 @@ function redrawJobs(){ try{ redraw(); }catch(e){} }
 /* Log it (expenses, miles, income) and the year's tax settings. Drawn once per
    year so nothing being typed is lost when the numbers refigure. */
 function moneySetHtml(y){
-  const s = taxSettings(y), tk = todayKey();
-  const date = yearKey(tk)===String(y) ? tk : `${y}-12-31`;
+  const s = taxSettings(y);
   const f = (name, label, hint, step) => `<div><label for="ts-${name}">${label}</label>`+
     `<input id="ts-${name}" name="${name}" type="number" inputmode="decimal" min="0" step="${step}" value="${s[name]}" oninput="saveTaxSetting(this)">`+
     `<p class="ef-hint">${hint}</p></div>`;
-  const kb = (k, label) => `<button type="button" class="vw" data-k="${k}" onclick="entryKind('${k}')">${label}</button>`;
   return `<div class="m-side" data-y="${y}" id="taxSet">`+
-    `<form class="m-set" id="entryForm" data-kind="expense" novalidate onsubmit="addEntry(event)">`+
-    `<h2>Log it</h2>`+
-    `<div class="viewswitch" role="group" aria-label="What to log">${kb('expense', 'Expense')}${kb('miles', 'Miles')}${kb('income', 'Income')}</div>`+
-    `<div class="ef-row"><div><label for="en-date">Date</label><input id="en-date" type="date" value="${date}"></div>`+
-    `<div><label for="en-amt" id="en-amt-l">Amount ($)</label><input id="en-amt" type="number" inputmode="decimal" min="0" step="0.01"></div></div>`+
-    `<div id="en-cat-w"><label for="en-cat">Category</label><select id="en-cat"></select></div>`+
-    `<div><label for="en-note">Note</label><input id="en-note" maxlength="300" autocomplete="off"><p class="ef-hint" id="en-hint"></p></div>`+
-    `<button class="btn" id="en-add" style="margin-top:0">Add</button>`+
-    `</form>`+
+    `<div class="m-set"><h2>Log it</h2><p class="ef-hint">Expenses, business miles and income not on the job board live on the Expenses page.</p>`+
+    `<button class="btn" style="margin-top:0" onclick="setTool('expenses')">Open Expenses</button></div>`+
     `<form class="m-set" onsubmit="event.preventDefault()">`+
     `<h2>Tax settings, ${y}</h2>`+
     f('mileRate', 'Mileage rate ($ per mile)', 'IRS standard rate: $0.70 for 2025, $0.725 for 2026. Check irs.gov if it changed.', '0.005')+
@@ -2076,25 +2265,26 @@ const XICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="
 /* Phone: inside the job board, under the Money tab. */
 function drawMoney(){
   const y = moneyYear(), el = $('money');
-  if(!$('moneyBody')) el.innerHTML = '<div class="filters" id="moneyYears"></div><details class="acct" id="moneySet"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>Log expenses &amp; tax settings</summary><div></div></details><div id="moneyBody"></div>';
+  if(!$('moneyBody')) el.innerHTML = '<div class="filters" id="moneyYears"></div><details class="acct" id="moneySet"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>Tax settings</summary><div></div></details><div id="moneyBody"></div>';
   const ys = moneyYears();
   $('moneyYears').hidden = ys.length < 2;
   $('moneyYears').innerHTML = ys.map(v => `<button class="chip ${v===y ? 'on' : ''}" aria-pressed="${v===y}" onclick="moneyPick(${v})">${v}</button>`).join('');
   $('moneyBody').innerHTML = moneyBodyHtml(moneyStats(y));
   const set = $('moneySet').lastElementChild;
-  if(!set.querySelector(`#taxSet[data-y="${y}"]`)){ set.innerHTML = moneySetHtml(y); entryKind('expense'); }
+  if(!set.querySelector(`#taxSet[data-y="${y}"]`)) set.innerHTML = moneySetHtml(y);
 }
 /* Computer: in the calendar's place, settings in the side panel. */
 function drawMoneyDesk(){
   const y = moneyYear(), m = moneyStats(y), el = $('dPanel');
-  $('dTitle').textContent = `Money, ${y}`;
+  $('dTitle').textContent = `Summary, ${y}`;
   $('dSub').textContent = `${cur(m.earned)} earned · ${plural(m.done.length, 'job')} done · ${cur(m.bookedAhead)} booked ahead`;
   $('dBody').innerHTML = moneyBodyHtml(m);
   el.classList.remove('editing');
-  if(!el.querySelector(`#taxSet[data-y="${y}"]`)){ el.innerHTML = moneySetHtml(y); entryKind('expense'); }
+  if(el.dataset.key !== 'money' || !el.querySelector(`#taxSet[data-y="${y}"]`)){ el.innerHTML = moneySetHtml(y); el.dataset.key = 'money'; }
 }
 /* A setting changed: redo the numbers, leave the form (and the cursor in it) alone. */
 function drawMoneyBody(fresh){
+  if(TOOL!=='money'){ redraw(); return; }
   if(fresh){ const f = $('taxSet'); if(f) f.removeAttribute('data-y'); }   // just loaded: redraw the form with the saved rates
   if(deskOn()) drawMoneyDesk(); else if($('moneyBody')){ if(fresh) drawMoney(); else $('moneyBody').innerHTML = moneyBodyHtml(moneyStats(moneyYear())); }
 }
@@ -2123,6 +2313,914 @@ function exportMoneyCsv(){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(`Downloaded ${plural(rows.length - 1, 'job')}`);
+}
+
+/* ---------- Tools ----------
+   The job board is one of five tools, picked from the sidebar (the left rail on
+   a computer, a drawer on a phone):
+     Schedule   the calendar and every booking (above)
+     Customers  one row per person, tied to their bookings by phone number
+     Inventory  what's on the shelf, what it cost, what's running low
+     Expenses   money_entries: expenses, business miles, other income
+     Summary    revenue minus expenses equals profit, and the tax set-aside
+   They share their data: a restock on Inventory is logged as a Supplies expense,
+   Expenses feed the profit on Summary, and a customer's job history is their
+   bookings. Tables: customers and inventory_items, see
+   supabase/migrations/20261202_customers_inventory.sql. */
+const ICO = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const TOOLS = [
+  { id:'jobs', label:'Schedule', group:'Work', ico:'<path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/>' },
+  { id:'customers', label:'Customers', group:'Work', ico:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>' },
+  { id:'inventory', label:'Inventory', group:'Business', ico:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>' },
+  { id:'expenses', label:'Expenses', group:'Business', ico:'<path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/>' },
+  { id:'money', label:'Summary', group:'Business', ico:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>' }
+];
+let TOOL = (TOOLS.find(t => '#' + t.id === location.hash) || TOOLS[0]).id;
+let SHEET = false;        // a customer, product or entry is open in the phone sheet
+let TDIRTY = false;       // something was typed in a tool form since it opened
+let TQ = {};              // search text, per tool
+const TF = { customers:'all', inventory:'all', expenses:'all' };   // filter chip, per tool
+
+let CUSTS = [], INV = [], TOOLS_LOADED = false, CUST_ERR = null, INV_ERR = null;
+let CSEL = null, CMODE = 'view';   // customer key; 'view' | 'edit' | 'new'
+let ISEL = null, IMODE = 'view';   // product id; 'view' | 'edit' | 'restock' | 'new'
+let XSEL = null, XPRE = null;      // entry id being edited (null = a new one); prefill for a new one
+
+async function loadTools(){
+  const [c, i] = await Promise.all([
+    sb.from('customers').select('*').order('name'),
+    sb.from('inventory_items').select('*').order('name')
+  ]);
+  CUST_ERR = c.error ? c.error.message : null; INV_ERR = i.error ? i.error.message : null;
+  CUSTS = c.data || []; INV = i.data || []; TOOLS_LOADED = true;
+  redrawJobs();
+}
+
+/* Sidebar */
+function navHtml(signedOut){
+  const pend = JOBS.filter(j => j.status==='pending').length, low = lowItems().length;
+  const n = signedOut ? {} : {
+    jobs: pend ? [pend, true] : null,
+    customers: JOBS.length || CUSTS.length ? [customers().length] : null,
+    inventory: low ? [low + ' low', true] : INV.length ? [INV.length] : null,
+    expenses: MONEY_LOADED ? [entriesIn(moneyYear()).length || ''] : null
+  };
+  const on = signedOut ? 'jobs' : TOOL;
+  let html = '', group = '';
+  for(const t of TOOLS){
+    if(t.group !== group){ html += (group ? '</div>' : '') + `<div class="tnav-g"><div class="tnav-h">${t.group}</div>`; group = t.group; }
+    const b = n[t.id];
+    html += `<button class="tn${t.id===on ? ' on' : ''}" onclick="setTool('${t.id}')"${t.id===on ? ' aria-current="page"' : ''}>${ICO(t.ico)}${t.label}`+
+      (b && b[0] !== '' ? `<em class="${b[1] ? 'hot' : ''}">${b[0]}</em>` : '') + `</button>`;
+  }
+  return html + '</div>';
+}
+function drawNav(){
+  const h = navHtml(false);
+  $('dTools').innerHTML = h; $('mTools').innerHTML = h;
+  const t = TOOLS.find(x => x.id===TOOL);
+  document.title = `Detail Valley · ${t.label}`;
+  $('brandSub').textContent = t.label;
+}
+function openDrawer(){
+  drawNav();
+  $('drawer').hidden = false; $('menuBtn').setAttribute('aria-expanded', 'true');
+  const on = $('mTools').querySelector('.tn.on'); if(on) on.focus();
+}
+function closeDrawer(){
+  if($('drawer').hidden) return;
+  $('drawer').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false');
+}
+function setTool(t, quiet){
+  if(!TOOLS.some(x => x.id===t)) return;
+  if(t !== TOOL){
+    if(EDIT && !closeEdit()) return;
+    if(!leaveForm()) return;
+  }
+  closeDrawer();
+  if(SHEET) closeSheet(true);
+  TOOL = t;
+  try{ history.replaceState(null, '', t==='jobs' ? location.pathname : '#' + t); }catch(e){}
+  const q = TQ[t] || ''; $('dSearch').value = q; $('mSearch').value = q;
+  if(quiet) return;
+  redraw();
+  if(!deskOn()) window.scrollTo(0, 0);
+}
+/* A tool form with unsaved typing: ask before throwing it away. */
+function leaveForm(){
+  if(!TDIRTY) return true;
+  if(!confirm('Discard what you typed?')) return false;
+  TDIRTY = false; return true;
+}
+
+/* Phone: show the one tool that's on. */
+function showPhoneTool(){
+  const jobs = TOOL==='jobs';
+  $('jobsTool').hidden = !jobs;
+  $('money').hidden = TOOL!=='money';
+  $('tool').hidden = jobs || TOOL==='money';
+  if(!jobs){ $('jobs').innerHTML = ''; $('calDay').innerHTML = ''; }
+  if(TOOL!=='money') $('money').innerHTML = '';
+}
+function drawToolPhone(){
+  const t = TOOLS.find(x => x.id===TOOL);
+  $('tTitle').textContent = t.label;
+  $('tAdd').textContent = ADD_LABEL[TOOL];
+  $('mSearch').placeholder = SEARCH_PH[TOOL];
+  $('mFilters').innerHTML = toolFiltersHtml();
+  $('mBody').innerHTML = toolBodyHtml();
+  if(SHEET) drawSheet();
+}
+/* Computer: list in the middle, the selected one in the side panel. */
+function drawToolDesk(){
+  $('dAdd').textContent = ADD_LABEL[TOOL];
+  $('dSearch').placeholder = SEARCH_PH[TOOL];
+  $('dFilters').innerHTML = toolFiltersHtml();
+  const [title, sub] = toolTitle();
+  $('dTitle').textContent = title; $('dSub').textContent = sub;
+  $('dBody').innerHTML = toolBodyHtml();
+  drawToolPanel();
+}
+const ADD_LABEL = { customers:'Add customer', inventory:'Add product', expenses:'Log expense' };
+const SEARCH_PH = { customers:'Search name, phone, town, vehicle', inventory:'Search products', expenses:'Search expenses' };
+function toolTitle(){
+  if(TOOL==='customers'){ const cs = customers(); return ['Customers', `${plural(cs.length, 'customer')} · ${cs.filter(c => c.repeat).length} repeat`]; }
+  if(TOOL==='inventory') return ['Inventory', `${plural(INV.length, 'product')} · ${cur(stockValue())} on the shelf`];
+  const y = moneyYear(), x = expenseStats(y);
+  return [`Expenses, ${y}`, `${cur(x.total)} in deductions · ${plural(x.entries.length, 'entry').replace('entrys', 'entries')}`];
+}
+function toolFiltersHtml(){
+  const opts = TOOL==='customers' ? custFilters() : TOOL==='inventory' ? invFilters() : expFilters();
+  return opts.map(([id, label, n]) => `<button class="chip ${TF[TOOL]===id ? 'on' : ''}" aria-pressed="${TF[TOOL]===id}" onclick="toolFilter('${esc(id)}')">`+
+    `${esc(label)}${n == null ? '' : ` <i>${n}</i>`}</button>`).join('');
+}
+function toolFilter(id){ TF[TOOL] = id; redraw(); }
+let toolSearchT = null;
+function toolSearch(v){
+  TQ[TOOL] = v;
+  clearTimeout(toolSearchT);
+  toolSearchT = setTimeout(() => {
+    if(deskOn()){ $('dBody').innerHTML = toolBodyHtml(); $('dFilters').innerHTML = toolFiltersHtml(); }
+    else { $('mBody').innerHTML = toolBodyHtml(); $('mFilters').innerHTML = toolFiltersHtml(); }
+  }, 120);
+}
+const matchQ = (...fields) => { const q = (TQ[TOOL] || '').trim().toLowerCase(); return !q || fields.join(' ').toLowerCase().includes(q); };
+function toolBodyHtml(){
+  if(TOOL==='customers') return custBodyHtml();
+  if(TOOL==='inventory') return invBodyHtml();
+  return expBodyHtml();
+}
+function toolAdd(){
+  if(!leaveForm()) return;
+  if(TOOL==='customers'){ CSEL = null; CMODE = 'new'; }
+  else if(TOOL==='inventory'){ ISEL = null; IMODE = 'new'; }
+  else { XSEL = null; XPRE = null; }
+  showDetail(true);
+}
+
+/* The detail for whatever is picked: [key, html, isForm]. A form is only
+   redrawn when its key changes, so nothing typed is lost to a refresh. */
+function detailOf(){
+  if(TOOL==='customers'){
+    const c = CSEL && customers().find(x => x.key===CSEL);
+    if(CMODE==='new') return ['c:new', custFormHtml(null), true];
+    if(!c) return ['c:none', custEmptyHtml(), false];
+    if(CMODE==='edit') return ['c:edit:' + c.key, custFormHtml(c), true];
+    return ['c:view', custViewHtml(c), false];
+  }
+  if(TOOL==='inventory'){
+    const it = ISEL && INV.find(x => x.id===ISEL);
+    if(IMODE==='new' || !it) return ['i:new', invFormHtml(null), true];
+    if(IMODE==='edit') return ['i:edit:' + it.id, invFormHtml(it), true];
+    if(IMODE==='restock') return ['i:restock:' + it.id, invRestockHtml(it), true];
+    return ['i:view', invViewHtml(it), false];
+  }
+  const e = XSEL && ENTRIES.find(x => x.id===XSEL);
+  return [e ? 'x:' + e.id : 'x:new:' + (XPRE ? XPRE.n : 0), expFormHtml(e || null), true];
+}
+function drawToolPanel(force){
+  const el = $('dPanel'), [key, html, form] = detailOf();
+  el.classList.remove('editing');
+  if(form && !force && el.dataset.key===key) return;
+  el.dataset.key = key; el.innerHTML = form ? html : `<div class="pn">${html}</div>`;
+  TDIRTY = false;
+}
+/* Open the picked one: the side panel on a computer, the sheet on a phone. */
+function showDetail(focus){
+  if(deskOn()){ redraw(); drawToolPanel(true); }
+  else { SHEET = true; drawSheet(true); }
+  if(focus){ const f = (deskOn() ? $('dPanel') : $('sheet')).querySelector('input:not([type=hidden]),select'); if(f) f.focus({preventScroll:true}); }
+}
+function drawSheet(force){
+  const el = $('sheet'), [key, html, form] = detailOf();
+  if(form && !force && el.dataset.key===key) return;
+  el.dataset.key = key;
+  el.innerHTML = `<div class="sh-bar"><button class="ghost" onclick="sheetBack()">${CHEV_L.replace('class="ico"', 'class="ico" style="margin:0 4px -3px -4px"')}Back</button></div>` +
+    (form ? html : `<div class="pn">${html}</div>`);
+  if(el.hidden){ el.hidden = false; document.body.classList.add('sheet-open'); el.scrollTop = 0; }
+  TDIRTY = false;
+}
+function sheetBack(){
+  if(!leaveForm()) return;
+  // From an edit, back goes to the one being edited; otherwise back to the list.
+  if(TOOL==='customers' && CMODE==='edit'){ CMODE = 'view'; drawSheet(true); return; }
+  if(TOOL==='inventory' && (IMODE==='edit' || IMODE==='restock') && ISEL){ IMODE = 'view'; drawSheet(true); return; }
+  closeSheet();
+}
+function closeSheet(quiet){
+  SHEET = false; TDIRTY = false;
+  $('sheet').hidden = true; $('sheet').innerHTML = ''; $('sheet').dataset.key = '';
+  document.body.classList.remove('sheet-open');
+  if(!quiet) redraw();
+}
+/* After a save: back to the view (or the list on a phone). */
+function afterSave(msg){
+  TDIRTY = false;
+  toast(msg);
+  if(deskOn()){ redraw(); drawToolPanel(true); }
+  else if(SHEET){ redraw(); drawSheet(true); }
+  else redraw();
+}
+function formMsg(text){
+  const m = document.querySelector('#dPanel .msg, #sheet .msg'); if(!m){ toast(text); return; }
+  m.textContent = text; m.className = 'msg show err'; m.scrollIntoView({ block:'nearest' });
+}
+const formVal = id => { const el = $(id); return el ? el.value.trim() : ''; };
+const nowIso = () => new Date().toISOString();
+
+/* Rail on a computer, for the tools other than Schedule: the year at a glance. */
+function drawGlance(){
+  const m = moneyStats(moneyYear()), low = lowItems().length;
+  $('dStats').innerHTML =
+    `<div><dt>Revenue, ${m.y}</dt><dd>${cur(m.income)}</dd></div>`+
+    `<div><dt>Expenses</dt><dd>${cur(m.fees + m.s.expenses + m.mileage)}</dd></div>`+
+    `<div><dt>Profit</dt><dd>${cur(m.net)}</dd></div>`+
+    `<div><dt>Set aside for tax</dt><dd>${cur(m.tax.total)}</dd></div>`+
+    `<div><dt>Low stock</dt><dd>${low ? `<button class="lnk" onclick="TF.inventory='low';setTool('inventory')">${low}</button>` : '0'}</dd></div>`;
+}
+
+/* ---------- Customers ----------
+   Everyone who has booked, one row each, matched by the last 10 digits of their
+   phone number, plus anyone added by hand. Saved details (vehicle, how they
+   found you, notes) live in the customers table; the rest comes from bookings. */
+const HEARD_OPTS = ['A Facebook group','Our Facebook or Instagram','A friend or family member',"I've booked before",'Saw a car you did','Google','A flyer or sign','Something else'];
+const phoneKey = p => { const d = String(p || '').replace(/\D/g, ''); return d.length >= 7 ? d.slice(-10) : null; };
+const normName = s => String(s || '').toLowerCase().replace(/[^a-z' ]/g, '').replace(/\s+/g, ' ').trim();
+const heardOf = j => { const m = String(j.notes || '').match(/Heard via: ([^\]·]+?)\s*(?:·\s*Referred by: ([^\]]+))?\]/); return m ? { via:m[1].trim(), ref:(m[2] || '').trim() } : null; };
+const fmtPhone = p => { const d = String(p || '').replace(/\D/g, '').slice(-10); return d.length===10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : (p || ''); };
+const shortKey = k => k ? keyFmt(k, { month:'short', day:'numeric', year:'numeric' }) : '';
+
+function customers(){
+  const map = new Map();
+  for(const r of CUSTS){ const k = r.phone_key ? 'p' + r.phone_key : 'c' + r.id; map.set(k, { key:k, rec:r, jobs:[] }); }
+  for(const j of JOBS){
+    const pk = phoneKey(j.customer_phone), k = pk ? 'p' + pk : 'n' + normName(j.customer_name);
+    let c = map.get(k); if(!c){ c = { key:k, rec:null, jobs:[] }; map.set(k, c); }
+    c.jobs.push(j);
+  }
+  const tk = todayKey();
+  const list = [...map.values()].map(c => {
+    const js = c.jobs, r = c.rec || {}, latest = js[js.length - 1] || {};
+    const live = js.filter(j => j.status!=='cancelled'), done = js.filter(j => j.status==='completed');
+    const h = js.map(heardOf).find(Boolean);
+    const next = js.find(j => isLive(j) && dayKey(j.slot_start) >= tk);
+    const first = live.length ? dayKey(live[0].slot_start) : r.created_at ? dayKey(r.created_at) : '';
+    const last = done.length ? dayKey(done[done.length - 1].slot_start) : '';
+    return Object.assign(c, {
+      name: r.name || latest.customer_name || 'No name', phone: r.phone || latest.customer_phone || '', email: r.email || '',
+      address: r.address || latest.address || '', town: r.town || latest.town || '',
+      vehicle: r.vehicle || '', size: js.length ? pkgSize(latest) : '',
+      heard: r.heard_via || (h ? h.via : ''), refBy: r.referred_by || (h ? h.ref : ''), notes: r.notes || '',
+      live, done, next, first, last, spent: done.reduce((n, j) => n + (+j.total_usd || 0), 0),
+      repeat: live.length >= 2, active: next ? dayKey(next.slot_start) : last || first, referred: [], refCust: null
+    });
+  });
+  // Referrals: match "Referred by" to a customer by full name, or by first name when only one customer has it.
+  const byName = new Map(), byFirst = new Map();
+  for(const c of list){ const n = normName(c.name); byName.set(n, c); const f = n.split(' ')[0]; byFirst.set(f, byFirst.has(f) ? null : c); }
+  for(const c of list){
+    if(!c.refBy) continue;
+    const n = normName(c.refBy), who = byName.get(n) || (n && !n.includes(' ') ? byFirst.get(n) : null);
+    if(who && who !== c){ who.referred.push(c); c.refCust = who; }
+  }
+  return list.sort((a, b) => (b.active || '').localeCompare(a.active || '') || a.name.localeCompare(b.name));
+}
+const CUST_F = {
+  all: () => true, repeat: c => c.repeat, upcoming: c => !!c.next,
+  referrals: c => !!c.refBy || c.referred.length > 0, once: c => c.live.length===1, none: c => !c.live.length
+};
+function custFilters(){
+  const cs = customers();
+  return [['all','All'],['repeat','Repeat'],['upcoming','Booked ahead'],['referrals','Referrals'],['once','One visit'],['none','No jobs yet']]
+    .map(([id, label]) => [id, label, cs.filter(CUST_F[id]).length]).filter(f => f[0]==='all' || f[2] || TF.customers===f[0]);
+}
+function custTags(c){
+  const t = [];
+  if(c.repeat) t.push(`<span class="tag cu">Repeat · ${plural(c.live.length, 'visit')}</span>`);
+  if(c.referred.length) t.push(`<span class="tag gr">Referred ${c.referred.length}</span>`);
+  if(c.refBy) t.push(`<span class="tag">Referral</span>`);
+  if(c.next) t.push(`<span class="tag am">Booked ${keyFmt(dayKey(c.next.slot_start), { month:'short', day:'numeric' })}</span>`);
+  if(!c.live.length) t.push(`<span class="tag">No jobs yet</span>`);
+  return t.join('');
+}
+function custBodyHtml(){
+  if(!TOOLS_LOADED && !JOBS.length) return '<p class="empty">Loading…</p>';
+  const all = customers();
+  const list = all.filter(CUST_F[TF.customers] || CUST_F.all).filter(c => matchQ(c.name, c.phone, c.phone.replace(/\D/g, ''), c.email, c.town, c.address, c.vehicle, c.size, c.heard, c.refBy));
+  const withJobs = all.filter(c => c.live.length), rep = withJobs.filter(c => c.repeat);
+  const spentAll = all.reduce((n, c) => n + c.spent, 0), paying = all.filter(c => c.done.length);
+  const heard = {}; for(const c of withJobs) if(c.heard) heard[c.heard] = (heard[c.heard] || 0) + 1;
+  const topHeard = Object.entries(heard).sort((a, b) => b[1] - a[1])[0];
+  const refs = all.filter(c => c.refBy).length;
+  const kpi = (v, label, sub) => `<div class="m-kpi"><b>${v}</b><span>${label}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+  const kpis = `<div class="t-kpis"><div class="m-kpis">`+
+    kpi(withJobs.length, 'Customers', all.length > withJobs.length ? `+${all.length - withJobs.length} with no jobs yet` : 'Everyone who has booked')+
+    kpi(withJobs.length ? pct(rep.length / withJobs.length) : '—', 'Came back', `${plural(rep.length, 'repeat customer')}`)+
+    kpi(paying.length ? cur(spentAll / paying.length) : '—', 'Spent per customer', 'Jobs done, all time')+
+    kpi(refs, 'Referrals', refs ? (n => `${n===1 ? '1 person' : n + ' people'} sent someone`)(all.filter(c => c.referred.length).length) : 'Nobody named a referrer yet')+
+    kpi(topHeard ? esc(topHeard[0]).replace(/^(A|Our) /, '') : '—', 'Top way in', topHeard ? plural(topHeard[1], 'customer') : 'Asked at booking')+
+    `</div></div>`;
+  const err = CUST_ERR ? `<div class="m-flags"><div class="warn">Couldn’t load saved customer details (${esc(CUST_ERR)}). The list below is built from bookings only.</div></div>` : '';
+  const cols = '--cols:minmax(0,1.5fr) minmax(0,1.2fr) 52px 84px 104px minmax(0,1fr)';
+  const rows = list.map(c => {
+    const veh = c.vehicle || c.size;
+    return `<button class="tl-row${c.key===CSEL && CMODE!=='new' ? ' sel' : ''}" onclick="pickCust('${esc(c.key)}')">`+
+      `<span><b>${esc(c.name)}</b><small>${esc(fmtPhone(c.phone))}${c.town ? ' · ' + esc(c.town) : ''}</small><span class="tags">${custTags(c)}</span></span>`+
+      `<span class="x"><span class="${c.vehicle ? '' : 'mut'}">${esc(veh || '—')}</span></span>`+
+      `<span class="x n">${c.done.length}</span>`+
+      `<span class="n">${cur(c.spent)}${deskOn() ? '' : `<small>${plural(c.done.length, 'job')}</small>`}</span>`+
+      `<span class="x n mut">${c.last ? keyFmt(c.last, { month:'short', day:'numeric', year:'2-digit' }) : '—'}</span>`+
+      `<span class="x mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.heard || '—')}</span></button>`;
+  }).join('');
+  const table = `<div class="tl" style="${cols}">`+
+    `<div class="tl-head" aria-hidden="true"><span>Customer</span><span>Vehicle</span><span class="n">Jobs</span><span class="n">Spent</span><span class="n">Last job</span><span>Found you via</span></div>`+
+    (rows || `<div class="tl-empty">${all.length ? 'No one matches that.' : 'No customers yet. Everyone who books shows up here, and you can add people from your paper records with Add customer.'}</div>`)+`</div>`;
+  const foot = `<div class="t-foot"><button class="act act-ghost" onclick="exportCustomersCsv()">Download customers as CSV</button>`+
+    `<p>Bookings are matched to a customer by phone number. Repeat means two or more jobs that weren’t cancelled.</p></div>`;
+  return kpis + err + table + foot;
+}
+function pickCust(key){
+  if(CSEL===key && CMODE==='view' && deskOn()) return;
+  if(!leaveForm()) return;
+  CSEL = key; CMODE = 'view'; showDetail();
+}
+function custEmptyHtml(){
+  return `<p class="empty" style="padding:40px 8px">Pick a customer to see their details and every job you’ve done for them.</p>`+
+    `<button class="act act-ghost" onclick="toolAdd()">Add a customer</button>`;
+}
+function custViewHtml(c){
+  const avg = c.done.length ? c.spent / c.done.length : 0;
+  const digits = String(c.phone || '').replace(/[^\d+]/g, '');
+  const links = [
+    digits ? `<a href="sms:${esc(digits)}">${ICO('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')}Text</a>` : '',
+    digits ? `<a href="tel:${esc(digits)}">${ICO('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>')}Call</a>` : '',
+    c.email ? `<a href="mailto:${esc(c.email)}">${ICO('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>')}Email</a>` : '',
+    c.address ? `<a href="${mapHref({ address:c.address, town:c.town })}" target="_blank" rel="noopener">${ICO('<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>')}Map</a>` : ''
+  ].join('');
+  const hist = c.jobs.slice().reverse().map(j =>
+    `<button class="${j.status==='cancelled' ? 'is-cancelled' : ''}" onclick="openJob('${j.id}')">`+
+    `<i class="dot s-${j.status}"></i><span><b>${esc(pkgName(j) || 'Job')}</b><small>${shortKey(dayKey(j.slot_start))} · ${STATUS[j.status] || esc(j.status)}${j.addons && j.addons.length ? ' · +' + j.addons.length + ' add-on' + (j.addons.length===1 ? '' : 's') : ''}</small></span>`+
+    `<span class="n">${money(j.total_usd)}</span></button>`).join('');
+  const refLine = c.refBy ? (c.refCust ? `<button class="lnk" onclick="pickCust('${esc(c.refCust.key)}')">${esc(c.refCust.name)}</button>` : esc(c.refBy)) : '';
+  const sent = c.referred.map(r => `<button class="lnk" onclick="pickCust('${esc(r.key)}')">${esc(r.name)}</button>`).join(', ');
+  return `<div class="pn-head"><div><h2 class="pn-name">${esc(c.name)}</h2><div class="tags">${custTags(c)}</div></div>`+
+      `<button class="ghost" onclick="editCust()">Edit</button></div>`+
+    (links ? `<div class="pn-links">${links}</div>` : '')+
+    `<div class="pn-stats"><div class="pn-stat"><b>${c.done.length}</b><span>Jobs done</span></div>`+
+      `<div class="pn-stat"><b>${cur(c.spent)}</b><span>Spent</span></div>`+
+      `<div class="pn-stat"><b>${avg ? cur(avg) : '—'}</b><span>Avg job</span></div></div>`+
+    `<dl class="pn-dl">`+
+      `<dt>Phone</dt><dd>${esc(fmtPhone(c.phone)) || '—'}</dd>`+
+      (c.email ? `<dt>Email</dt><dd>${esc(c.email)}</dd>` : '')+
+      `<dt>Address</dt><dd>${c.address ? esc(c.address) + (c.town ? ', ' + esc(c.town) : '') : esc(c.town) || '—'}</dd>`+
+      `<dt>Vehicle</dt><dd>${c.vehicle ? esc(c.vehicle) + (c.size ? `<br><small>${esc(c.size)}</small>` : '') : c.size ? `${esc(c.size)} <small>(size from booking)</small>` : '—'}</dd>`+
+      `<dt>Found you</dt><dd>${esc(c.heard) || '<span style="color:var(--text-3)">Not asked</span>'}</dd>`+
+      (refLine ? `<dt>Referred by</dt><dd>${refLine}</dd>` : '')+
+      (sent ? `<dt>Sent you</dt><dd>${sent}</dd>` : '')+
+      `<dt>Customer since</dt><dd>${shortKey(c.first) || '—'}</dd>`+
+    `</dl>`+
+    (c.notes ? `<div class="pn-sec"><h3>Notes</h3><div class="pn-note">${esc(c.notes)}</div></div>` : '')+
+    `<div class="pn-sec"><h3>Job history <em>${plural(c.jobs.length, 'booking')}</em></h3>`+
+      (hist ? `<div class="hist">${hist}</div>` : `<p class="ef-hint">No bookings under this phone number yet.</p>`)+`</div>`+
+    (c.rec ? '' : `<p class="ef-hint">Built from their bookings. Edit to save a vehicle, how they found you or notes.</p>`);
+}
+function editCust(){ CMODE = 'edit'; showDetail(true); }
+function custFormHtml(c){
+  const r = c || {}, heard = r.heard || '';
+  const opts = optHtml('', 'Not asked', !heard) + (heard && !HEARD_OPTS.includes(heard) ? optHtml(heard, heard, true) : '') +
+    HEARD_OPTS.map(h => optHtml(h, h, h===heard)).join('');
+  const towns = TOWNS.includes(r.town) || !r.town ? TOWNS : [r.town].concat(TOWNS);
+  const linked = c && c.jobs.length;
+  return `<form class="ef" novalidate oninput="TDIRTY=true" onsubmit="saveCust(event)">
+    <h2 class="ef-title">${c ? 'Edit customer' : 'Add a customer'}</h2>
+    <div><label for="c-name">Name</label><input id="c-name" value="${esc(r.name)}" maxlength="120" autocomplete="off" autocapitalize="words" required></div>
+    <div class="ef-row">
+      <div><label for="c-phone">Phone</label><input id="c-phone" type="tel" inputmode="tel" value="${esc(r.phone)}" maxlength="40" autocomplete="off"></div>
+      <div><label for="c-email">Email</label><input id="c-email" type="email" inputmode="email" value="${esc(r.email)}" maxlength="200" autocomplete="off"></div>
+    </div>
+    ${linked ? `<p class="ef-hint" style="margin-top:-8px">Their bookings stay linked by the number they booked with.</p>` : ''}
+    <div class="ef-row wide">
+      <div><label for="c-address">Address</label><input id="c-address" value="${esc(r.address)}" maxlength="200" autocomplete="off"></div>
+      <div><label for="c-town">Town</label><select id="c-town">${optHtml('', 'Not set', !r.town)}${towns.map(t => optHtml(t, t, t===r.town)).join('')}</select></div>
+    </div>
+    <div><label for="c-vehicle">Vehicle</label><input id="c-vehicle" value="${esc(r.vehicle)}" maxlength="200" autocomplete="off" placeholder="2019 Toyota 4Runner, gray">
+      ${c && c.size ? `<p class="ef-hint" style="margin-top:6px">Booked as: ${esc(c.size)}</p>` : ''}</div>
+    <div class="ef-row">
+      <div><label for="c-heard">How they found you</label><select id="c-heard">${opts}</select></div>
+      <div><label for="c-ref">Referred by</label><input id="c-ref" value="${esc(r.refBy)}" maxlength="120" autocomplete="off" placeholder="Who sent them"></div>
+    </div>
+    <div><label for="c-notes">Notes</label><textarea class="notes" id="c-notes" maxlength="2000" placeholder="Gate code, dog, how they like it done">${esc(r.notes)}</textarea></div>
+    <div class="msg" role="alert"></div>
+    ${c && c.rec ? `<button type="button" class="ef-danger" onclick="deleteCust()">${c.jobs.length ? 'Clear saved details' : 'Delete customer'}</button>` : ''}
+    <div class="actions">
+      <button class="act act-pri" id="c-save">${c ? 'Save changes' : 'Add customer'}</button>
+      <button type="button" class="act act-ghost" onclick="cancelCust()">Cancel</button>
+    </div>
+  </form>`;
+}
+function cancelCust(){
+  if(!leaveForm()) return;
+  if(CMODE==='edit'){ CMODE = 'view'; showDetail(); return; }
+  CMODE = 'view';
+  if(deskOn()) drawToolPanel(true); else closeSheet();
+}
+async function saveCust(ev){
+  ev.preventDefault();
+  const c = CMODE==='edit' ? customers().find(x => x.key===CSEL) : null;
+  const row = { name: formVal('c-name'), phone: formVal('c-phone') || null, email: formVal('c-email') || null,
+    address: formVal('c-address') || null, town: formVal('c-town') || null, vehicle: formVal('c-vehicle') || null,
+    heard_via: formVal('c-heard') || null, referred_by: formVal('c-ref') || null, notes: $('c-notes').value.trim() || null, updated_at: nowIso() };
+  if(!row.name) return formMsg('Enter their name');
+  if(row.phone && !phoneKey(row.phone)) return formMsg('That phone number looks too short');
+  if(row.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email)) return formMsg('That email doesn’t look right');
+  // Keep the link to their bookings: a customer with jobs keeps the key their bookings carry.
+  row.phone_key = c && c.key[0]==='p' && c.jobs.length ? c.key.slice(1) : phoneKey(row.phone);
+  if(!c && row.phone_key && customers().some(x => x.key==='p' + row.phone_key)) {
+    const other = customers().find(x => x.key==='p' + row.phone_key);
+    return formMsg(`${other.name} already has that phone number. Open them from the list instead.`);
+  }
+  const btn = $('c-save'); btn.disabled = true;
+  const q = c && c.rec ? sb.from('customers').update(row).eq('id', c.rec.id) : sb.from('customers').insert(row);
+  const { data, error } = await q.select().single();
+  btn.disabled = false;
+  if(error) return formMsg(error.code==='23505' ? 'Someone with that phone number is already on the list.' : 'Couldn’t save: ' + error.message);
+  CUSTS = CUSTS.filter(x => x.id!==data.id).concat(data);
+  CSEL = data.phone_key ? 'p' + data.phone_key : 'c' + data.id; CMODE = 'view';
+  afterSave(c ? 'Customer saved' : 'Customer added');
+}
+async function deleteCust(){
+  const c = customers().find(x => x.key===CSEL); if(!c || !c.rec) return;
+  const msg = c.jobs.length ? `Clear the saved details for ${c.name}? Their bookings stay; vehicle, notes and how they found you are removed.` : `Delete ${c.name}? This can’t be undone.`;
+  if(!confirm(msg)) return;
+  const { data, error } = await sb.from('customers').delete().eq('id', c.rec.id).select('id');
+  if(error || !data || !data.length) return toast('Couldn’t delete' + (error ? ': ' + error.message : ''));
+  CUSTS = CUSTS.filter(x => x.id!==c.rec.id);
+  TDIRTY = false;
+  if(!c.jobs.length){ CSEL = null; if(!deskOn()){ closeSheet(true); } }
+  CMODE = 'view';
+  afterSave(c.jobs.length ? 'Saved details cleared' : 'Customer deleted');
+}
+/* From a customer's history to the job itself, on the schedule. */
+function openJob(id){
+  if(!leaveForm()) return;
+  if(SHEET) closeSheet(true);
+  if(deskOn()){ dSelect(id, true); return; }
+  setTool('jobs', true);
+  FILTER = 'all'; setView('list'); redraw();
+  const el = $('job-' + id); if(el) el.scrollIntoView({ block:'start' });
+}
+/* From a job to its customer. */
+function openCust(jobId){
+  const j = JOBS.find(x => x.id===jobId); if(!j) return;
+  if(EDIT && !closeEdit()) return;
+  const pk = phoneKey(j.customer_phone);
+  CSEL = pk ? 'p' + pk : 'n' + normName(j.customer_name); CMODE = 'view'; TF.customers = 'all'; TQ.customers = '';
+  setTool('customers', true);
+  redraw(); showDetail();
+}
+function custOfJob(j){
+  const pk = phoneKey(j.customer_phone), k = pk ? 'p' + pk : 'n' + normName(j.customer_name);
+  return customers().find(c => c.key===k);
+}
+/* "3rd visit · Repeat" line under a job's customer name. */
+function custLineHtml(j){
+  const c = custOfJob(j); if(!c) return '';
+  const i = c.live.indexOf(j), visit = i >= 0 ? i + 1 : 0;
+  const bits = [visit ? `${nth(visit)} visit` : '', c.done.length ? `${cur(c.spent)} spent` : '', c.refBy ? 'Referral' : ''].filter(Boolean).join(' · ');
+  return `<button class="lnk" style="align-self:flex-start;font-size:.8125rem" onclick="openCust('${j.id}')">${bits || 'Customer'} · View customer</button>`;
+}
+function exportCustomersCsv(){
+  const rows = [['Name','Phone','Email','Address','Town','Vehicle','Found you via','Referred by','Jobs done','Spent','Customer since','Last job','Next job','Notes']];
+  for(const c of customers()) rows.push([c.name, c.phone, c.email, c.address, c.town, c.vehicle || c.size, c.heard, c.refBy, c.done.length, c.spent,
+    c.first, c.last, c.next ? dayKey(c.next.slot_start) : '', c.notes]);
+  downloadCsv(rows, 'detail-valley-customers.csv');
+  toast(`Downloaded ${plural(rows.length - 1, 'customer')}`);
+}
+function downloadCsv(rows, name){
+  const cell = v => {
+    let t = String(v == null ? '' : v);
+    if(/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+    return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type:'text/csv;charset=utf-8' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- Inventory ----------
+   Products on the shelf. +/- on a row changes what's on hand; Restock adds to
+   it, updates what one unit cost, and logs the purchase as a Supplies expense. */
+const INV_CATS = ['Chemicals','Towels & pads','Tools & equipment','Packaging & other'];
+const INV_UNITS = ['bottle','gallon','quart','each','pack','box','roll','can'];
+const INV_STARTERS = ['Slick Products presoak','Microfiber towels','Car soap','Interior cleaner','Glass cleaner','Tire shine','Wheel cleaner','Applicator pads'];
+const qtyFmt = n => (Math.round(+n * 100) / 100).toLocaleString('en-US');
+const isLow = it => +it.low_at > 0 && +it.on_hand <= +it.low_at;
+const lowItems = () => INV.filter(isLow);
+const stockValue = () => INV.reduce((n, it) => n + (+it.on_hand || 0) * (+it.unit_cost || 0), 0);
+const itemEntries = id => ENTRIES.filter(e => e.item_id===id);
+function invFilters(){
+  const cats = [...new Set(INV.map(i => i.category).filter(Boolean))].sort();
+  return [['all', 'All', INV.length], ['low', 'Low stock', lowItems().length], ['out', 'Out', INV.filter(i => +i.on_hand <= 0).length]]
+    .concat(cats.map(c => ['c:' + c, c, INV.filter(i => i.category===c).length]))
+    .filter(f => f[0]==='all' || f[2] || TF.inventory===f[0]);
+}
+function invBodyHtml(){
+  if(!TOOLS_LOADED) return '<p class="empty">Loading…</p>';
+  const f = TF.inventory;
+  const list = INV.filter(it => f==='all' || (f==='low' && isLow(it)) || (f==='out' && +it.on_hand <= 0) || (f.startsWith('c:') && it.category===f.slice(2)))
+    .filter(it => matchQ(it.name, it.category, it.supplier, it.notes))
+    .sort((a, b) => (isLow(b) - isLow(a)) || a.name.localeCompare(b.name));
+  const y = moneyYear(), es = entriesIn(y);
+  const supplies = es.filter(e => e.kind==='expense' && e.category==='Supplies').reduce((n, e) => n + (+e.amount_usd || 0), 0);
+  const restocks = es.filter(e => e.item_id).length, low = lowItems();
+  const kpi = (v, label, sub) => `<div class="m-kpi"><b>${v}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const kpis = `<div class="t-kpis"><div class="m-kpis">`+
+    kpi(INV.length, 'Products', (n => n ? plural(n, 'category').replace('categorys', 'categories') : 'No categories')(new Set(INV.map(i => i.category).filter(Boolean)).size))+
+    kpi(low.length, 'Low stock', low.length ? esc(low.slice(0, 2).map(i => i.name).join(', ')) + (low.length > 2 ? '…' : '') : 'All stocked')+
+    kpi(cur(stockValue()), 'On the shelf', 'At what you paid')+
+    kpi(cur(supplies), `Supplies, ${y}`, 'From Expenses')+
+    kpi(restocks, `Restocks, ${y}`, 'Logged here')+
+    `</div></div>`;
+  const err = INV_ERR ? `<div class="m-flags"><div class="warn">Couldn’t load inventory (${esc(INV_ERR)}).</div></div>` : '';
+  const cols = '--cols:minmax(0,1.6fr) minmax(0,1fr) 150px 72px 84px 84px';
+  const rows = list.map(it => {
+    const lo = isLow(it), out = +it.on_hand <= 0, top = Math.max(+it.low_at * 3, +it.on_hand, 1);
+    const w = Math.min(100, (+it.on_hand / top) * 100);
+    const tag = out ? '<span class="tag rd">Out</span>' : lo ? '<span class="tag am">Low</span>' : '';
+    return `<div class="tl-row${it.id===ISEL && IMODE!=='new' ? ' sel' : ''}" role="button" tabindex="0" onclick="pickItem('${it.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();pickItem('${it.id}')}">`+
+      `<span><b>${esc(it.name)}</b><small>${esc([it.supplier, deskOn() ? '' : it.category].filter(Boolean).join(' · ')) || '&nbsp;'}</small>`+
+        `<span class="lvl" aria-hidden="true"><i class="${out ? 'rd' : lo ? 'am' : ''}" style="width:${w}%"></i></span></span>`+
+      `<span class="x mut">${esc(it.category || '—')}</span>`+
+      `<span class="${deskOn() ? '' : 'n'}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><span class="qty">`+
+        `<button class="qb" onclick="invStep('${it.id}',-1)" aria-label="One less ${esc(it.name)}">−</button>`+
+        `<b>${qtyFmt(it.on_hand)}<small>${esc(it.unit)}</small></b>`+
+        `<button class="qb" onclick="invStep('${it.id}',1)" aria-label="One more ${esc(it.name)}">+</button></span>${deskOn() ? '' : `<span class="tags" style="justify-content:flex-end">${tag}</span>`}</span>`+
+      `<span class="x n">${+it.low_at ? qtyFmt(it.low_at) : '—'}</span>`+
+      `<span class="x n">${it.unit_cost != null ? '$' + (+it.unit_cost).toFixed(2) : '—'}</span>`+
+      `<span class="x n">${tag || (it.unit_cost != null ? cur(+it.on_hand * +it.unit_cost) : '—')}</span></div>`;
+  }).join('');
+  const table = `<div class="tl" style="${cols}">`+
+    `<div class="tl-head" aria-hidden="true"><span>Product</span><span>Category</span><span>On hand</span><span class="n">Low at</span><span class="n">Unit cost</span><span class="n">Value</span></div>`+
+    (rows || `<div class="tl-empty">${INV.length ? 'Nothing matches that.' : 'No products yet. Add what you keep in the trailer: presoak, soap, towels, pads. Set a “low at” number and you’ll get a flag before you run out.'}</div>`)+`</div>`;
+  const foot = `<div class="t-foot"><p>Use − and + after a job to keep counts honest. Restock adds to what’s on hand and logs the purchase under Expenses → Supplies, so it counts against your taxes once.</p></div>`;
+  return kpis + err + table + foot;
+}
+function pickItem(id){
+  if(ISEL===id && IMODE==='view' && deskOn()) return;
+  if(!leaveForm()) return;
+  ISEL = id; IMODE = 'view'; showDetail();
+}
+/* − / + on a row: change it now, save once the clicking stops. */
+const invSaveT = {};
+function invStep(id, d){
+  const it = INV.find(x => x.id===id); if(!it) return;
+  const next = Math.max(0, Math.round((+it.on_hand + d) * 100) / 100);
+  if(next === +it.on_hand) return;
+  it.on_hand = next;
+  const focused = document.activeElement && document.activeElement.classList.contains('qb') ? document.activeElement.getAttribute('aria-label') : null;
+  if(deskOn()){ $('dBody').innerHTML = toolBodyHtml(); if(ISEL===id && IMODE==='view') drawToolPanel(true); } else $('mBody').innerHTML = toolBodyHtml();
+  drawNav();
+  if(focused){ const b = [...document.querySelectorAll('.qb')].find(x => x.getAttribute('aria-label')===focused); if(b) b.focus(); }
+  clearTimeout(invSaveT[id]);
+  invSaveT[id] = setTimeout(async () => {
+    const { error } = await sb.from('inventory_items').update({ on_hand: it.on_hand, updated_at: nowIso() }).eq('id', id);
+    if(error) toast('Couldn’t save the count: ' + error.message);
+    else if(isLow(it)) toast(`${it.name} is low (${qtyFmt(it.on_hand)} ${it.unit} left)`);
+  }, 600);
+}
+function invViewHtml(it){
+  const es = itemEntries(it.id).sort((a, b) => String(b.entry_date).localeCompare(String(a.entry_date)));
+  const spent = es.reduce((n, e) => n + (+e.amount_usd || 0), 0);
+  const tag = +it.on_hand <= 0 ? '<span class="tag rd">Out of stock</span>' : isLow(it) ? '<span class="tag am">Low stock</span>' : '<span class="tag gr">Stocked</span>';
+  const hist = es.map(e => `<button onclick="pickEntry('${e.id}')"><i class="dot s-completed"></i><span><b>${esc(e.note || 'Restock')}</b>`+
+    `<small>${shortKey(String(e.entry_date))}</small></span><span class="n">$${(+e.amount_usd).toFixed(2)}</span></button>`).join('');
+  return `<div class="pn-head"><div><h2 class="pn-name">${esc(it.name)}</h2><div class="tags">${tag}${it.category ? `<span class="tag">${esc(it.category)}</span>` : ''}</div></div>`+
+      `<button class="ghost" onclick="IMODE='edit';showDetail(true)">Edit</button></div>`+
+    `<div class="pn-stats"><div class="pn-stat"><b>${qtyFmt(it.on_hand)}</b><span>${esc(it.unit)} on hand</span></div>`+
+      `<div class="pn-stat"><b>${+it.low_at ? qtyFmt(it.low_at) : '—'}</b><span>Low at</span></div>`+
+      `<div class="pn-stat"><b>${it.unit_cost != null ? '$' + (+it.unit_cost).toFixed(2) : '—'}</b><span>Per ${esc(it.unit)}</span></div></div>`+
+    `<div class="qty" style="align-self:flex-start"><button class="qb" onclick="invStep('${it.id}',-1)" aria-label="One less">−</button>`+
+      `<b>${qtyFmt(it.on_hand)}<small>${esc(it.unit)}</small></b><button class="qb" onclick="invStep('${it.id}',1)" aria-label="One more">+</button></div>`+
+    `<dl class="pn-dl">`+
+      `<dt>Supplier</dt><dd>${esc(it.supplier) || '—'}</dd>`+
+      `<dt>Value</dt><dd>${it.unit_cost != null ? cur(+it.on_hand * +it.unit_cost) : '—'}</dd>`+
+      `<dt>Updated</dt><dd>${shortDate.format(new Date(it.updated_at))}</dd>`+
+    `</dl>`+
+    (it.notes ? `<div class="pn-sec"><h3>Notes</h3><div class="pn-note">${esc(it.notes)}</div></div>` : '')+
+    `<div class="actions"><button class="act act-pri" onclick="IMODE='restock';showDetail(true)">Restock</button></div>`+
+    `<div class="pn-sec"><h3>Restocks <em>${es.length ? cur(spent) + ' spent' : ''}</em></h3>`+
+      (hist ? `<div class="hist">${hist}</div>` : `<p class="ef-hint">None logged yet. Restock logs the purchase as a Supplies expense.</p>`)+`</div>`;
+}
+function invFormHtml(it){
+  const r = it || {};
+  const cats = INV_CATS.includes(r.category) || !r.category ? INV_CATS : [r.category].concat(INV_CATS);
+  const units = INV_UNITS.includes(r.unit) || !r.unit ? INV_UNITS : [r.unit].concat(INV_UNITS);
+  const starters = !it && !INV.length ? `<div><label>Quick start</label><div class="quick">${INV_STARTERS.map(n =>
+    `<button type="button" onclick="$('i-name').value=this.textContent;$('i-name').focus();TDIRTY=true">${esc(n)}</button>`).join('')}</div></div>` : '';
+  return `<form class="ef" novalidate oninput="TDIRTY=true" onsubmit="saveItem(event)">
+    <h2 class="ef-title">${it ? 'Edit product' : 'Add a product'}</h2>
+    ${starters}
+    <div><label for="i-name">Product</label><input id="i-name" value="${esc(r.name)}" maxlength="120" autocomplete="off" placeholder="Slick Products presoak" required></div>
+    <div class="ef-row">
+      <div><label for="i-cat">Category</label><select id="i-cat">${optHtml('', 'None', !r.category)}${cats.map(c => optHtml(c, c, c===r.category)).join('')}</select></div>
+      <div><label for="i-unit">Counted in</label><select id="i-unit">${units.map(u => optHtml(u, u, u===(r.unit || 'bottle'))).join('')}</select></div>
+    </div>
+    <div class="ef-row">
+      <div><label for="i-on">On hand</label><input id="i-on" type="number" inputmode="decimal" min="0" step="any" value="${it ? +r.on_hand : ''}" placeholder="0"></div>
+      <div><label for="i-low">Flag when at or below</label><input id="i-low" type="number" inputmode="decimal" min="0" step="any" value="${it && +r.low_at ? +r.low_at : ''}" placeholder="1"></div>
+    </div>
+    <div class="ef-row">
+      <div><label for="i-cost">What you paid, per unit ($)</label><input id="i-cost" type="number" inputmode="decimal" min="0" step="0.01" value="${r.unit_cost != null ? +r.unit_cost : ''}"></div>
+      <div><label for="i-sup">Where you buy it</label><input id="i-sup" value="${esc(r.supplier)}" maxlength="120" autocomplete="off" placeholder="Amazon, Autogeek"></div>
+    </div>
+    <div><label for="i-notes">Notes</label><textarea class="notes sm" id="i-notes" maxlength="300" placeholder="Dilution, which jobs it’s for">${esc(r.notes)}</textarea></div>
+    ${it ? '' : `<p class="ef-hint">Adding a product doesn’t log an expense. If you just bought it, add it with 0 on hand and use Restock, or log the receipt under Expenses.</p>`}
+    <div class="msg" role="alert"></div>
+    ${it ? `<button type="button" class="ef-danger" onclick="deleteItem()">Delete product</button>` : ''}
+    <div class="actions">
+      <button class="act act-pri" id="i-save">${it ? 'Save changes' : 'Add product'}</button>
+      <button type="button" class="act act-ghost" onclick="cancelItem()">Cancel</button>
+    </div>
+  </form>`;
+}
+function cancelItem(){
+  if(!leaveForm()) return;
+  if(ISEL && INV.some(x => x.id===ISEL)){ IMODE = 'view'; showDetail(); return; }
+  IMODE = 'new';
+  if(deskOn()) drawToolPanel(true); else closeSheet();
+}
+const numIn = (id, dflt) => { const v = formVal(id); if(v==='') return dflt; const n = Number(v); return isFinite(n) && n >= 0 ? n : NaN; };
+async function saveItem(ev){
+  ev.preventDefault();
+  const it = IMODE==='edit' ? INV.find(x => x.id===ISEL) : null;
+  const row = { name: formVal('i-name'), category: formVal('i-cat') || null, unit: formVal('i-unit') || 'each',
+    on_hand: numIn('i-on', 0), low_at: numIn('i-low', 0), unit_cost: numIn('i-cost', null), supplier: formVal('i-sup') || null,
+    notes: $('i-notes').value.trim() || null, updated_at: nowIso() };
+  if(!row.name) return formMsg('Name the product');
+  if([row.on_hand, row.low_at, row.unit_cost].some(n => Number.isNaN(n))) return formMsg('Amounts can’t be negative');
+  if(row.on_hand > 100000 || row.low_at > 100000 || (row.unit_cost || 0) > 100000) return formMsg('That number is too big');
+  const btn = $('i-save'); btn.disabled = true;
+  const q = it ? sb.from('inventory_items').update(row).eq('id', it.id) : sb.from('inventory_items').insert(row);
+  const { data, error } = await q.select().single();
+  btn.disabled = false;
+  if(error) return formMsg('Couldn’t save: ' + error.message);
+  INV = INV.filter(x => x.id!==data.id).concat(data).sort((a, b) => a.name.localeCompare(b.name));
+  ISEL = data.id; IMODE = 'view';
+  afterSave(it ? 'Product saved' : 'Product added');
+}
+async function deleteItem(){
+  const it = INV.find(x => x.id===ISEL); if(!it) return;
+  if(!confirm(`Delete ${it.name}? Expenses logged for its restocks stay under Expenses.`)) return;
+  const { data, error } = await sb.from('inventory_items').delete().eq('id', it.id).select('id');
+  if(error || !data || !data.length) return toast('Couldn’t delete' + (error ? ': ' + error.message : ''));
+  INV = INV.filter(x => x.id!==it.id);
+  for(const e of ENTRIES) if(e.item_id===it.id) e.item_id = null;
+  ISEL = null; IMODE = 'new'; TDIRTY = false;
+  if(!deskOn()) closeSheet(true);
+  afterSave('Product deleted');
+}
+function invRestockHtml(it){
+  const tk = todayKey();
+  return `<form class="ef" novalidate oninput="TDIRTY=true;restockHint()" onsubmit="saveRestock(event)">
+    <h2 class="ef-title">Restock ${esc(it.name)}</h2>
+    <p class="ef-hint" style="margin-top:-8px">${qtyFmt(it.on_hand)} ${esc(it.unit)} on hand now${it.unit_cost != null ? ` · last paid $${(+it.unit_cost).toFixed(2)} per ${esc(it.unit)}` : ''}</p>
+    <div class="ef-row">
+      <div><label for="r-qty">How many ${esc(it.unit)}</label><input id="r-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="1"></div>
+      <div><label for="r-paid">Total paid ($)</label><input id="r-paid" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Tax and shipping in"></div>
+    </div>
+    <div><label for="r-date">Date bought</label><input id="r-date" type="date" value="${tk}"></div>
+    <label class="ef-inline"><input type="checkbox" id="r-log" checked> Log it as a Supplies expense</label>
+    <p class="ef-hint" id="r-hint"></p>
+    <div class="msg" role="alert"></div>
+    <div class="actions">
+      <button class="act act-pri" id="r-save">Restock</button>
+      <button type="button" class="act act-ghost" onclick="cancelItem()">Cancel</button>
+    </div>
+  </form>`;
+}
+function restockHint(){
+  const it = INV.find(x => x.id===ISEL), q = +formVal('r-qty'), p = +formVal('r-paid'), el = $('r-hint');
+  if(!it || !el) return;
+  el.textContent = q > 0 ? `${qtyFmt(+it.on_hand + q)} ${it.unit} on hand after this` + (p > 0 ? ` · $${(p / q).toFixed(2)} per ${it.unit}` : '') : '';
+}
+async function saveRestock(ev){
+  ev.preventDefault();
+  const it = INV.find(x => x.id===ISEL); if(!it) return;
+  const q = Number(formVal('r-qty')), paid = formVal('r-paid')==='' ? 0 : Number(formVal('r-paid')), date = formVal('r-date');
+  const log = $('r-log').checked;
+  if(!(q > 0)) return formMsg('Enter how many you bought');
+  if(!(paid >= 0)) return formMsg('Enter what you paid');
+  if(log && !(paid > 0)) return formMsg('Enter what you paid, or untick “Log it as a Supplies expense”');
+  if(!date) return formMsg('Pick the date');
+  const btn = $('r-save'); btn.disabled = true;
+  let entry = null;
+  if(log){
+    const { data, error } = await sb.from('money_entries').insert({ entry_date: date, kind:'expense', category:'Supplies',
+      amount_usd: Math.round(paid * 100) / 100, miles: 0, item_id: it.id,
+      note: `Restock: ${it.name} × ${qtyFmt(q)} ${it.unit}`.slice(0, 300) }).select().single();
+    if(error){ btn.disabled = false; return formMsg('Couldn’t log the expense: ' + error.message); }
+    entry = data;
+  }
+  const patch = { on_hand: Math.round((+it.on_hand + q) * 100) / 100, updated_at: nowIso() };
+  if(paid > 0) patch.unit_cost = Math.round(paid / q * 100) / 100;
+  const { data, error } = await sb.from('inventory_items').update(patch).eq('id', it.id).select().single();
+  btn.disabled = false;
+  if(entry){ ENTRIES.unshift(entry); ENTRIES.sort((a, b) => String(b.entry_date).localeCompare(String(a.entry_date))); }
+  if(error) return formMsg((entry ? 'The expense was logged, but the count didn’t save: ' : 'Couldn’t save: ') + error.message);
+  Object.assign(it, data);
+  IMODE = 'view';
+  afterSave(entry ? `Restocked and logged $${paid.toFixed(2)} under Supplies` : 'Restocked');
+}
+
+/* ---------- Expenses ----------
+   Every money_entries row for the year: expenses, business miles and income the
+   job board doesn't know about. Card fees on Stripe deposits are figured on
+   their own and shown here, so they never get logged twice. */
+const KIND_LABEL = { expense:'Expense', miles:'Miles', income:'Income' };
+function expenseStats(y){
+  const m = moneyStats(y), entries = entriesIn(y);
+  return { m, entries, total: m.fees + m.s.expenses + m.mileage };
+}
+function expFilters(){
+  const es = entriesIn(moneyYear());
+  const cats = [...new Set(es.filter(e => e.kind==='expense').map(e => e.category || 'Other'))].sort();
+  return [['all', 'All', es.length], ['expense', 'Expenses', es.filter(e => e.kind==='expense').length],
+    ['miles', 'Miles', es.filter(e => e.kind==='miles').length], ['income', 'Income', es.filter(e => e.kind==='income').length]]
+    .concat(cats.map(c => ['c:' + c, c, es.filter(e => e.kind==='expense' && (e.category || 'Other')===c).length]))
+    .filter(f => f[0]==='all' || f[2] || TF.expenses===f[0]);
+}
+function expBodyHtml(){
+  if(!MONEY_LOADED) return '<p class="empty">Loading…</p>';
+  const y = moneyYear(), { m, entries, total } = expenseStats(y), s = m.s;
+  const f = TF.expenses;
+  const list = entries.filter(e => f==='all' || e.kind===f || (f.startsWith('c:') && e.kind==='expense' && (e.category || 'Other')===f.slice(2)))
+    .filter(e => matchQ(e.note, e.category, KIND_LABEL[e.kind], String(e.amount_usd)));
+  const byCat = {};
+  for(const e of entries) if(e.kind==='expense'){ const k = e.category || 'Other'; byCat[k] = (byCat[k] || 0) + (+e.amount_usd || 0); }
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  const top = cats[0];
+  const kpi = (v, label, sub) => `<div class="m-kpi"><b>${v}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const kpis = `<div class="t-kpis"><div class="m-kpis">`+
+    kpi(cur(total), 'Total deductions', `Saves about ${cur(Math.max(0, estimateTax(y, m.net + total, s).total - m.tax.total))} in tax`)+
+    kpi(cur(s.expenses), 'Logged expenses', plural(entries.filter(e => e.kind==='expense').length, 'receipt'))+
+    kpi(cur(m.fees), 'Card fees', m.deps ? `Auto, ${plural(m.deps, 'Stripe deposit')}` : 'No deposits yet')+
+    kpi(cur(m.mileage), 'Mileage', s.miles ? `${s.miles.toLocaleString('en-US')} mi × $${s.mileRate}` : 'No miles logged')+
+    kpi(top ? esc(top[0]) : '—', 'Biggest category', top ? cur(top[1]) : 'Nothing logged')+
+    `</div></div>`;
+  const flags = [];
+  const gas = byCat.Gas || 0;
+  if(gas && s.miles) flags.push(`You’ve logged both gas (${cur(gas)}) and business miles. The mileage rate already covers gas, so this deducts it twice. Pick one method for the year.`);
+  if(MONEY_ERR) flags.push(`Couldn’t load expenses (${MONEY_ERR}).`);
+  const flagsHtml = flags.length ? `<div class="m-flags">${flags.map(t => `<div class="warn">${esc(t)}</div>`).join('')}</div>` : '';
+
+  const barTop = Math.max(1, m.fees, m.mileage, ...cats.map(c => c[1]));
+  const bar = (label, v, auto) => `<div class="bar-row"><span>${esc(label)}</span><span>${cur(v)}</span><i class="${auto ? 'auto' : ''}" style="width:${Math.max(2, v / barTop * 100)}%"></i></div>`;
+  const bars = cats.map(([k, v]) => bar(k, v)).join('') + (m.fees ? bar('Card fees (automatic)', m.fees, true) : '') + (m.mileage ? bar('Mileage', m.mileage, true) : '');
+  const catCard = `<section class="m-card"><h2>Where it went <em>${y}</em></h2>${bars ? `<div class="bars">${bars}</div>` : '<p class="m-note" style="margin:0">Nothing yet.</p>'}`+
+    `<p class="m-note">Outlined bars are figured for you: card fees from Stripe deposits, mileage from the miles you log. Don’t also log them as expenses.</p></section>`;
+  const hasAbn = ENTRIES.some(e => /\bABN\b|assumed business/i.test(e.note || ''));
+  const starter = entries.length < 6 ? `<section class="m-card"><h2>Start here</h2><div class="quick">`+
+    (hasAbn ? '' : `<button onclick="prefillExp('expense','Fees',25,'Idaho assumed business name (ABN) filing')">$25 ABN filing fee</button>`)+
+    `<button onclick="prefillExp('expense','Supplies','','Summer supplies')">Summer supplies</button>`+
+    `<button onclick="prefillExp('miles','','','Drive to a job')">Miles to a job</button>`+
+    `<button onclick="prefillExp('income','Tips','','Tip')">A tip</button></div>`+
+    `<p class="m-note">Dig up the receipts from this summer. Anything bought for the business counts: chemicals, towels, the pressure washer, the extractor.</p></section>` : '';
+
+  const cols = '--cols:76px minmax(0,1.6fr) minmax(0,1fr) 96px';
+  let rows = '', lastM = '';
+  for(const e of list){
+    const mk = String(e.entry_date).slice(0, 7);
+    if(mk !== lastM){ lastM = mk; rows += `<div class="tl-day">${MONTHS[+mk.slice(5) - 1]}</div>`; }
+    const what = e.kind==='miles' ? 'Business miles' : e.kind==='income' ? (e.category || 'Income') : (e.category || 'Other');
+    const v = e.kind==='miles' ? `${(+e.miles).toLocaleString('en-US')} mi` : (e.kind==='income' ? '+' : '') + '$' + (+e.amount_usd).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
+    const linked = e.item_id && INV.find(i => i.id===e.item_id);
+    rows += `<button class="tl-row${e.id===XSEL ? ' sel' : ''}" onclick="pickEntry('${e.id}')">`+
+      `<span class="x n mut" style="text-align:left">${keyFmt(String(e.entry_date), { month:'short', day:'numeric' })}</span>`+
+      `<span><b>${esc(e.note || what)}</b><small>${deskOn() ? '' : keyFmt(String(e.entry_date), { month:'short', day:'numeric' }) + ' · '}${esc(what)}${linked ? ' · ' + esc(linked.name) : ''}</small></span>`+
+      `<span class="x"><span class="tag${e.kind==='income' ? ' gr' : e.kind==='miles' ? '' : ' cu'}">${esc(e.kind==='expense' ? (e.category || 'Other') : KIND_LABEL[e.kind])}</span></span>`+
+      `<span class="n"${e.kind==='income' ? ' style="color:var(--green)"' : ''}>${v}</span></button>`;
+  }
+  const table = `<div class="tl" style="${cols}">`+
+    `<div class="tl-head" aria-hidden="true"><span>Date</span><span>What</span><span>Category</span><span class="n">Amount</span></div>`+
+    (rows || `<div class="tl-empty">${entries.length ? 'Nothing matches that.' : `Nothing logged for ${y} yet.`}</div>`)+`</div>`;
+  const foot = `<div class="t-foot"><button class="act act-ghost" onclick="exportExpensesCsv()">Download ${y} expenses as CSV</button>`+
+    `<p>Keep every receipt (a photo is fine). Card fees are counted automatically from Stripe deposits.</p></div>`;
+  return kpis + flagsHtml + (deskOn() ? `<div class="t-grid"><div>${table}</div><div>${starter}${catCard}</div></div>` : starter + table + catCard) + foot;
+}
+function pickEntry(id){
+  if(!leaveForm()) return;
+  if(TOOL!=='expenses'){ XSEL = id; setTool('expenses', true); redraw(); showDetail(); return; }
+  XSEL = id; XPRE = null; showDetail();
+}
+let XPRE_N = 0;
+function prefillExp(kind, cat, amt, note){
+  if(!leaveForm()) return;
+  XSEL = null; XPRE = { kind, cat, amt, note, n: ++XPRE_N };
+  showDetail();
+  const a = $('x-amt'); if(a && amt==='') a.focus();
+}
+function expFormHtml(e){
+  const p = e ? { kind:e.kind, cat:e.category, amt: e.kind==='miles' ? +e.miles : +e.amount_usd, note:e.note || '', date:String(e.entry_date) }
+    : Object.assign({ kind:'expense', cat:'Supplies', amt:'', note:'', date: yearKey(todayKey())===String(moneyYear()) ? todayKey() : `${moneyYear()}-12-31` }, XPRE || {});
+  const kb = k => `<button type="button" class="vw${p.kind===k ? ' on' : ''}" data-k="${k}" aria-pressed="${p.kind===k}" onclick="expKind('${k}')">${KIND_LABEL[k]}</button>`;
+  const linked = e && e.item_id && INV.find(i => i.id===e.item_id);
+  return `<form class="ef" id="expForm" data-kind="${p.kind}" novalidate oninput="TDIRTY=true" onsubmit="saveExp(event)">
+    <h2 class="ef-title">${e ? 'Edit entry' : 'Log it'}</h2>
+    <div class="viewswitch" role="group" aria-label="What to log" style="margin:0">${kb('expense')}${kb('miles')}${kb('income')}</div>
+    <div class="ef-row">
+      <div><label for="x-date">Date</label><input id="x-date" type="date" value="${esc(p.date)}"></div>
+      <div><label for="x-amt" id="x-amt-l">${p.kind==='miles' ? 'Miles' : 'Amount ($)'}</label><input id="x-amt" type="number" inputmode="decimal" min="0" step="${p.kind==='miles' ? '0.1' : '0.01'}" value="${p.amt}"></div>
+    </div>
+    <div id="x-cat-w"${p.kind==='miles' ? ' hidden' : ''}><label for="x-cat">Category</label><select id="x-cat" onchange="expHint()">${expCatOpts(p.kind, p.cat)}</select></div>
+    <div><label for="x-note">${p.kind==='expense' ? 'What you bought' : p.kind==='miles' ? 'Where to' : 'Who or what for'}</label><input id="x-note" maxlength="300" autocomplete="off" value="${esc(p.note)}"></div>
+    ${linked ? `<p class="ef-hint">Restock of <button type="button" class="lnk" onclick="ISEL='${linked.id}';IMODE='view';setTool('inventory',true);redraw();showDetail()">${esc(linked.name)}</button>. Changing it here doesn’t change the count on hand.</p>` : ''}
+    <p class="ef-hint" id="x-hint"></p>
+    <div class="msg" role="alert"></div>
+    ${e ? `<button type="button" class="ef-danger" onclick="deleteEntry('${e.id}')">Delete entry</button>` : ''}
+    <div class="actions">
+      <button class="act act-pri" id="x-save">${e ? 'Save changes' : 'Add'}</button>
+      ${e ? `<button type="button" class="act act-ghost" onclick="newExp()">New entry</button>` : ''}
+    </div>
+  </form>`;
+}
+function expCatOpts(kind, cur0){
+  const cats = kind==='income' ? INCOME_CATS : EXPENSE_CATS;
+  return (cur0 && !cats.includes(cur0) ? optHtml(cur0, cur0, true) : '') + cats.map(c => optHtml(c, c, c===cur0)).join('');
+}
+function expKind(k){
+  const f = $('expForm'); if(!f) return;
+  f.dataset.kind = k; TDIRTY = true;
+  for(const b of f.querySelectorAll('[data-k]')){ b.classList.toggle('on', b.dataset.k===k); b.setAttribute('aria-pressed', b.dataset.k===k); }
+  $('x-amt-l').textContent = k==='miles' ? 'Miles' : 'Amount ($)';
+  $('x-amt').step = k==='miles' ? '0.1' : '0.01';
+  $('x-cat-w').hidden = k==='miles';
+  $('x-cat').innerHTML = expCatOpts(k, k==='income' ? 'Tips' : 'Supplies');
+  $('x-note').previousElementSibling.textContent = k==='expense' ? 'What you bought' : k==='miles' ? 'Where to' : 'Who or what for';
+  expHint();
+}
+function expHint(){
+  const f = $('expForm'), el = $('x-hint'); if(!f || !el) return;
+  const k = f.dataset.kind, c = $('x-cat').value;
+  el.textContent = k==='miles' ? `Round trip from home. At $${taxSettings(moneyYear()).mileRate}/mi this covers gas and wear, so don’t also log gas.`
+    : k==='income' ? 'Money the job board doesn’t already know about: tips, cash jobs, deposits you kept.'
+    : c==='Gas' ? 'Only if you’re not logging miles. Logging both deducts gas twice.'
+    : c==='Fees' ? 'Filing fees, licenses, bank fees. Stripe’s card fees are already counted for you.'
+    : c==='Supplies' ? 'Tip: restocking a product from Inventory logs it here for you and updates the count.'
+    : 'Keep the receipt (a photo is fine).';
+}
+function newExp(){ if(!leaveForm()) return; XSEL = null; XPRE = null; showDetail(true); }
+async function saveExp(ev){
+  ev.preventDefault();
+  const e = XSEL && ENTRIES.find(x => x.id===XSEL);
+  const kind = $('expForm').dataset.kind, date = formVal('x-date'), n = parseFloat(formVal('x-amt'));
+  if(!date) return formMsg('Pick a date');
+  if(!(n > 0)) return formMsg(kind==='miles' ? 'Enter the miles' : 'Enter an amount');
+  if(n > (kind==='miles' ? 100000 : 1000000)) return formMsg('That number is too big');
+  const row = { entry_date: date, kind, note: formVal('x-note').slice(0, 300) || null,
+    category: kind==='miles' ? null : formVal('x-cat'),
+    amount_usd: kind==='miles' ? 0 : Math.round(n * 100) / 100, miles: kind==='miles' ? Math.round(n * 10) / 10 : 0 };
+  const btn = $('x-save'); btn.disabled = true;
+  const q = e ? sb.from('money_entries').update(row).eq('id', e.id) : sb.from('money_entries').insert(row);
+  const { data, error } = await q.select().single();
+  btn.disabled = false;
+  if(error) return formMsg('Couldn’t save: ' + error.message);
+  ENTRIES = ENTRIES.filter(x => x.id!==data.id).concat(data)
+    .sort((a, b) => String(b.entry_date).localeCompare(String(a.entry_date)) || String(b.created_at).localeCompare(String(a.created_at)));
+  const y = +String(data.entry_date).slice(0, 4);
+  XSEL = null; XPRE = null; TDIRTY = false;
+  if(!deskOn() && SHEET) closeSheet(true);
+  afterSave(e ? 'Saved' : y===moneyYear() ? 'Logged' : `Logged under ${y}`);
+  if(deskOn()){ const a = $('x-amt'); if(a && !e) a.focus(); }
+}
+function exportExpensesCsv(){
+  const y = moneyYear(), m = moneyStats(y);
+  const rows = [['Date','Type','Category','Note','Amount ($)','Miles']];
+  for(const e of entriesIn(y).slice().reverse()) rows.push([String(e.entry_date), KIND_LABEL[e.kind], e.category || '', e.note || '',
+    e.kind==='miles' ? '' : (+e.amount_usd).toFixed(2), e.kind==='miles' ? +e.miles : '']);
+  if(m.fees) rows.push([`${y}-12-31`, 'Expense', 'Card fees (Stripe, figured)', `${m.deps} deposits at 2.9% + 30c`, m.fees.toFixed(2), '']);
+  downloadCsv(rows, `detail-valley-expenses-${y}.csv`);
+  toast(`Downloaded ${plural(rows.length - 1, 'row')}`);
 }
 
 boot();

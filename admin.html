@@ -3792,11 +3792,16 @@ async function scanRead(q){
   if(!r) return scanFail(q, 'Couldn’t read it. Retry, or log it by hand.');
   if(r.is_receipt === false) return scanFail(q, 'Doesn’t look like a receipt.');
   let items = (r.items || []).filter(i => i && i.name);
+  // Coupons, rewards and discounts come back as lines with a negative price. They aren't
+  // expenses of their own: they come off the rest, spread like tax, so what's logged
+  // still adds up to what was paid.
+  const off = items.filter(i => +i.amount < 0).reduce((n, i) => n + (+i.amount), 0);
+  items = items.filter(i => !(+i.amount < 0));
   if(!items.length && r.total) items = [{ name: r.vendor || 'Receipt', amount: r.total, category: 'Other', quantity: null, unit: null, inventory_id: null }];
   Object.assign(q, {
     vendor: r.vendor || '', notes: r.notes || '', spread: true,
     date: /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') ? r.date : todayKey(), dateFound: !!r.date,
-    extra: Math.round(((+r.tax || 0) + (+r.shipping || 0)) * 100) / 100, total: r.total == null ? null : +r.total,
+    extra: Math.round(((+r.tax || 0) + (+r.shipping || 0) + off) * 100) / 100, total: r.total == null ? null : +r.total,
     items: items.map(i => ({ use: i.category !== 'Other' || items.length === 1, name: String(i.name).slice(0, 200),
       amount: i.amount == null ? '' : Math.round(+i.amount * 100) / 100,
       category: EXPENSE_CATS.includes(i.category) ? i.category : 'Other',
@@ -3937,7 +3942,7 @@ function scanReviewHtml(q){
     <div><label for="sc-date">Date bought</label><input id="sc-date" type="date" value="${q.date}">
       ${q.dateFound ? '' : '<p class="ef-hint" style="margin-top:6px">No date on the receipt, so it’s set to today</p>'}</div>
     <fieldset><legend>Items <span style="color:var(--text-3);font-weight:400">· untick anything personal</span></legend><div class="sc-list">${rows}</div></fieldset>
-    ${q.extra ? `<label class="ef-inline"><input type="checkbox" id="sc-spread"${q.spread ? ' checked' : ''}> Spread ${money2(q.extra)} tax and shipping across the items</label>` : ''}
+    ${q.extra ? `<label class="ef-inline"><input type="checkbox" id="sc-spread"${q.spread ? ' checked' : ''}> Spread ${q.extra < 0 ? '−' + money2(-q.extra) : money2(q.extra)} of tax, shipping and discounts across the items</label>` : ''}
     <p class="sc-sum" id="sc-sum"></p>
     <div class="msg" role="alert"></div>
     <div class="actions">
